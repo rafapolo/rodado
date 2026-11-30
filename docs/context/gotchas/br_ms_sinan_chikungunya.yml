@@ -21,3 +21,13 @@ gotchas:
     colunas: [ano_sinan, NU_ANO]
     severidade: silencioso
     verificado: "2026-10-31: NU_ANO=2026 com 2.195 em ano_sinan=2025 e 139.795 em 2026; NU_ANO=2025 com 989 em ano_sinan=2024"
+  - id: ano_corrente_regravado_pelo_ftp
+    resumo: "Em microdados_dengue/chikungunya/zika o ano corrente (PRELIM) é regravado por inteiro toda semana: 2026 mudou de 483.823 para 502.229 (dengue) em 2026-11-20."
+    detalhe: >
+      Contagens de 2026 citadas antes de 2026-11-20 estão defasadas (PRELIM de 2026-11-16).
+      O .dbc novo de chikungunya/zika traz ID_UNIDADE; a troca foi feita só no ano 2026,
+      sem --conformar, e os outros anos ficaram idênticos (hash conferido).
+    tabelas: [microdados_chikungunya]
+    colunas: [ano, ano_sinan]
+    severidade: aviso
+    verificado: "dengue 2026 = 502.229; chikungunya 2026 = 145.588; zika 2026 = 14.542 — medido 2026-11-20"

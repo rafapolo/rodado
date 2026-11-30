@@ -1,11 +1,5 @@
 dataset: br_ccee_dadosabertos
 gotchas:
-  - id: akamai_recusa_impressao_tls
-    resumo: "dadosabertos.ccee.org.br e pda-download.ccee.org.br estão atrás do Akamai, que devolve 403 'Acesso bloqueado' para a impressão TLS de curl, requests e urllib, de qualquer IP (Mac, beelink, finland e 1.079 proxies proxifly: todos 403). Passa com curl_cffi imitando navegador (impersonate='chrome'), sem proxy. Sem Accept-Encoding: identity a transferência vem comprimida e o Content-Length não é o tamanho do arquivo."
-    tabelas: ['*']
-    colunas: []
-    severidade: barulhento
-    verificado: "2026-11-27: do finland, curl 403 e curl_cffi 200 no mesmo IP; do beelink, curl_cffi 200; pld_final_historico baixado (11 KB, 264 linhas)"
   - id: pld_horario_antes_de_2021_e_semanal
     resumo: "pld_horario só é horário desde jan/2021. De 2001 a 2020 o PLD era semanal por patamar e a tabela repete cada linha 3 vezes (uma por patamar, sem coluna de patamar): 624 linhas por ano, 208 distintas. Use DISTINCT antes de 2021, ou pld_media_mensal."
     tabelas: [pld_horario]
@@ -26,7 +20,6 @@ gotchas:
     verificado: "2026-11-27: 205 pacotes no CKAN"
   - id: mes_referencia_inteiro_e_texto_cp1252
     resumo: "MES_REFERENCIA (e COMPETENCIA, MES_CAIXA) é inteiro AAAAMM, não data. Data vem dd/mm/aaaa na fonte e já sai DATE. Parte dos CSVs é cp1252 (com o travessão 0x96) e 8 usam vírgula em vez de ponto e vírgula; o raspador converte, mas uma recoleta à mão precisa dos dois cuidados."
-    tabelas: ['*']
     colunas: [MES_REFERENCIA, COMPETENCIA]
     severidade: silencioso
     verificado: "2026-11-27: lista_perfil_v1 cp1252; custo_variavel_unitario_*, desligamento_*, mve_* com vírgula"

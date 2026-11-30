@@ -101,7 +101,7 @@ gotchas:
       Contagens de 2026 citadas antes de 2026-11-20 estão defasadas (PRELIM de 2026-11-16).
       O .dbc novo de chikungunya/zika traz ID_UNIDADE; a troca foi feita só no ano 2026,
       sem --conformar, e os outros anos ficaram idênticos (hash conferido).
-    tabelas: [microdados_dengue, microdados_chikungunya, microdados_zika]
+    tabelas: [microdados_dengue]
     colunas: [ano, ano_sinan]
     severidade: aviso
     verificado: "dengue 2026 = 502.229; chikungunya 2026 = 145.588; zika 2026 = 14.542 — medido 2026-11-20"
