@@ -10,7 +10,7 @@ gotchas:
     tabelas: [igp_m_mes, igp_di_mes, igp_og_mes]
     colunas: [ano, mes]
     severidade: erro
-    verificado: "igp_m_mes: ano de 1 a 12, mes de 1989 a 2023 (407 linhas); igp_m_ano termina em 2021; igp_10_mes: ano 1993–2023, mes 1–12 (certa); IGP-M 2020 = 23,14% nas duas, pelo produto dos meses com mes = 2020 — medido 2026-10-20"
+    verificado: "igp_m_mes: ano de 1 a 12, mes de 1989 a 2026 (449 linhas); igp_m_ano termina em 2025; igp_10_mes: ano 1993–2023, mes 1–12 (certa); IGP-M 2020 = 23,14% nas duas, pelo produto dos meses com mes = 2020 — medido 2026-11-30 (igp_10_mes é de 2026-10-20)"
   - id: linhas_novas_derivadas_do_sgs
     resumo: "De 2023-05 (IGP-M), 2023-07 (IGP-DI) e 2023-08 (IGP-10) em diante só variacao_mensal vem da fonte; indice, variacao_12_meses e variacao_acumulada_ano são encadeados."
     detalhe: >

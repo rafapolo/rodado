@@ -33,7 +33,7 @@ gotchas:
     tabelas: [ressarcimento_sus_atendimentos, ressarcimento_sus_beneficiarios]
     colunas: [NUM_ATENDIMENTO, VALOR_COBRADO, VL_RESSARC]
     severidade: silencioso
-    verificado: "10.507.502 linhas em cada uma; VALOR_COBRADO soma R$ 12,55 bi (competências 2001-02 a 2025-06), contra R$ 13,20 bi de cobrado acumulado até 2026/09 em ressarcimento_sus_cobranca_arrecadacao — medido 2026-10-10"
+    verificado: "10.697.427 linhas em cada uma; VALOR_COBRADO soma R$ 12,63 bi (competências 2001-02 a 2025-06), contra R$ 13,27 bi de cobrado acumulado em ressarcimento_sus_cobranca_arrecadacao — medido 2026-11-30"
   - id: sip_trimestre_dois_formatos
     resumo: "sip_mapa_assistencial.ID_TRIMESTRE é '202001' até 2023 e '2024-01' de 2024 em diante. Para série ordenada, normalize com replace(ID_TRIMESTRE, '-', '')."
     tabelas: [sip_mapa_assistencial]

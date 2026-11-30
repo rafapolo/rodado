@@ -1,7 +1,7 @@
 dataset: br_inpe_deter
 gotchas:
   - id: pantanal_e_queimada
-    resumo: "No Pantanal, 68% dos alertas são cicatriz de queimada, não desmatamento. Filtre a classe antes de somar área."
+    resumo: "No Pantanal, 67% dos alertas são cicatriz de queimada, não desmatamento. Filtre a classe antes de somar área."
     detalhe: >
       A classe vem em CLASSNAME (Amazônia, Cerrado) ou class_name (Pantanal,
       não-floresta), conforme o arquivo de origem: use
@@ -11,7 +11,7 @@ gotchas:
     tabelas: [avisos]
     colunas: [CLASSNAME, class_name, AREAMUNKM]
     severidade: silencioso
-    verificado: "pantanal: 16.457 de 24.155 alertas com class_name='cicatriz de queimada' — medido 2026-10-07"
+    verificado: "pantanal: 16.508 de 24.526 alertas com class_name='cicatriz de queimada' — medido 2026-11-30"
   - id: municipio_por_centroide
     resumo: "Em Pantanal e não-floresta, o município vem do centroide: o polígono inteiro cai num só município."
     detalhe: >
@@ -27,7 +27,7 @@ gotchas:
     tabelas: [avisos]
     colunas: [GEOCODIBGE, AREAMUNKM, FID]
     severidade: silencioso
-    verificado: "pantanal 24.152 e nao_floresta_amz 79.677 alertas com município pelo centroide — medido 2026-10-07; FID: 699.077 linhas, 553.527 FID distintos no total, mas count(DISTINCT FID) = count(*) em cada um dos 4 biomas — medido 2026-10-28"
+    verificado: "pantanal 24.523 e nao_floresta_amz 96.848 alertas com município pelo centroide — medido 2026-11-30; FID: 699.077 linhas, 553.527 FID distintos no total, mas count(DISTINCT FID) = count(*) em cada um dos 4 biomas — medido 2026-10-28"
   - id: classe_em_duas_colunas
     resumo: "A classe está em CLASSNAME (Amazônia, Cerrado) ou em class_name (Pantanal, não-floresta), com nomes diferentes ('DESMATAMENTO_CR' × 'supressão com solo exposto'). Use coalesce e mapeie as duas grafias."
     tabelas: [avisos]

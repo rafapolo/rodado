@@ -13,11 +13,11 @@ gotchas:
     severidade: silencioso
     verificado: "1.007.340 linhas, 11.260 a mais que pares distintos — medido 2026-10-15"
   - id: proagro_gleba_wkt_invalido
-    resumo: "geometria é o WKT da fonte (POLYGON com Z sem a etiqueta) convertido para 2D; 2% dos polígonos não convertem e ficam com geometria nula e geometria_original preenchida."
+    resumo: "geometria é o WKT da fonte (POLYGON com Z sem a etiqueta) convertido para 2D; 3% dos polígonos não convertem e ficam com geometria nula e geometria_original preenchida."
     tabelas: [proagro_rcp_gleba]
     colunas: [geometria, geometria_original]
     severidade: aviso
-    verificado: "36.975 de 1.764.450 com geometria nula, todos com geometria_original — medido 2026-10-15"
+    verificado: "56.895 de 1.784.364 com geometria nula — medido 2026-11-30 (todos com geometria_original em 2026-10-15)"
   - id: operacao_sem_municipio
     resumo: "operacao não tem município: só recurso_publico_complemento_operacao o traz, e só para crédito de recurso controlado/equalizado. LCA livre, recursos livres e BNDES livre ficam sem município."
     tabelas: [operacao, recurso_publico_complemento_operacao]

@@ -37,7 +37,7 @@ gotchas:
     tabelas: [por_favorecido]
     colunas: [id_municipio, municipio_favorecido]
     severidade: silencioso
-    verificado: "9.753 de 826.056 linhas sem id_municipio, 0,46% do valor — medido 2026-10-07"
+    verificado: "10.589 de 836.298 linhas sem id_municipio, 0,46% do valor — medido 2026-11-30"
 
   - id: emendas_mais_nova_que_microdados
     resumo: "emendas (Portal) e microdados (Base dos Dados) são a mesma tabela; emendas vai até 2026, microdados para em 2025. Prefira emendas."

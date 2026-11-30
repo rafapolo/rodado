@@ -10,7 +10,7 @@ gotchas:
     tabelas: [cotacao_moeda_dia]
     colunas: [tipo_boletim]
     severidade: silencioso
-    verificado: "USD Fechamento bate cotacao_dolar_dia em 10.470 de 10.476 dias; os 6 restantes têm dois fechamentos no dia — medido 2026-09-25"
+    verificado: "10.509 dias, e em todos algum Fechamento do USD bate cotacao_dolar_dia; 8 têm dois fechamentos no dia — medido 2026-11-30"
   - id: so_dez_moedas
     resumo: "O serviço só traz 10 moedas (AUD, CAD, CHF, DKK, EUR, GBP, JPY, NOK, SEK, USD). Peso argentino, yuan e o resto do boletim de ~150 moedas não estão aqui."
     tabelas: [moedas, cotacao_moeda_dia]

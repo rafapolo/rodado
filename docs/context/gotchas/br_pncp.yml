@@ -5,7 +5,7 @@ gotchas:
     tabelas: [contratos]
     colunas: [anoContrato, dataAssinatura]
     severidade: aviso
-    verificado: "72 de 5.229.507 linhas com anoContrato fora de 2000–2030 (máx 26042024) — medido 2026-10-20"
+    verificado: "69 de 4.525.064 linhas com anoContrato fora de 2000–2030 (máx 26042024) — medido 2026-11-30"
   - id: contrato_uma_linha_por_chave
     resumo: "Desde 2026-11-26, contratos tem uma linha por numeroControlePNCP, a da última dataAtualizacaoGlobal: count(*) já conta contratos. Antes disso a tabela repetia ~980 mil linhas (2025 e 2026), e número publicado antes dessa data pode ter sido contado sobre linhas."
     detalhe: >

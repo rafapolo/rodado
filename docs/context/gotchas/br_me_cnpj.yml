@@ -46,7 +46,7 @@ gotchas:
     tabelas: [empresas_historico, estabelecimentos_historico, socios_historico]
     colunas: [inicio, fim, primeiro_retrato, ultimo_retrato, n_retratos_esperados]
     severidade: silencioso
-    verificado: "socios_historico: 233.708 vínculos com ultimo_retrato=202201 contra 67.230 em 202112; 175.725 em 202408 contra 81.476 em 202407; nenhum em 202409; 144.706 com n_retratos < n_retratos_esperados (eram 4.848.349 com 2024-09 dentro). Na fonte: sócios 2024-09 com 24.527.613 linhas e 11.314.719 empresas, estabelecimentos 2024-10 com 64.528.600 linhas e 59.893.804 CNPJs — medido 2026-10-13"
+    verificado: "socios_historico: 233.509 vínculos com ultimo_retrato=202201 contra 67.185 em 202112; 175.396 em 202408 contra 81.344 em 202407; nenhum em 202409; 153.986 com n_retratos < n_retratos_esperados, medidos 2026-11-30 (eram 4.848.349 com 2024-09 dentro). Na fonte: sócios 2024-09 com 24.527.613 linhas e 11.314.719 empresas, estabelecimentos 2024-10 com 64.528.600 linhas e 59.893.804 CNPJs — medido 2026-10-13"
   - id: capital_social_sentinela
     resumo: "capital_social = 999999999999 é sentinela, não capital. Exclua antes de somar."
     detalhe: >
@@ -60,7 +60,7 @@ gotchas:
     tabelas: [empresas, empresas_historico]
     colunas: [capital_social]
     severidade: silencioso
-    verificado: "124 linhas com capital_social = 999999999999 em empresas (retrato 2026-10) — medido 2026-10-29 (eram 124 em 2026-09); 906 com capital_social entre 1e11 e a sentinela somam R$ 128,8 tri, as abaixo de 1e10 R$ 16,7 tri — medido 2026-10-20"
+    verificado: "124 linhas com capital_social = 999999999999 em empresas (retrato 2026-10) — medido 2026-10-29 (eram 124 em 2026-09); 906 com capital_social entre 1e11 e a sentinela somam R$ 128,8 tri, as abaixo de 1e10 R$ 16,9 tri — medido 2026-11-30"
   - id: cpf_completado
     resumo: "A coluna de CPF mistura CPF completo (completado pelo projeto) e CPF mascarado. count(DISTINCT cpf) conta máscara como pessoa."
     detalhe: >
