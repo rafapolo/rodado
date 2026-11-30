@@ -25,11 +25,11 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_anatel_telefonia_movel` | 6 | 611,2 MB | 179.805.272 | 2026-11-02 |
 | `br_aneel_dadosabertos` | 8 | 330,9 MB | 41.334.869 | 2026-11-26 |
 | `br_aneel_sigel` | 17 | 7,3 MB | 67.097 | 2026-11-27 |
-| `br_anm` | 22 | 380,8 MB | 8.380.445 | 2026-10-21 |
+| `br_anm` | 22 | 380,8 MB | 8.380.445 | 2026-11-30 |
 | `br_anm_barragens` | 8 | 241,7 MB | 48.447 | 2026-11-27 |
 | `br_anp_combustiveis` | 1 | 29,5 MB | 2.225.643 | 2026-11-23 |
-| `br_anp_dados_abertos` | 47 | 50,3 MB | 13.911.165 | 2026-11-27 |
-| `br_anp_geo` | 209 | 311,5 MB | 420.122 | 2026-11-29 |
+| `br_anp_dados_abertos` | 47 | 50,3 MB | 13.911.877 | 2026-11-30 |
+| `br_anp_geo` | 209 | 319,6 MB | 420.128 | 2026-11-30 |
 | `br_anp_precos_combustiveis` | 1 | 427,9 MB | 16.887.683 | 2026-10-09 |
 | `br_anp_producao` | 8 | 51,8 MB | 2.309.989 | 2026-11-27 |
 | `br_ans_beneficiario` | 1 | 8,8 GB | 2.480.627.453 | 2026-11-23 |
@@ -44,7 +44,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_bcb_desenrola` | 1 | 105,0 KB | 14.122 | 2026-11-03 |
 | `br_bcb_estban` | 3 | 2,9 GB | 779.013.036 | 2026-11-01 |
 | `br_bcb_ifdata` | 5 | 170,3 MB | 55.700.812 | 2026-09-25 |
-| `br_bcb_penalidades` | 1 | 521,4 KB | 17.118 | 2026-11-30 |
+| `br_bcb_penalidades` | 1 | 540,8 KB | 17.118 | 2026-11-30 |
 | `br_bcb_pix_municipio` | 1 | 23,1 MB | 401.019 | 2026-10-30 |
 | `br_bcb_ptax` | 3 | 11,0 MB | 806.732 | 2026-11-30 |
 | `br_bcb_scrdata` | 1 | 2,0 GB | 43.690.931 | 2026-11-10 |
@@ -72,7 +72,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_cgu_dados_abertos` | 3 | 7,2 MB | 89.771 | 2026-07-05 |
 | `br_cgu_despesas_publicas` | 2 | 3,0 GB | 131.107.783 | 2026-11-11 |
 | `br_cgu_ebt` | 2 | 10,7 KB | 1.384 | 2026-07-09 |
-| `br_cgu_emendas_parlamentares` | 4 | 25,0 MB | 1.106.104 | 2026-11-20 |
+| `br_cgu_emendas_parlamentares` | 4 | 25,3 MB | 1.106.104 | 2026-11-30 |
 | `br_cgu_fef` | 3 | 512,5 KB | 84.945 | 2026-07-09 |
 | `br_cgu_garantia_safra` | 3 | 136,2 MB | 36.210.983 | 2026-10-22 |
 | `br_cgu_gas_do_povo` | 1 | 433,8 MB | 24.494.950 | 2026-10-31 |
@@ -93,7 +93,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_cnj_improbidade_administrativa` | 1 | 2,7 MB | 53.342 | 2026-07-05 |
 | `br_cnpq_bolsas` | 2 | 90,7 MB | 2.839.807 | 2026-07-05 |
 | `br_comprasgov_catmatcatser` | 2 | 14,2 MB | 252.825 | 2026-10-21 |
-| `br_comprasgov_sicaf` | 1 | 24,7 MB | 962.016 | 2026-10-07 |
+| `br_comprasgov_sicaf` | 1 | 24,2 MB | 962.016 | 2026-11-30 |
 | `br_cvm_administradores_carteira` | 3 | 449,6 KB | 16.476 | 2026-10-30 |
 | `br_cvm_cia_aberta` | 118 | 303,0 MB | 71.294.089 | 2026-11-25 |
 | `br_cvm_fundos` | 39 | 4,2 GB | 440.462.913 | 2026-11-30 |

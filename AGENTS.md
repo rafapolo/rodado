@@ -4,7 +4,7 @@ Guia para agentes (Claude Code, Pi e outros) neste repositório. Detalhes, hist�
 
 ## O que é
 
-Espelho de tabelas públicas brasileiras (Base dos Dados + fontes raspadas) em Parquet+zstd no beelink, `~/rodado/<dataset>/<tabela>/*.parquet`, consultado por DuckDB sob demanda. 2.184 tabelas · 352 datasets · 510 GB · 36,0 bilhões de linhas (2026-11-27). Procedência de cada fonte raspada: `tasks/done/datasets_to_scrap_done.md`.
+Espelho de tabelas públicas brasileiras (Base dos Dados + fontes raspadas) em Parquet+zstd no beelink, `~/rodado/<dataset>/<tabela>/*.parquet`, consultado por DuckDB sob demanda. 2.393 tabelas · 354 datasets · 526 GB · 37,1 bilhões de linhas (2026-11-30). Procedência de cada fonte raspada: `tasks/done/datasets_to_scrap_done.md`.
 
 ## Consultar
 

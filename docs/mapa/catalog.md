@@ -2,7 +2,7 @@
 
 **Gerado por `scripts/gera_catalog_md.py`, a partir de `_rodado_metadata/catalog.parquet` — não editar à mão.** Descrições vêm de `docs/context/dataset_descriptions.yaml`; a coluna Dado até vem de `docs/context/dataset_freshness.yaml` (curado, só ~6 datasets por enquanto — vazio não significa "sem gap", significa "não conferido ainda"). Editar os YAML e regenerar (`build_metadata_catalog.py` → `gera_catalog_md.py`), nunca este arquivo.
 
-**354 datasets, 2.393 tabelas, 37.076.970.939 linhas.** 13 com data de frescor conferida (de 354).
+**354 datasets, 2.393 tabelas, 37.076.971.657 linhas.** 13 com data de frescor conferida (de 354).
 
 | Dataset | Descrição | Tabelas | Linhas | Dado até | Fonte |
 |---|---|---:|---:|---|---|
@@ -22,8 +22,8 @@
 | `br_anm` | ANM/SIGMINE — processos minerários, CFEM (royalties de mineração) e licenciamento | 22 | 8.380.445 | — | ANM / SIGMINE — títulos minerários e CFEM |
 | `br_anm_barragens` | ANM — barragens de mineração (risco, dano potencial, nível de emergência), manchas de inundação e polígonos de empreendimentos minerários | 8 | 48.447 | — | ANM — barragens de mineração (SIGBM público), manchas de inundação, empreendimentos minerários, jurisdição |
 | `br_anp_combustiveis` | ANP — preços de combustíveis por posto/revenda | 1 | 2.225.643 | — | ANP combustíveis (preços revenda/distribuição) |
-| `br_anp_dados_abertos` | ANP — vendas de combustíveis (1947–2026), royalties e participação especial, incidentes, importação/exportação, refino, biocombustíveis, terminais, gasodutos, tancagem, revendas, multas e fiscalização | 47 | 13.911.165 | — | ANP — distribuição da participação especial por pagamento e beneficiário (União, estados, municípios), 2025 em diante |
-| `br_anp_geo` | ANP — geoserviços de exploração e produção: plataformas offshore, poços, campos, blocos de todas as rodadas, dutos, sísmica, refinarias, terminais, usinas, postos e batimetria | 209 | 420.122 | — | ANP — geoserviços (exploração e produção, abastecimento, infraestrutura): unidades de produção offshore, poços, campos, blocos de todas as rodadas, dutos, sísmica, refinarias, terminais GNL, usinas, postos, batimetria |
+| `br_anp_dados_abertos` | ANP — vendas de combustíveis (1947–2026), royalties e participação especial, incidentes, importação/exportação, refino, biocombustíveis, terminais, gasodutos, tancagem, revendas, multas e fiscalização | 47 | 13.911.877 | — | ANP — distribuição da participação especial por pagamento e beneficiário (União, estados, municípios), 2025 em diante |
+| `br_anp_geo` | ANP — geoserviços de exploração e produção: plataformas offshore, poços, campos, blocos de todas as rodadas, dutos, sísmica, refinarias, terminais, usinas, postos e batimetria | 209 | 420.128 | — | ANP — geoserviços (exploração e produção, abastecimento, infraestrutura): unidades de produção offshore, poços, campos, blocos de todas as rodadas, dutos, sísmica, refinarias, terminais GNL, usinas, postos, batimetria |
 | `br_anp_precos_combustiveis` | ANP — preços de combustíveis pesquisados (via Base dos Dados) | 1 | 16.887.683 | — | Base dos Dados |
 | `br_anp_producao` | ANP — produção de petróleo e gás por poço (mensal, 2005–2023) e por estado (1997–2026) | 8 | 2.309.989 | — | ANP — produção de petróleo e gás por poço (mensal) e por estado |
 | `br_ans_beneficiario` | ANS — beneficiários de planos de saúde suplementar | 1 | 2.480.627.453 | 2026-10-20 | Base dos Dados |
