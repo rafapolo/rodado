@@ -125,11 +125,19 @@ MACRO_CPF = r"""CREATE OR REPLACE MACRO rodado_cpf(s, minimo) AS
        WHEN length(regexp_replace(s, '[^0-9]', '', 'g')) NOT BETWEEN minimo AND 11 THEN s
        ELSE concat('***.', substr(lpad(regexp_replace(s, '[^0-9]', '', 'g'), 11, '0'), 4, 3), '.',
                    substr(lpad(regexp_replace(s, '[^0-9]', '', 'g'), 11, '0'), 7, 3), '-**') END"""
+# Nome que termina no CPF inteiro (razão social de MEI: "FULANO DE TAL 12345678909"). A máscara da saída
+# não basta: right(razao_social, 8) devolvia 8 dígitos, que com o miolo mostrado remontam o CPF (2026-11-30).
+MACRO_NOME_CPF = r"""CREATE OR REPLACE MACRO rodado_nome_cpf(s) AS
+  CASE WHEN regexp_matches(s, '[0-9]\s*$')
+       THEN regexp_replace(s, '(^|[^0-9])[0-9]{3}\.?([0-9]{3})\.?([0-9]{3})-?[0-9]{2}\s*$', '\1***.\2.\3-**')
+       ELSE s END"""
+_NOME_COM_CPF = re.compile(r"razao_?social|nome_?empresarial|nome_?fantasia", re.I)
 # colunas que carregam CPF: "cpf" no nome (cpf, cpf_cnpj, cgccpf, cnpjcpf, CPFCNPJ…) e as de documento
 # misto (CPF ou CNPJ) que não têm "cpf" no nome
 _DOCUMENTO_MISTO = {"documento", "documento_credor", "documento_contratado", "documento_emissor",
                     "documento_responsavel", "individual_document"}
-VERSAO_MASCARA = _sha(MACRO_CPF + "|cpf|" + ",".join(sorted(_DOCUMENTO_MISTO)))[:16]
+VERSAO_MASCARA = _sha(MACRO_CPF + "|cpf|" + ",".join(sorted(_DOCUMENTO_MISTO))
+                      + MACRO_NOME_CPF + _NOME_COM_CPF.pattern)[:16]
 _CABECALHO_VIEW = re.compile(r'^\s*CREATE\s+(?:OR\s+REPLACE\s+)?VIEW\s+(?:"[^"]*"|[^\s("]+)(?:\.(?:"[^"]*"|[^\s("]+))*\s+AS\s+',
                              re.I)
 
@@ -146,7 +154,8 @@ def sql_anonimo(sql: str, colunas: list):
     """O CREATE VIEW anônimo de uma view: None se nenhuma coluna carrega CPF (vale o original), o
     SQL com as colunas de CPF mascaradas, ou False se há coluna de CPF e o SQL não pôde ser
     reescrito (a view fica de fora do catálogo anônimo: nunca passa sem máscara)."""
-    sensiveis = [(c, t) for c, t in colunas if coluna_de_cpf(c)]
+    sensiveis = [(c, t) for c, t in colunas
+                 if coluna_de_cpf(c) or (_NOME_COM_CPF.search(c) and t.upper() == "VARCHAR")]
     if not sensiveis:
         return None
     m = _CABECALHO_VIEW.match(sql or "")
@@ -156,7 +165,9 @@ def sql_anonimo(sql: str, colunas: list):
     trocas = []
     for c, t in sensiveis:
         t, minimo = t.upper(), (10 if c.lower() in _DOCUMENTO_MISTO else 1)
-        if t in ("VARCHAR", "JSON"):
+        if not coluna_de_cpf(c):
+            e = f"rodado_nome_cpf({_aspas(c)})"
+        elif t in ("VARCHAR", "JSON"):
             e = f"rodado_cpf({_aspas(c)}, {minimo})"
         elif t in ("VARCHAR[]", "JSON[]"):
             e = f"list_transform({_aspas(c)}, lambda x: rodado_cpf(x, {minimo}))"
@@ -227,6 +238,7 @@ def monta_anonimo(cheio: str, fontes: dict):
     falhas = []
     try:
         con.execute(MACRO_CPF)
+        con.execute(MACRO_NOME_CPF)
         existentes = {f"{s}.{n}" for s, n in con.execute(
             "SELECT schema_name, view_name FROM duckdb_views() WHERE NOT internal").fetchall()}
         for nome in sorted((existentes - desejado.keys()) | set(ausentes)):

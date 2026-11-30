@@ -90,10 +90,12 @@ def prepara():
     grava("beneficio", f"""SELECT CAST('{ANA}' AS BIGINT) AS cpf_beneficiario, ['{ANA}', '{BIA}'] AS cpf_filhos,
         10.5 AS valor, 1 AS id_pessoa""")
     grava("sem_cpf", "SELECT 1 AS a, 'x' AS nome")
+    grava("empresa", f"""SELECT * FROM (VALUES ('ANA DE TAL {ANA}', 1), ('BAR 123 LTDA', 2), ('LOJA 12345678000190', 3),
+        (NULL, 4), ('CAIO {CAIO[:3]}.{CAIO[3:6]}.{CAIO[6:9]}-{CAIO[9:]}', 5)) t(razao_social, i)""")
     grava("composta", f"SELECT 7 AS id, '{ANA}' AS cpf_titular")
     cheio = duckdb.connect(CHEIO)
     cheio.execute("CREATE SCHEMA br_t")
-    for tab in ("pessoa", "beneficio", "sem_cpf", "composta"):
+    for tab in ("pessoa", "beneficio", "sem_cpf", "empresa", "composta"):
         cheio.execute(f"CREATE VIEW br_t.{tab} AS SELECT * FROM read_parquet('{RAIZ}br_t/{tab}/*/p.parquet', "
                       "hive_partitioning = CAST('t' AS BOOLEAN), union_by_name = CAST('t' AS BOOLEAN))")
     # view que cita outra (como pe_de_meia): lê o mascarado do irmão, o que a máscara idempotente aguenta
@@ -184,6 +186,24 @@ def anonimo_conta_distintos_e_junta_pelo_mascarado():
         {"nome": "DORA", "cpf": None, "cpf_cnpj": None, "documento_credor": None},
         {"nome": "EDU", "cpf": m(ANA[:10]), "cpf_cnpj": m(ANA[1:]), "documento_credor": "ABC"},   # zeros refeitos
     ], r
+
+
+@teste
+def anonimo_mascara_cpf_no_fim_da_razao_social():
+    con = rodado_sql.conecta()
+    try:
+        r = [x for (x,) in con.execute("SELECT razao_social FROM br_t.empresa ORDER BY i").fetchall()]
+        assert r == [f"ANA DE TAL {MASC[ANA]}", "BAR 123 LTDA", "LOJA 12345678000190", None, f"CAIO {MASC[CAIO]}"], r
+        assert con.execute(f"SELECT count(*) FROM br_t.empresa WHERE razao_social LIKE '%{ANA}'").fetchall() == [(0,)]
+        # pedaço: era por aqui que saíam 8 dígitos
+        assert con.execute("SELECT count(*) FROM br_t.empresa WHERE regexp_matches(right(razao_social, 8), '^[0-9]{8}$') AND i = 1").fetchall() == [(0,)]
+    finally:
+        con.close()
+    com = rodado_sql.conecta(pessoal=True)
+    try:
+        assert com.execute("SELECT razao_social FROM br_t.empresa WHERE i = 1").fetchall() == [(f"ANA DE TAL {ANA}",)]
+    finally:
+        com.close()
 
 
 @teste
