@@ -25,6 +25,7 @@ import { garanteTunel } from "./modelo.ts";
 import { comandoPi, SESSOES } from "./pi.ts";
 import { carregaCasos, N_INALCANCAVEL } from "./casos.ts";
 import { confere as confereFrescor, textoRelato } from "./frescor.ts";
+import { remede } from "./gabaritos.ts";
 import { coeficientes, julgaR } from "./rejulga.ts";
 
 /**
@@ -311,7 +312,15 @@ if (import.meta.main) {
   // antes do boot: cada pergunta sobe um mcp.ts novo que lê os caches, então
   // regerar depois do 1º caso misturaria duas versões na mesma rodada.
   // HARNESS_SEM_FRESCOR=1 só para repetir uma rodada exatamente como estava.
-  if (!Bun.env.HARNESS_SEM_FRESCOR) console.log(textoRelato(await confereFrescor()));
+  if (!Bun.env.HARNESS_SEM_FRESCOR) {
+    console.log(textoRelato(await confereFrescor()));
+    // a régua também: gabarito de tabela que mudou é remedido pelas duas vias antes de ler o TSV
+    const g = await remede({ quieto: true });
+    if (g.medidos) console.log(`régua: ${g.medidos} gabarito(s) remedidos`);
+    for (const t of g.trocas) console.log(`régua: MUDOU — ${t} (placar desta pergunta não é comparável com rodadas anteriores)`);
+    const fora = g.recusados.filter((x) => !x.includes("não medido"));
+    if (fora.length) console.log(`régua: ${fora.length} caso(s) fora até alguém olhar — bun harness/gabaritos.ts`);
+  }
   console.log("conferindo o boot do servidor…");
   if (!await confereBoot()) {
     console.error("\nboot reprovado — ver mensagem acima. Rodando mesmo assim seria o desperdício mais caro disponível aqui.");
