@@ -323,8 +323,8 @@ if (import.meta.main) {
     if (fora.length) console.log(`régua: ${fora.length} caso(s) fora até alguém olhar — bun harness/gabaritos.ts`);
     // e as notas: só avisa — nota é conhecimento, quem reescreve é gente
     const n = await verificaNotas();
-    for (const x of n.velhas) console.log(`notas: VELHA — ${x}`);
-    for (const x of n.erros) console.log(`notas: ERRO na verificação — ${x}`);
+    if (n.velhas.length) console.log(`notas: ${n.velhas.length} afirmam número que o espelho não confirma — bun harness/verifica_notas.ts`);
+    if (n.erros.length) console.log(`notas: ${n.erros.length} verificação(ões) com erro de SQL`);
   }
   console.log("conferindo o boot do servidor…");
   if (!await confereBoot()) {

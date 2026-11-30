@@ -67,3 +67,1032 @@
   sql: |
     SELECT count(DISTINCT (nome_municipio, uf)) AS municipios
     FROM br_cgu_gas_do_povo.gas_do_povo WHERE ano_mes = '202607'
+
+# --- lote 2026-11-30: notas ---
+- nota: br_ms_sim.microdados:circunstancia_obito
+  sql: |
+    SELECT count(*) FILTER (WHERE circunstancia_obito = '2') AS pela_circunstancia,
+           count(*) FILTER (WHERE substr(causa_basica,1,3) BETWEEN 'X60' AND 'X84') AS pelo_cid
+    FROM br_ms_sim.microdados WHERE ano = 2020 AND sigla_uf = 'RJ'
+
+- nota: br_cgu_novo_bolsa_familia.novo_bolsa_familia:*
+  sql: |
+    SELECT count(DISTINCT id_municipio) AS municipios
+    FROM br_cgu_beneficios_cidadao.novo_bolsa_familia WHERE ano_competencia BETWEEN 2023 AND 2025
+
+- nota: br_cgu_novo_bolsa_familia.novo_bolsa_familia:codigo_municipio_siafi
+  sql: |
+    SELECT count(DISTINCT m.id_municipio) AS casam
+    FROM (SELECT DISTINCT nome_municipio AS n, uf FROM br_cgu_novo_bolsa_familia.novo_bolsa_familia WHERE ano_mes = '202306') b
+    JOIN br_bd_diretorios_brasil.municipio m ON upper(strip_accents(b.n)) = upper(strip_accents(m.nome)) AND b.uf = m.sigla_uf
+
+- nota: br_tse_eleicoes.candidatos:situacao
+  sql: |
+    SELECT count(*) AS eleitos, count(c.titulo_eleitoral) AS com_candidatura
+    FROM br_tse_eleicoes.resultados_candidato r
+    LEFT JOIN br_tse_eleicoes.candidatos c ON c.titulo_eleitoral = r.titulo_eleitoral_candidato AND c.ano = r.ano AND c.cargo = r.cargo
+    WHERE r.ano = 2022 AND r.cargo = 'deputado federal' AND r.resultado IN ('eleito por qp', 'eleito por media')
+
+- nota: br_cgu_gas_do_povo.gas_do_povo:*
+  sql: SELECT count(DISTINCT (nome_municipio, uf)) AS municipios_piloto FROM br_cgu_gas_do_povo.gas_do_povo WHERE ano_mes = '202511'
+
+- nota: br_ms_sinan_violencia.microdados_violencia:nu_ano
+  sql: |
+    SELECT round(100.0 * count(*) FILTER (WHERE nu_ano = '') / count(*)) AS pct_vazio
+    FROM br_ms_sinan_violencia.microdados_violencia WHERE ano_sinan = 2020
+
+- nota: br_ok_queridodiario.diarios:*
+  sql: SELECT count(DISTINCT territory_id) AS municipios FROM br_ok_queridodiario.diarios
+
+- nota: br_inep_enem.microdados:nota_objetiva
+  sql: SELECT count(nota_objetiva) AS preenchidas, count(*) AS linhas FROM br_inep_enem.microdados WHERE ano = 2021
+
+- nota: br_me_siconfi.municipio_despesas_funcao:estagio_bd
+  por_que: o texto de set/2026 (30,3 bi em 5.356) é anterior a uma recarga; a gotcha br_me_siconfi/funcao_08_assistencia já traz 31,15 bi em 5.545
+  sql: |
+    SELECT round(sum(valor) / 1e9, 1) AS bi, count(DISTINCT id_municipio) AS municipios
+    FROM br_me_siconfi.municipio_despesas_funcao
+    WHERE ano = 2023 AND estagio_bd = 'Despesas Pagas' AND id_conta_bd = '3.08.000'
+
+- nota: br_bcb_sicor.operacao:*
+  sql: |
+    SELECT count(r.id_referencia_bacen) AS casam, count(*) AS operacoes, count(DISTINCT r.id_municipio) AS municipios
+    FROM br_bcb_sicor.operacao o
+    LEFT JOIN (SELECT DISTINCT id_referencia_bacen, numero_ordem, id_municipio FROM br_bcb_sicor.recurso_publico_complemento_operacao WHERE ano_emissao = 2022) r
+      USING (id_referencia_bacen, numero_ordem)
+    WHERE o.ano_emissao = 2022
+
+- nota: br_camara_dados_abertos.deputado:*
+  sql: |
+    SELECT count(*) AS legislatura_57,
+           count(*) FILTER (WHERE upper(strip_accents(nome)) IN (SELECT upper(strip_accents(nome_urna)) FROM br_tse_eleicoes.candidatos WHERE ano = 2022 AND cargo = 'deputado federal')) AS casam
+    FROM br_camara_dados_abertos.deputado
+    WHERE try_cast(id_inicial_legislatura AS INT) <= 57 AND try_cast(id_final_legislatura AS INT) >= 57
+
+- nota: br_mobilidados_indicadores.tempo_deslocamento_casa_trabalho:*
+  sql: |
+    SELECT count(*) AS municipios, count(*) FILTER (WHERE id_municipio IN (SELECT id_municipio FROM br_bd_diretorios_brasil.municipio)) AS casam
+    FROM br_mobilidados_indicadores.tempo_deslocamento_casa_trabalho
+
+- nota: br_ipea_avs.municipio:*
+  sql: |
+    SELECT count(*) FILTER (WHERE udh = 'geral') AS municipios,
+           count(*) FILTER (WHERE id_municipio = '3550308' AND udh <> 'geral') AS udhs_sp
+    FROM br_ipea_avs.municipio
+    WHERE ano = 2010 AND raca_cor = 'total' AND sexo = 'total' AND localizacao = 'total'
+
+- nota: br_tse_filiacao_partidaria.microdados:*
+  por_que: o texto diz 17,2M de filiados; a base cresce a cada carga
+  sql: |
+    SELECT (SELECT round(count(*) / 1e6, 1) FROM br_tse_filiacao_partidaria.microdados) AS filiados_mi,
+           (SELECT count(*) FROM br_tse_eleicoes.resultados_candidato r JOIN br_tse_eleicoes.candidatos c ON c.ano = r.ano AND c.sigla_uf = r.sigla_uf AND c.sequencial = r.sequencial_candidato
+             WHERE r.ano = 2020 AND r.cargo = 'vereador' AND r.resultado LIKE 'eleito%') AS vereadores
+
+- nota: br_inep_indicadores_educacionais.escola:ied_ef_anos_finais_nivel_1
+  sql: |
+    SELECT round(avg(s)) AS soma_dos_seis FROM (
+      SELECT ied_ef_anos_finais_nivel_1 + ied_ef_anos_finais_nivel_2 + ied_ef_anos_finais_nivel_3 + ied_ef_anos_finais_nivel_4 + ied_ef_anos_finais_nivel_5 + ied_ef_anos_finais_nivel_6 AS s
+      FROM br_inep_indicadores_educacionais.escola WHERE ano = 2021 AND ied_ef_anos_finais_nivel_1 IS NOT NULL)
+
+- nota: br_me_cnpj.socios:cnpj_basico
+  por_que: o texto é de 2026-10 (28.495.961 linhas); o retrato muda a cada mês
+  sql: |
+    SELECT (SELECT count(*) FROM br_me_cnpj.socios) AS linhas,
+           (SELECT count(*) FROM br_me_cnpj.socios_historico WHERE no_ultimo_retrato) AS vinculos
+
+# --- lote 2026-11-30: CPF completado (completos e completos+mascarados por coluna) ---
+# Quando não há nenhum completo, a SQL devolve -1 no lugar de 0: o texto cita '[0-9]{11}', e o 0 casaria com qualquer 0 escrito nele.
+
+- gotcha: br_cgu_emendas_parlamentares/cpf_completado
+  sql: |
+    SELECT
+    (SELECT count(*) FROM br_cgu_emendas_parlamentares.por_favorecido WHERE regexp_full_match(documento_favorecido, '[0-9]{11}')) AS emendas_completos,
+    (SELECT count(*) FROM br_cgu_emendas_parlamentares.por_favorecido WHERE regexp_full_match(documento_favorecido, '[0-9]{11}') OR documento_favorecido LIKE '%*%') AS emendas_cpf
+
+- gotcha: br_comprasgov_sicaf/cpf_completado
+  sql: |
+    SELECT
+    (SELECT CASE WHEN count(*) = 0 THEN -1 ELSE count(*) END FROM br_comprasgov_sicaf.fornecedores WHERE regexp_full_match(cpf, '[0-9]{11}')) AS sicaf_completos,
+    (SELECT count(*) FROM br_comprasgov_sicaf.fornecedores WHERE regexp_full_match(cpf, '[0-9]{11}') OR cpf LIKE '%*%') AS sicaf_cpf
+
+- gotcha: br_cgu_cartao_pagamento/cpf_completado
+  sql: |
+    SELECT
+    (SELECT count(*) FROM br_cgu_cartao_pagamento.microdados_governo_federal WHERE regexp_full_match(cpf_portador, '[0-9]{11}')) AS governo_federal_completos,
+    (SELECT count(*) FROM br_cgu_cartao_pagamento.microdados_governo_federal WHERE regexp_full_match(cpf_portador, '[0-9]{11}') OR cpf_portador LIKE '%*%') AS governo_federal_cpf,
+    (SELECT count(*) FROM br_cgu_cartao_pagamento.microdados_defesa_civil WHERE regexp_full_match(cpf_portador, '[0-9]{11}')) AS defesa_civil_completos,
+    (SELECT count(*) FROM br_cgu_cartao_pagamento.microdados_defesa_civil WHERE regexp_full_match(cpf_portador, '[0-9]{11}') OR cpf_portador LIKE '%*%') AS defesa_civil_cpf
+
+- gotcha: br_cgu_seguro_defeso/cpf_completado
+  sql: |
+    SELECT
+    (SELECT count(*) FROM br_cgu_seguro_defeso.seguro_defeso WHERE regexp_full_match(cpf_favorecido, '[0-9]{11}')) AS seguro_defeso_completos,
+    (SELECT count(*) FROM br_cgu_seguro_defeso.seguro_defeso WHERE regexp_full_match(cpf_favorecido, '[0-9]{11}') OR cpf_favorecido LIKE '%*%') AS seguro_defeso_cpf
+
+- gotcha: br_minc_salic/cpf_completado
+  sql: |
+    SELECT
+    (SELECT count(*) FROM br_minc_salic.entidades WHERE regexp_full_match(cnpjcpf, '[0-9]{11}')) AS entidades_completos,
+    (SELECT count(*) FROM br_minc_salic.entidades WHERE regexp_full_match(cnpjcpf, '[0-9]{11}') OR cnpjcpf LIKE '%*%') AS entidades_cpf
+
+- gotcha: br_cgu_gas_do_povo/cpf_completado
+  sql: |
+    SELECT
+    (SELECT count(*) FROM br_cgu_gas_do_povo.gas_do_povo WHERE regexp_full_match(cpf_beneficiario, '[0-9]{11}')) AS gas_do_povo_completos,
+    (SELECT count(*) FROM br_cgu_gas_do_povo.gas_do_povo WHERE regexp_full_match(cpf_beneficiario, '[0-9]{11}') OR cpf_beneficiario LIKE '%*%') AS gas_do_povo_cpf
+
+- gotcha: br_bcb_penalidades/cpf_completado
+  sql: |
+    SELECT
+    (SELECT CASE WHEN count(*) = 0 THEN -1 ELSE count(*) END FROM br_bcb_penalidades.penalidades WHERE regexp_full_match("CPF_CNPJ", '[0-9]{11}')) AS penalidades_completos,
+    (SELECT count(*) FROM br_bcb_penalidades.penalidades WHERE regexp_full_match("CPF_CNPJ", '[0-9]{11}') OR "CPF_CNPJ" LIKE '%*%') AS penalidades_cpf
+
+- gotcha: br_cgu_pessoal_executivo_federal/cpf_completado
+  sql: |
+    SELECT
+    (SELECT count(*) FROM br_cgu_pessoal_executivo_federal.terceirizados WHERE regexp_full_match(cpf, '[0-9]{11}')) AS terceirizados_completos,
+    (SELECT count(*) FROM br_cgu_pessoal_executivo_federal.terceirizados WHERE regexp_full_match(cpf, '[0-9]{11}') OR cpf LIKE '%*%') AS terceirizados_cpf
+
+- gotcha: br_cgu_viagens/cpf_completado
+  sql: |
+    SELECT
+    (SELECT count(*) FROM br_cgu_viagens.viagem WHERE regexp_full_match(cpf_viajante, '[0-9]{11}')) AS viagem_completos,
+    (SELECT count(*) FROM br_cgu_viagens.viagem WHERE regexp_full_match(cpf_viajante, '[0-9]{11}') OR cpf_viajante LIKE '%*%') AS viagem_cpf
+
+- gotcha: br_capes_bolsas/cpf_completado
+  sql: |
+    SELECT
+    (SELECT count(*) FROM br_capes_bolsas.mobilidade_internacional WHERE regexp_full_match(cpf, '[0-9]{11}')) AS mobilidade_completos,
+    (SELECT count(*) FROM br_capes_bolsas.mobilidade_internacional WHERE regexp_full_match(cpf, '[0-9]{11}') OR cpf LIKE '%*%') AS mobilidade_cpf
+
+- gotcha: br_cgu_servidores_executivo_federal/cpf_completado
+  sql: |
+    SELECT
+    (SELECT count(*) FROM br_cgu_servidores_executivo_federal.cadastro_pensionistas WHERE regexp_full_match(cpf_instituidor_pensao, '[0-9]{11}')) AS instituidor_completos,
+    (SELECT count(*) FROM br_cgu_servidores_executivo_federal.cadastro_pensionistas WHERE regexp_full_match(cpf_instituidor_pensao, '[0-9]{11}') OR cpf_instituidor_pensao LIKE '%*%') AS instituidor_cpf,
+    (SELECT count(*) FROM br_cgu_servidores_executivo_federal.cadastro_pensionistas WHERE regexp_full_match(cpf_representante_legal, '[0-9]{11}')) AS representante_completos,
+    (SELECT count(*) FROM br_cgu_servidores_executivo_federal.cadastro_pensionistas WHERE regexp_full_match(cpf_representante_legal, '[0-9]{11}') OR cpf_representante_legal LIKE '%*%') AS representante_cpf
+
+- gotcha: br_cgu_pe_de_meia/cpf_completado
+  sql: |
+    SELECT
+    (SELECT count(*) FROM br_cgu_pe_de_meia.pe_de_meia WHERE regexp_full_match(cpf_responsavel, '[0-9]{11}')) AS responsavel_completos,
+    (SELECT count(*) FROM br_cgu_pe_de_meia.pe_de_meia WHERE regexp_full_match(cpf_responsavel, '[0-9]{11}') OR cpf_responsavel LIKE '%*%') AS responsavel_cpf,
+    (SELECT count(*) FROM br_cgu_pe_de_meia.pe_de_meia WHERE regexp_full_match(cpf_beneficiario, '[0-9]{11}')) AS beneficiario_completos,
+    (SELECT count(*) FROM br_cgu_pe_de_meia.pe_de_meia WHERE regexp_full_match(cpf_beneficiario, '[0-9]{11}') OR cpf_beneficiario LIKE '%*%') AS beneficiario_cpf
+
+- gotcha: br_ana_outorgas/cpf_completado
+  sql: |
+    SELECT
+    (SELECT count(*) FROM br_ana_outorgas.captacoes WHERE regexp_full_match(emp_nu_cpfcnpj, '[0-9]{11}')) AS captacoes_completos,
+    (SELECT count(*) FROM br_ana_outorgas.captacoes WHERE regexp_full_match(emp_nu_cpfcnpj, '[0-9]{11}') OR emp_nu_cpfcnpj LIKE '%*%') AS captacoes_cpf,
+    (SELECT count(*) FROM br_ana_outorgas.lancamentos WHERE regexp_full_match(emp_nu_cpfcnpj, '[0-9]{11}')) AS lancamentos_completos,
+    (SELECT count(*) FROM br_ana_outorgas.lancamentos WHERE regexp_full_match(emp_nu_cpfcnpj, '[0-9]{11}') OR emp_nu_cpfcnpj LIKE '%*%') AS lancamentos_cpf
+
+- gotcha: br_anm/cpf_completado
+  sql: |
+    SELECT
+    (SELECT CASE WHEN count(*) = 0 THEN -1 ELSE count(*) END FROM br_anm.scm_alvara_de_pesquisa WHERE regexp_full_match(cpf_cnpj_do_titular, '[0-9]{11}')) AS alvara_completos,
+    (SELECT count(*) FROM br_anm.scm_alvara_de_pesquisa WHERE regexp_full_match(cpf_cnpj_do_titular, '[0-9]{11}') OR cpf_cnpj_do_titular LIKE '%*%') AS alvara_cpf
+
+- gotcha: br_cgu_novo_bolsa_familia/cpf_completado
+  sql: |
+    SELECT
+    (SELECT count(*) FROM br_cgu_novo_bolsa_familia.novo_bolsa_familia WHERE regexp_full_match(cpf_favorecido, '[0-9]{11}')) AS bolsa_familia_completos,
+    (SELECT count(*) FROM br_cgu_novo_bolsa_familia.novo_bolsa_familia WHERE regexp_full_match(cpf_favorecido, '[0-9]{11}') OR cpf_favorecido LIKE '%*%') AS bolsa_familia_cpf
+
+- gotcha: br_cgu_beneficios_cidadao/cpf_completado
+  sql: |
+    SELECT
+    (SELECT CASE WHEN count(*) = 0 THEN -1 ELSE count(*) END FROM br_cgu_beneficios_cidadao.auxilio_emergencial WHERE regexp_full_match(cpf_responsavel, '[0-9]{11}')) AS cpf_responsavel_completos,
+    (SELECT count(*) FROM br_cgu_beneficios_cidadao.auxilio_emergencial WHERE regexp_full_match(cpf_responsavel, '[0-9]{11}') OR cpf_responsavel LIKE '%*%') AS cpf_responsavel_cpf,
+    (SELECT count(*) FROM br_cgu_beneficios_cidadao.bpc WHERE regexp_full_match(cpf_representante, '[0-9]{11}')) AS bpc_representante_completos,
+    (SELECT count(*) FROM br_cgu_beneficios_cidadao.bpc WHERE regexp_full_match(cpf_representante, '[0-9]{11}') OR cpf_representante LIKE '%*%') AS bpc_representante_cpf
+
+- gotcha: br_me_cnpj/cpf_completado
+  sql: |
+    SELECT
+      (SELECT count(*) FROM br_me_cnpj.socios WHERE regexp_full_match(documento, '[0-9]{11}')) AS socios_com_cpf,
+      (SELECT count(*) FROM br_me_cnpj.socios) AS socios_linhas,
+      (SELECT count(*) FROM br_me_cnpj.socios_historico WHERE regexp_full_match(documento, '[0-9]{11}')) AS historico_com_cpf,
+      (SELECT count(*) FROM br_me_cnpj.socios_historico) AS historico_linhas
+
+# --- lote 2026-11-30: gotchas PRF, ONS, INPE, IEPS, emendas ---
+- gotcha: br_prf_acidentes/sem_vitimas_quebra_2015
+  sql: |
+    SELECT count(*) FILTER (WHERE ano = 2010 AND classificacao_acidente = 'Sem Vítimas') AS sem_2010,
+           count(*) FILTER (WHERE ano = 2014 AND classificacao_acidente = 'Sem Vítimas') AS sem_2014,
+           count(*) FILTER (WHERE ano = 2015 AND classificacao_acidente = 'Sem Vítimas') AS sem_2015,
+           count(*) FILTER (WHERE ano = 2016 AND classificacao_acidente = 'Sem Vítimas') AS sem_2016,
+           count(*) FILTER (WHERE ano = 2023 AND classificacao_acidente = 'Sem Vítimas') AS sem_2023,
+           count(*) FILTER (WHERE ano = 2010 AND classificacao_acidente IN ('Com Vítimas Fatais', 'Com Vítimas Feridas')) AS com_2010,
+           count(*) FILTER (WHERE ano = 2023 AND classificacao_acidente IN ('Com Vítimas Fatais', 'Com Vítimas Feridas')) AS com_2023
+    FROM br_prf_acidentes.ocorrencia WHERE ano IN (2010, 2014, 2015, 2016, 2023)
+
+- gotcha: br_prf_acidentes/pessoa_causa_tipo_multiplica
+  sql: |
+    SELECT count(*) AS linhas_morto, count(DISTINCT id_pessoa) AS mortos_distintos
+    FROM br_prf_acidentes.pessoa_causa_tipo WHERE ano = 2023 AND indicador_morto
+
+- gotcha: br_prf_acidentes/so_rodovia_federal
+  sql: |
+    SELECT (SELECT sum(quantidade_mortos) FROM br_prf_acidentes.ocorrencia WHERE ano = 2023) AS mortos_prf,
+           (SELECT count(*) FROM br_ms_sim.microdados WHERE ano = 2023 AND substr(causa_basica,1,3) BETWEEN 'V01' AND 'V89') AS obitos_sim
+
+- gotcha: br_ons_avaliacao_operacao/geracao_vezes_1e8
+  por_que: a soma crua (9,463e15) em notação científica o verificador não lê; confere-se em TWh
+  sql: |
+    SELECT count(DISTINCT usina) AS usinas, count(*) AS linhas, round(sum(geracao) / 1e14, 1) AS twh
+    FROM br_ons_avaliacao_operacao.geracao_usina WHERE ano = 2023 AND tipo_usina = 'EOLIELETRICA'
+
+- gotcha: br_inpe_queimadas/duas_origens
+  por_que: o texto mede 2026 "até 07/10"; a janela é data_hora < 2026-10-07
+  sql: |
+    SELECT count(*) FILTER (WHERE ano = 2025) AS focos_2025,
+           count(*) FILTER (WHERE ano = 2026 AND data_hora < '2026-10-07') AS focos_2026
+    FROM br_inpe_queimadas.microdados WHERE ano IN (2025, 2026)
+
+- gotcha: br_inpe_queimadas/sentinela_999
+  sql: |
+    SELECT count(*) FILTER (WHERE dias_sem_chuva = -999) AS sem_chuva, count(*) FILTER (WHERE risco_fogo = -999) AS risco
+    FROM br_inpe_queimadas.microdados WHERE ano = 2025
+
+- gotcha: br_ieps_saude/municipio_sem_contagens
+  sql: |
+    SELECT count(*) AS linhas, count(n_leito_sus) + count(n_hosp) + count(n_leitouti_sus) + count(num_familias_bf) AS preenchidas
+    FROM br_ieps_saude.municipio
+
+- gotcha: br_ieps_saude/obitos_e_medicos_vazios
+  sql: |
+    SELECT (SELECT count(*) FROM br_ieps_saude.municipio) AS municipio, (SELECT count(*) FROM br_ieps_saude.regiao_saude) AS regiao_saude,
+           (SELECT count(*) FROM br_ieps_saude.macrorregiao) AS macrorregiao, (SELECT count(*) FROM br_ieps_saude.uf) AS uf,
+           (SELECT count(n_obitos) + count(n_med_ch) FROM br_ieps_saude.municipio) AS preenchidas
+
+- gotcha: br_cgu_emendas_parlamentares/destino_municipal_so_em_por_favorecido
+  sql: |
+    SELECT round(sum(valor_empenhado) / 1e9, 1) AS empenhado_bi,
+           round(100 * sum(valor_empenhado) FILTER (WHERE NOT regexp_full_match(coalesce(id_municipio_gasto, ''), '[0-9]{7}')) / sum(valor_empenhado), 1) AS pct_sem_ibge
+    FROM br_cgu_emendas_parlamentares.microdados
+
+- gotcha: br_cgu_emendas_parlamentares/banco_mandatario_infla_brasilia
+  sql: |
+    SELECT round(sum(valor_recebido) FILTER (WHERE natureza_juridica_favorecido ILIKE '%Economia Mista%') / 1e9, 1) AS mista_bi,
+           round(sum(valor_recebido) FILTER (WHERE regexp_matches(natureza_juridica_favorecido, '^Munic|Municipal')) / 1e9, 1) AS municipal_bi,
+           round(sum(valor_recebido) FILTER (WHERE regexp_matches(natureza_juridica_favorecido, '^Munic|Municipal') AND (tipo_emenda ILIKE '%Pix%' OR tipo_emenda ILIKE '%transfer%especia%')) / 1e9, 1) AS pix_bi
+    FROM br_cgu_emendas_parlamentares.por_favorecido WHERE ano BETWEEN 2023 AND 2025
+
+- gotcha: br_cgu_emendas_parlamentares/id_municipio_por_nome
+  sql: |
+    SELECT count(*) FILTER (WHERE id_municipio IS NULL) AS sem_municipio, count(*) AS linhas,
+           round(100 * sum(valor_recebido) FILTER (WHERE id_municipio IS NULL) / sum(valor_recebido), 2) AS pct_valor
+    FROM br_cgu_emendas_parlamentares.por_favorecido
+
+- gotcha: br_cgu_emendas_parlamentares/emendas_mais_nova_que_microdados
+  sql: |
+    SELECT (SELECT count(*) FROM br_cgu_emendas_parlamentares.emendas) AS emendas,
+           (SELECT count(*) FROM br_cgu_emendas_parlamentares.microdados) AS microdados
+
+- gotcha: br_cgu_emendas_parlamentares/autor_nem_sempre_parlamentar
+  sql: |
+    SELECT round(100 * sum(valor_empenhado) FILTER (WHERE nome_autor_emenda ILIKE '%RELATOR GERAL%' OR nome_autor_emenda ILIKE 'COM.%' OR nome_autor_emenda ILIKE 'BANCADA%' OR nome_autor_emenda ILIKE 'Sem informa%') / sum(valor_empenhado), 1) AS pct_sem_parlamentar,
+           round(sum(valor_empenhado) FILTER (WHERE nome_autor_emenda ILIKE '%RELATOR GERAL%' AND ano_emenda BETWEEN 2016 AND 2022) / 1e9, 1) AS relator_bi,
+           round(sum(valor_empenhado) FILTER (WHERE nome_autor_emenda ILIKE 'Sem informa%' AND ano_emenda BETWEEN 2014 AND 2020) / 1e9, 1) AS sem_informacao_bi
+    FROM br_cgu_emendas_parlamentares.emendas
+
+# --- lote 2026-11-30: gotchas SICAF, MGI, MJ, MTE, TCU, BCB, ANS, SAEB, SICOR, SICAR, CNO, execução estadual ---
+- gotcha: br_comprasgov_sicaf/duplica_mgi
+  sql: |
+    SELECT count(DISTINCT m.cnpj) AS cnpj_mgi, count(DISTINCT m.cnpj) FILTER (WHERE s.cnpj IS NOT NULL) AS casam_sicaf
+    FROM br_mgi_compras_publicas.fornecedor m
+    LEFT JOIN br_comprasgov_sicaf.fornecedores s ON s.cnpj = m.cnpj AND s.ativo = m.indicador_fornecedor_ativo
+    WHERE m.cnpj IS NOT NULL
+
+- gotcha: br_mgi_compras_publicas/fornecedor_duplica_sicaf
+  sql: |
+    SELECT count(DISTINCT m.cnpj) AS cnpj_mgi, count(DISTINCT m.cnpj) FILTER (WHERE s.cnpj IS NOT NULL) AS casam_sicaf
+    FROM br_mgi_compras_publicas.fornecedor m
+    LEFT JOIN br_comprasgov_sicaf.fornecedores s ON s.cnpj = m.cnpj AND s.ativo = m.indicador_fornecedor_ativo
+    WHERE m.cnpj IS NOT NULL
+
+- gotcha: br_mj_consumidorgovbr/2019_sem_data_abertura
+  sql: |
+    SELECT count(*) FILTER (WHERE "Data Abertura" IS NULL AND arquivo_origem LIKE '%2019%') AS nula_2019,
+           count(*) FILTER (WHERE arquivo_origem LIKE '%2019%') AS linhas_2019
+    FROM br_mj_consumidorgovbr.reclamacoes
+
+- gotcha: br_mj_consumidorgovbr/data_finalizacao_dois_formatos
+  por_que: os arquivos "finalizadas_AAAA-MM" de 2025-26 entram em ISO e fazem o ISO crescer sobre o texto
+  sql: |
+    SELECT count(*) FILTER (WHERE regexp_full_match("Data Finalização", '[0-9]{4}-[0-9]{2}-[0-9]{2}.*')) AS iso,
+           count(*) FILTER (WHERE regexp_full_match("Data Finalização", '[0-9]{2}/[0-9]{2}/[0-9]{4}.*')) AS dd_mm_aaaa,
+           count(*) FILTER (WHERE "Data Finalização" IS NULL) AS nulas
+    FROM br_mj_consumidorgovbr.reclamacoes
+
+- gotcha: br_mte_listasuja/historico_sao_retratos
+  por_que: o texto mede as duas primeiras coletas (25/09 e 09/10/2026); a recorte fixa essas duas datas
+  sql: |
+    SELECT count(*) AS linhas, count(*) FILTER (WHERE data_coleta = '2026-09-25') AS coleta_1, count(*) FILTER (WHERE data_coleta = '2026-10-09') AS coleta_2,
+           count(DISTINCT cpf_cnpj) AS documentos, sum(trabalhadores_envolvidos) AS trabalhadores
+    FROM br_mte_listasuja.empregadores_historico WHERE data_coleta IN ('2026-09-25', '2026-10-09')
+
+- gotcha: br_mte_listasuja/pessoa_fisica_e_ente_publico
+  sql: |
+    SELECT count(DISTINCT cpf_cnpj) FILTER (WHERE tipo_documento = 'CNPJ') AS cnpj, count(DISTINCT cpf_cnpj) FILTER (WHERE tipo_documento = 'CPF') AS cpf,
+           count(DISTINCT cpf_cnpj) FILTER (WHERE tipo_documento = 'CPF' AND cnae LIKE '97%') AS cpf_servico_domestico
+    FROM br_mte_listasuja.empregadores_historico
+
+- gotcha: br_tcu_dadosabertos/data_sessao_texto
+  sql: SELECT count(*) AS linhas FROM br_tcu_dadosabertos.dados
+
+- gotcha: br_bcb_ifdata/um_tipo_e_um_relatorio
+  sql: |
+    SELECT round(sum(saldo) / 1e12, 2) AS ativo_tri
+    FROM br_bcb_ifdata.relatorio WHERE ano_mes = 202412 AND tipo_instituicao = 1 AND nome_relatorio = 'Resumo' AND nome_coluna = 'Ativo Total'
+
+- gotcha: br_ans_operadoras/registro_ans_muda_de_nome_e_perde_zero
+  sql: |
+    WITH cad AS (SELECT REGISTRO_OPERADORA r FROM br_ans_operadoras.operadoras_ativas UNION SELECT REGISTRO_OPERADORA FROM br_ans_operadoras.operadoras_canceladas),
+         cadl AS (SELECT DISTINCT lpad(r, 6, '0') r FROM cad)
+    SELECT (SELECT count(DISTINCT lpad(REGISTRO_OPERADORA, 6, '0')) FROM br_ans_operadoras.penalidades) AS pen_operadoras,
+           (SELECT count(DISTINCT lpad(REGISTRO_OPERADORA, 6, '0')) FROM br_ans_operadoras.penalidades WHERE lpad(REGISTRO_OPERADORA, 6, '0') IN (SELECT r FROM cadl)) AS pen_casam,
+           (SELECT count(DISTINCT CD_OPERADORA) FROM br_ans_operadoras.ressarcimento_sus_hc) AS hc_total,
+           (SELECT count(DISTINCT CD_OPERADORA) FROM br_ans_operadoras.ressarcimento_sus_hc WHERE CD_OPERADORA IN (SELECT r FROM cad)) AS hc_sem_lpad
+
+- gotcha: br_ans_operadoras/cnpj_so_no_cadastro
+  sql: |
+    SELECT (SELECT count(*) FROM br_ans_operadoras.operadoras_ativas) AS ativas, (SELECT count(*) FROM br_ans_operadoras.operadoras_canceladas) AS canceladas,
+           count(*) AS penalidades, count(*) FILTER (WHERE regexp_full_match(CNPJ, '[0-9]{2}\.[0-9]{3}\.[0-9]{3}/[0-9]{4}-[0-9]{2}')) AS formato_pontuado,
+           count(*) FILTER (WHERE CNPJ IS NULL OR CNPJ = '') AS sem_cnpj,
+           count(DISTINCT CNPJ) FILTER (WHERE regexp_replace(CNPJ, '\D', '', 'g') IN (SELECT CNPJ FROM br_ans_operadoras.operadoras_ativas UNION SELECT CNPJ FROM br_ans_operadoras.operadoras_canceladas)) AS cnpjs_casam
+    FROM br_ans_operadoras.penalidades
+
+- gotcha: br_ans_operadoras/plano_de_contas_hierarquico
+  sql: |
+    SELECT count(*) AS linhas, count(VL_SALDO_INICIAL) AS com_saldo_inicial
+    FROM br_ans_operadoras.demonstracoes_contabeis
+
+- gotcha: br_ans_operadoras/ressarcimento_em_duas_tabelas
+  sql: |
+    SELECT (SELECT count(*) FROM br_ans_operadoras.ressarcimento_sus_atendimentos) AS atendimentos,
+           (SELECT count(*) FROM br_ans_operadoras.ressarcimento_sus_beneficiarios) AS beneficiarios,
+           (SELECT round(sum(VALOR_COBRADO) / 1e9, 2) FROM br_ans_operadoras.ressarcimento_sus_atendimentos) AS cobrado_bi,
+           (SELECT round(VALOR_COBRADO_ACUMULADO / 1e9, 2) FROM br_ans_operadoras.ressarcimento_sus_cobranca_arrecadacao ORDER BY COMPETENCIA DESC LIMIT 1) AS acumulado_bi
+
+- gotcha: br_inep_saeb/agregado_para_em_2021
+  sql: |
+    SELECT (SELECT max(ano) FROM br_inep_saeb.brasil) AS ultimo_ano_agregado,
+           (SELECT count(*) FROM br_inep_saeb.aluno_ef_9ano WHERE ano = 2023) AS linhas_2023,
+           (SELECT round(sum(proficiencia_saeb * peso_aluno) / sum(peso_aluno), 1) FROM br_inep_saeb.aluno_ef_9ano WHERE ano = 2023 AND disciplina = 'MT') AS media_mt
+
+- gotcha: br_bcb_sicor/proagro_sem_ano_na_fonte
+  sql: |
+    SELECT count(*) FILTER (WHERE ano_emissao IS NULL) AS sem_ano, count(*) AS linhas,
+           round(100.0 * count(*) FILTER (WHERE ano_emissao IS NULL) / count(*), 1) AS pct
+    FROM br_bcb_sicor.proagro_parcela
+
+- gotcha: br_bcb_sicor/proagro_cop_chave_repetida
+  sql: |
+    SELECT count(*) AS linhas, count(*) - count(DISTINCT (id_referencia_bacen, numero_ordem)) AS a_mais
+    FROM br_bcb_sicor.proagro_cop
+
+- gotcha: br_bcb_sicor/proagro_gleba_wkt_invalido
+  sql: |
+    SELECT count(*) FILTER (WHERE geometria IS NULL AND geometria_original IS NOT NULL) AS nula_com_original, count(*) AS linhas
+    FROM br_bcb_sicor.proagro_rcp_gleba
+
+- gotcha: br_sfb_sicar/app_total_agrega
+  sql: SELECT round(sum(area) / 1e6, 2) AS app_total_mi_ha FROM br_sfb_sicar.app WHERE tipo = 'APP_TOTAL'
+
+- gotcha: br_sfb_sicar/area_imovel_e_serie_mensal
+  por_que: o texto diz que a tabela guarda 10 fotos mensais (79,3 mi linhas); hoje guarda uma só e as séries foram para area_imovel_historico
+  sql: |
+    SELECT (SELECT count(DISTINCT data_extracao) FROM br_sfb_sicar.area_imovel) AS fotos,
+           count(*) AS imoveis_foto, round(sum(area) / 1e6, 1) AS mi_ha, round(sum(area) FILTER (WHERE status <> 'CA') / 1e6, 1) AS mi_ha_sem_cancelados
+    FROM br_sfb_sicar.area_imovel WHERE data_extracao = DATE '2025-10-15'
+
+- gotcha: br_rf_cno/snapshot_por_extracao
+  sql: |
+    SELECT count(DISTINCT data_extracao) AS extracoes,
+           count(*) FILTER (WHERE data_extracao = (SELECT max(data_extracao) FROM br_rf_cno.microdados)) AS linhas_ultima
+    FROM br_rf_cno.microdados
+
+- gotcha: br_rf_cno/id_responsavel_nan
+  por_que: o texto mede a extração de 2025-07-28, a última na época; a SQL usa a última de hoje
+  sql: |
+    SELECT count(*) AS linhas, count(*) FILTER (WHERE id_responsavel = 'nan') AS nan, count(*) FILTER (WHERE regexp_full_match(id_responsavel, '[0-9]{14}')) AS cnpj
+    FROM br_rf_cno.microdados WHERE data_extracao = (SELECT max(data_extracao) FROM br_rf_cno.microdados)
+
+- gotcha: br_bd_execucao_estadual/pe_2009_quatrilhoes
+  sql: |
+    SELECT count(*) FILTER (WHERE valor_pago >= 1e12) AS linhas, round(sum(valor_pago) FILTER (WHERE valor_pago >= 1e12) / 1e12) AS quatrilhoes_tri,
+           round(sum(valor_pago) FILTER (WHERE valor_pago < 1e12) / 1e12, 2) AS resto_tri
+    FROM br_bd_execucao_estadual.despesa
+
+- gotcha: br_bd_execucao_estadual/mes_nulo_e_mes_0_13
+  sql: |
+    SELECT count(*) FILTER (WHERE mes IS NULL) AS mes_nulo, round(sum(valor_pago) FILTER (WHERE mes IS NULL) / 1e9, 1) AS bi,
+           count(*) FILTER (WHERE mes = 0) AS mes_0, count(*) FILTER (WHERE mes = 13) AS mes_13
+    FROM br_bd_execucao_estadual.despesa
+
+# --- lote 2026-11-30: gotchas censo, SINAN, CAGED, STJ, PIRLS, Senatran, ONS, DETER, Anatel, MPS, PTAX, CVM, SIA, SIH, comunicabr, sinesp ---
+- gotcha: br_ibge_censo_2022/sigilo_e_null
+  sql: |
+    SELECT count(*) AS municipios, sum(pessoas) AS pessoas, sum(pessoas) FILTER (WHERE id_municipio = '3550308') AS sao_paulo
+    FROM br_ibge_censo_2022.agregados_municipio
+
+- gotcha: br_ibge_censo_2022/bairro_repetido
+  sql: |
+    SELECT count(*) AS linhas, count(DISTINCT id_bairro) AS bairros,
+           min(pessoas) FILTER (WHERE id_bairro = '3205200069') AS menor, max(pessoas) FILTER (WHERE id_bairro = '3205200069') AS maior
+    FROM br_ibge_censo_2022.agregados_bairro
+
+- gotcha: br_ibge_censo_2022/favela_e_por_setor
+  sql: |
+    SELECT (SELECT count(*) FROM br_ibge_censo_2022.favela_setor) AS setores, (SELECT count(DISTINCT id_favela) FROM br_ibge_censo_2022.favela_setor) AS favelas,
+           (SELECT count(*) FROM br_ibge_censo_2022.favela_entorno_cobertura) AS cobertura
+
+- gotcha: br_ibge_censo_2022/sidra_formato_longo
+  sql: |
+    SELECT count(*) AS celulas, count(DISTINCT id_tabela) AS tabelas, count(*) FILTER (WHERE simbolo IS NOT NULL) AS com_simbolo,
+           (SELECT valor FROM br_ibge_censo_2022.sidra_recortes WHERE id_tabela = '9608' AND localidade = 'Brasil' AND variavel = 'Pessoas indígenas' AND coalesce(categoria_1,'Total') = 'Total' AND coalesce(categoria_2,'Total') = 'Total' AND coalesce(categoria_3,'Total') = 'Total' LIMIT 1) AS indigenas_brasil,
+           (SELECT count(*) FROM br_ibge_censo_2022.sidra_recortes_tabelas) AS indice, (SELECT count(*) FROM br_ibge_censo_2022.sidra_recortes_tabelas WHERE no_espelho) AS no_espelho
+    FROM br_ibge_censo_2022.sidra_recortes
+
+- gotcha: br_ibge_censo_2022/setor_pct_em_tabelas_separadas
+  sql: SELECT count(*) AS setores, sum(v03196) AS quilombolas FROM br_ibge_censo_2022.setor_censitario_pessoas_quilombolas
+
+- gotcha: br_ms_sinan_violencia/nu_ano_vazio_2020
+  sql: |
+    SELECT count(*) FILTER (WHERE ano_sinan = 2020) AS linhas_2020, count(*) FILTER (WHERE ano_sinan = 2019) AS linhas_2019,
+           count(*) FILTER (WHERE ano_sinan = 2019 AND nu_ano = '') AS vazios_2019
+    FROM br_ms_sinan_violencia.microdados_violencia
+
+- gotcha: br_ms_sinan_violencia/ano_2022_magro
+  por_que: o texto diz 159.576 em 2022; hoje há 442.680 (a fonte completou o ano ou a raspagem foi refeita) e a nota "2022 magro" perdeu o sentido
+  sql: |
+    SELECT count(*) FILTER (WHERE ano_sinan = 2021) AS a2021, count(*) FILTER (WHERE ano_sinan = 2022) AS a2022, count(*) FILTER (WHERE ano_sinan = 2023) AS a2023
+    FROM br_ms_sinan_violencia.microdados_violencia
+
+- gotcha: br_me_caged/duas_origens_na_mesma_tabela
+  sql: |
+    SELECT count(*) FILTER (WHERE (ano = 2025 AND mes >= 8) OR (ano = 2026 AND mes <= 8)) AS linhas_13_meses,
+           sum(saldo_movimentacao) FILTER (WHERE ano = 2025 AND mes = 8) AS saldo_ago_2025,
+           count(*) FILTER (WHERE ano = 2025 AND mes = 8 AND id_municipio IS NULL) AS sem_municipio_ago_2025,
+           count(*) FILTER (WHERE ano = 2026 AND mes = 8 AND id_municipio IS NULL) AS sem_municipio_ago_2026
+    FROM br_me_caged.microdados_movimentacao WHERE (ano = 2025 AND mes >= 8) OR ano = 2026
+
+- gotcha: br_inep_formacao_docente/modalidade_soma_percentual
+  sql: |
+    SELECT (SELECT round(max(s), 1) FROM (SELECT sum(percentual) s FROM br_inep_formacao_docente.uf GROUP BY ano, sigla_uf, grupo, rede, tipo_localizacao)) AS sem_modalidade,
+           (SELECT round(max(s), 1) FROM (SELECT sum(percentual) s FROM br_inep_formacao_docente.uf GROUP BY ano, sigla_uf, grupo, rede, tipo_localizacao, modalidade)) AS com_modalidade
+
+- gotcha: br_anvisa_medicamentos_industrializados/tabela_cortada_em_10_milhoes
+  por_que: o texto diz que a tabela tem exatamente 10.000.000 de linhas (recorte); hoje tem 615 milhões, a tabela foi recarregada inteira
+  sql: |
+    SELECT count(*) AS linhas, count(*) FILTER (WHERE ano = 2020) AS a2020, count(*) FILTER (WHERE ano = 2021) AS a2021
+    FROM br_anvisa_medicamentos_industrializados.microdados
+
+- gotcha: br_mp_pep/nao_e_pessoa_exposta
+  sql: SELECT count(*) AS linhas FROM br_mp_pep.cargos_funcoes
+
+- gotcha: br_stj_dadosabertos/linhas_duplicadas
+  sql: |
+    SELECT count(*) AS linhas, count(DISTINCT SeqDocumento) AS documentos,
+           count(*) FILTER (WHERE year(dataPublicacao) = 2021) AS linhas_2021, count(DISTINCT SeqDocumento) FILTER (WHERE year(dataPublicacao) = 2021) AS documentos_2021
+    FROM br_stj_dadosabertos.documentos
+
+- gotcha: br_stj_dadosabertos/data_publicacao_texto
+  sql: |
+    SELECT count(DISTINCT SeqDocumento) FILTER (WHERE year(dataPublicacao) = 2021) AS docs_2021, count(DISTINCT SeqDocumento) FILTER (WHERE year(dataPublicacao) = 2025) AS docs_2025,
+           count(*) AS linhas
+    FROM br_stj_dadosabertos.documentos
+
+- gotcha: world_iea_pirls/sem_brasil
+  sql: |
+    SELECT count(DISTINCT country_iso3_code) AS codigos
+    FROM world_iea_pirls.student_achievement
+
+- gotcha: br_senatran_frota/linha_total_dobra_soma
+  sql: |
+    SELECT sum(quantidade) AS tudo, sum(quantidade) FILTER (WHERE tipo_veiculo = 'total') AS linha_total, count(DISTINCT tipo_veiculo) FILTER (WHERE tipo_veiculo <> 'total') AS tipos
+    FROM br_senatran_frota.municipio_tipo WHERE ano = 2023 AND mes = 12
+
+- gotcha: br_senatran_frota/frota_e_estoque_mensal
+  sql: |
+    SELECT round(sum(quantidade) FILTER (WHERE ano = 2022) / 1e6, 1) AS dez_2022_mi, round(sum(quantidade) FILTER (WHERE ano = 2023) / 1e6, 1) AS dez_2023_mi
+    FROM br_senatran_frota.municipio_tipo WHERE mes = 12 AND tipo_veiculo = 'total' AND ano IN (2022, 2023)
+
+- gotcha: br_senatran_frota/municipio_nao_informado
+  sql: |
+    SELECT (SELECT min(n) FROM (SELECT count(*) n FROM br_senatran_frota.municipio_tipo WHERE id_municipio IS NULL OR municipio ILIKE '%NAO INFORMADO%' GROUP BY ano)) AS menos,
+           (SELECT max(n) FROM (SELECT count(*) n FROM br_senatran_frota.municipio_tipo WHERE id_municipio IS NULL OR municipio ILIKE '%NAO INFORMADO%' GROUP BY ano)) AS mais,
+           (SELECT sum(quantidade) FROM br_senatran_frota.municipio_tipo WHERE ano = 2023 AND mes = 12 AND tipo_veiculo = 'total' AND sigla_uf = 'SP' AND (id_municipio IS NULL OR municipio ILIKE '%NAO INFORMADO%')) AS sp_dez_2023
+
+- gotcha: br_ons_estimativa_custos/sin_e_soma_dos_subsistemas
+  sql: |
+    SELECT round(sum(geracao_eolica_verificada) FILTER (WHERE id_subsistema = 'N') / 1e14, 1) AS n, round(sum(geracao_eolica_verificada) FILTER (WHERE id_subsistema = 'NE') / 1e14, 1) AS ne,
+           round(sum(geracao_eolica_verificada) FILTER (WHERE id_subsistema = 'S') / 1e14, 1) AS s, round(sum(geracao_eolica_verificada) FILTER (WHERE id_subsistema = 'SE') / 1e14, 1) AS se,
+           round(sum(geracao_eolica_verificada) FILTER (WHERE id_subsistema = 'SIN') / 1e14, 1) AS sin
+    FROM br_ons_estimativa_custos.balanco_energia_subsistemas WHERE ano = 2023
+
+- gotcha: br_inpe_deter/pantanal_e_queimada
+  sql: |
+    SELECT count(*) FILTER (WHERE class_name = 'cicatriz de queimada') AS cicatriz, count(*) AS alertas,
+           round(100.0 * count(*) FILTER (WHERE class_name = 'cicatriz de queimada') / count(*)) AS pct
+    FROM br_inpe_deter.avisos WHERE bioma_arquivo = 'pantanal'
+
+- gotcha: br_inpe_deter/municipio_por_centroide
+  sql: |
+    SELECT count(*) FILTER (WHERE bioma_arquivo = 'pantanal' AND GEOCODIBGE IS NOT NULL) AS pantanal,
+           count(*) FILTER (WHERE bioma_arquivo = 'nao_floresta_amz' AND GEOCODIBGE IS NOT NULL) AS nao_floresta_amz
+    FROM br_inpe_deter.avisos
+
+- gotcha: br_anatel_telefonia_movel/densidade_por_100_habitantes
+  sql: |
+    SELECT (SELECT round(densidade, 3) FROM br_anatel_telefonia_movel.densidade_brasil WHERE ano = 2026 AND mes = 8) AS densidade_2026_08,
+           (SELECT sum(acessos) FROM br_anatel_telefonia_movel.microdados WHERE ano = 2022 AND mes = 12 AND produto NOT IN ('PONTO_DE_SERVICO', 'M2M')) AS acessos_2022_12,
+           (SELECT round(densidade, 3) FROM br_anatel_telefonia_movel.densidade_brasil WHERE ano = 2022 AND mes = 12) AS densidade_2022_12
+
+- gotcha: br_anatel_telefonia_movel/densidade_com_meses_vazios
+  sql: |
+    SELECT (SELECT count(*) FILTER (WHERE densidade IS NULL) FROM br_anatel_telefonia_movel.densidade_brasil) AS brasil_nulos, (SELECT count(*) FROM br_anatel_telefonia_movel.densidade_brasil) AS brasil_linhas,
+           (SELECT count(*) FILTER (WHERE densidade IS NULL) FROM br_anatel_telefonia_movel.densidade_uf) AS uf_nulos, (SELECT count(*) FROM br_anatel_telefonia_movel.densidade_uf) AS uf_linhas
+
+- gotcha: br_anatel_telefonia_movel/dois_ddd
+  sql: |
+    SELECT count(*) FILTER (WHERE ddd = ddd_chip) AS iguais, round(sum(acessos) FILTER (WHERE ddd = ddd_chip) / 1e6, 2) AS iguais_mi_acessos,
+           count(*) FILTER (WHERE ddd <> ddd_chip) AS diferentes, round(sum(acessos) FILTER (WHERE ddd <> ddd_chip) / 1e6, 2) AS diferentes_mi_acessos,
+           round(sum(acessos) FILTER (WHERE ddd = '19' AND ddd_chip = '11') / 1e6, 2) AS d19_chip11_mi, round(sum(acessos) FILTER (WHERE ddd = '11' AND ddd_chip = '19') / 1e6, 2) AS d11_chip19_mi
+    FROM br_anatel_telefonia_movel.microdados WHERE ano = 2024 AND mes = 12
+
+- gotcha: br_anatel_telefonia_movel/acessos_nulo_nao_e_zero
+  por_que: o texto (1.650.821 de 176.986.031) é de out/2026; a tabela cresce a cada mês
+  sql: SELECT count(*) FILTER (WHERE acessos IS NULL) AS nulos, count(*) AS linhas FROM br_anatel_telefonia_movel.microdados
+
+- gotcha: br_mps_beneficios/rotulo_truncado
+  sql: |
+    SELECT sum(quantidade) FILTER (WHERE especie_beneficio_rotulo = 'Aposentadoria por Id') AS rotulo_truncado,
+           sum(quantidade) FILTER (WHERE especie_beneficio_rotulo LIKE 'Aposent. por Idade%') AS rotulo_oficial
+    FROM br_mps_beneficios.beneficio_mantido_municipio_mes WHERE ano = 2024 AND mes = 12
+
+- gotcha: br_bcb_ptax/ptax_e_o_fechamento
+  sql: |
+    SELECT count(*) AS dias,
+           count(*) FILTER (WHERE EXISTS (SELECT 1 FROM br_bcb_ptax.cotacao_moeda_dia m WHERE m.data = d.data AND m.moeda = 'USD' AND m.tipo_boletim = 'Fechamento' AND m.cotacao_venda = d.cotacao_venda)) AS casam,
+           count(*) FILTER (WHERE (SELECT count(*) FROM br_bcb_ptax.cotacao_moeda_dia m WHERE m.data = d.data AND m.moeda = 'USD' AND m.tipo_boletim = 'Fechamento') > 1) AS dois_fechamentos
+    FROM br_bcb_ptax.cotacao_dolar_dia d
+
+- gotcha: br_cvm_cia_aberta/dois_exercicios_por_documento
+  sql: |
+    SELECT count(*) FILTER (WHERE ORDEM_EXERC = 'ÚLTIMO') AS ultimo, count(*) FILTER (WHERE ORDEM_EXERC = 'PENÚLTIMO') AS penultimo,
+           max(VL_CONTA) FILTER (WHERE ORDEM_EXERC = 'ÚLTIMO' AND CD_CVM = '009512' AND DT_REFER = '2024-12-31' AND CD_CONTA = '3.01') AS petrobras_ultimo,
+           max(VL_CONTA) FILTER (WHERE ORDEM_EXERC = 'PENÚLTIMO' AND CD_CVM = '009512' AND DT_REFER = '2024-12-31' AND CD_CONTA = '3.01') AS petrobras_penultimo
+    FROM br_cvm_cia_aberta.dfp_dre_con
+
+- gotcha: br_cvm_cia_aberta/escala_moeda
+  sql: |
+    SELECT count(*) FILTER (WHERE ESCALA_MOEDA = 'MIL') AS mil, count(*) FILTER (WHERE ESCALA_MOEDA = 'UNIDADE') AS unidade
+    FROM br_cvm_cia_aberta.dfp_dre_con
+
+- gotcha: br_cvm_cia_aberta/cnpj_pontuado
+  sql: |
+    SELECT count(*) AS linhas, count(*) FILTER (WHERE regexp_full_match(CNPJ_CIA, '[0-9]{2}\.[0-9]{3}\.[0-9]{3}/[0-9]{4}-[0-9]{2}')) AS pontuados,
+           count(DISTINCT CNPJ_CIA) AS cnpjs,
+           count(DISTINCT CNPJ_CIA) FILTER (WHERE regexp_replace(CNPJ_CIA, '\D', '', 'g') IN (SELECT cnpj_basico || cnpj_ordem || cnpj_dv FROM br_me_cnpj.estabelecimentos WHERE identificador_matriz_filial = 1)) AS casam
+    FROM br_cvm_cia_aberta.cadastro
+
+- gotcha: br_ms_sia/id_paciente_proto_e_municipio
+  sql: |
+    SELECT count(DISTINCT id_paciente_proto) FILTER (WHERE instrumento_registro <> 'C') AS distintos,
+           count(DISTINCT id_paciente_proto) FILTER (WHERE instrumento_registro <> 'C' AND id_paciente_proto IN (SELECT id_municipio_6 FROM br_bd_diretorios_brasil.municipio)) AS casam_diretorio,
+           count(DISTINCT id_paciente_proto) FILTER (WHERE instrumento_registro = 'C') AS distintos_bpa_c
+    FROM br_ms_sia.producao_ambulatorial WHERE ano = 2022 AND mes = 6
+
+- gotcha: br_ms_sia/bpa_consolidado_sem_paciente
+  sql: |
+    SELECT count(*) FILTER (WHERE instrumento_registro = 'C') AS linhas_bpa_c, sum(quantidade_aprovada_procedimento) FILTER (WHERE instrumento_registro = 'C') AS procedimentos_bpa_c,
+           sum(quantidade_aprovada_procedimento) AS procedimentos_total, count(cid_principal_categoria) FILTER (WHERE instrumento_registro = 'C') AS com_cid_bpa_c
+    FROM br_ms_sia.producao_ambulatorial WHERE ano = 2022 AND mes = 6
+
+- gotcha: br_inep_educacao_especial/etapa_ensino_soma_a_mais
+  sql: |
+    SELECT (SELECT sum(quantidade_matricula) FROM br_inep_educacao_especial.etapa_ensino WHERE ano = 2024 AND tipo_classe = 'Classes Comuns') AS etapa_ensino,
+           (SELECT sum(quantidade_matricula) FROM br_inep_educacao_especial.localizacao WHERE ano = 2024 AND tipo_classe = 'Classes Comuns') AS localizacao,
+           (SELECT sum(quantidade_matricula) FROM br_inep_educacao_especial.tempo_ensino WHERE ano = 2024 AND tipo_classe = 'Classes Comuns') AS tempo_ensino,
+           (SELECT sum(quantidade_matricula) FROM br_inep_educacao_especial.sexo_raca_cor WHERE ano = 2024 AND tipo_classe = 'Classes Comuns') AS sexo_raca_cor
+
+- gotcha: br_presidencia_comunicabr/uma_coleta_por_arquivo
+  por_que: o texto diz 1 coleta no disco (2026-10-13); desde 2026-11-25 há duas na tabela, e somar a view conta cada valor duas vezes
+  sql: |
+    SELECT count(DISTINCT data_coleta) AS coletas, count(*) FILTER (WHERE data_coleta = '2026-10-13') AS linhas_coleta_1
+    FROM br_presidencia_comunicabr.municipio
+
+- gotcha: br_presidencia_comunicabr/total_e_partes_na_mesma_coluna
+  sql: |
+    SELECT max(valor) FILTER (WHERE variavel = 'Total de Beneficiados BPC') AS total, max(valor) FILTER (WHERE variavel = 'Total de Beneficiados BPC - Idoso') AS idoso,
+           max(valor) FILTER (WHERE variavel = 'Total de Beneficiados BPC - PCD') AS pcd
+    FROM br_presidencia_comunicabr.municipio WHERE id_municipio = '3303401' AND ano = 2025 AND data_coleta = '2026-10-13'
+
+- gotcha: br_presidencia_comunicabr/quantidade_e_valor_em_blocos_diferentes
+  sql: |
+    SELECT max(valor) FILTER (WHERE variavel = 'Famílias Beneficiadas' AND programa = 'Bolsa Família') AS familias,
+           max(valor) FILTER (WHERE variavel = 'Valor transferido - Bolsa Família') AS valor
+    FROM br_presidencia_comunicabr.municipio WHERE id_municipio = '3303401' AND ano = 2025 AND data_coleta = '2026-10-13'
+
+- gotcha: br_presidencia_comunicabr/percentual_em_fracao_e_acima_de_1
+  sql: |
+    SELECT count(*) FILTER (WHERE variavel LIKE 'Cobertura Vacinal%' AND valor > 1) AS acima_de_1, count(*) FILTER (WHERE variavel LIKE 'Cobertura Vacinal%') AS celulas,
+           max(valor) FILTER (WHERE variavel LIKE 'Cobertura Vacinal%') AS maximo, max(valor) FILTER (WHERE variavel = 'Percentual de Mulheres' AND id_municipio = '3303401') AS mulheres_nova_friburgo
+    FROM br_presidencia_comunicabr.municipio WHERE data_coleta = '2026-10-13'
+
+- gotcha: br_presidencia_comunicabr/unidades_he_e_dolar
+  sql: |
+    SELECT count(DISTINCT programa) FILTER (WHERE unidade = 'HE') AS programas_he, count(DISTINCT programa) FILTER (WHERE unidade = 'U$') AS programas_dolar,
+           round(max(valor) FILTER (WHERE unidade = 'U$' AND ano = 2023) / 1e9, 1) AS balanca_2023_bi
+    FROM (SELECT programa, unidade, ano, valor FROM br_presidencia_comunicabr.municipio WHERE data_coleta = '2026-10-13'
+          UNION ALL SELECT programa, unidade, ano, valor FROM br_presidencia_comunicabr.uf WHERE data_coleta = '2026-10-13'
+          UNION ALL SELECT programa, unidade, ano, valor FROM br_presidencia_comunicabr.brasil WHERE data_coleta = '2026-10-13')
+
+- gotcha: br_mj_sinesp/uf_mes_nao_e_soma_de_municipio
+  sql: |
+    SELECT (SELECT sum(quantidade_vitimas) FROM br_mj_sinesp.municipio_mes WHERE tipo_ocorrencia = 'homicidio_doloso') AS municipio_mes,
+           (SELECT sum(quantidade_vitimas) FROM br_mj_sinesp.uf_mes WHERE tipo_ocorrencia = 'homicidio_doloso') AS uf_mes,
+           (SELECT sum(quantidade_ocorrencias) FROM br_mj_sinesp.uf_mes WHERE tipo_ocorrencia = 'roubo_de_veiculo') AS roubo_veiculo
+
+- gotcha: br_mj_sinesp/transito_estadual_cobertura_desigual
+  sql: |
+    WITH t AS (SELECT sigla_uf, sum(quantidade_vitimas) v FROM br_mj_sinesp.municipio_mes WHERE ano = 2023 AND tipo_ocorrencia = 'morte_no_transito_exceto_homicidio_doloso' GROUP BY 1)
+    SELECT sum(v) AS brasil, max(v) FILTER (WHERE sigla_uf = 'CE') AS ce, max(v) FILTER (WHERE sigla_uf = 'PI') AS pi,
+           (SELECT count(*) FROM br_ms_sim.microdados WHERE ano = 2023 AND substr(causa_basica,1,3) BETWEEN 'V01' AND 'V89') AS sim_brasil,
+           (SELECT count(*) FROM br_ms_sim.microdados WHERE ano = 2023 AND substr(causa_basica,1,3) BETWEEN 'V01' AND 'V89' AND substr(id_municipio_ocorrencia,1,2) = '23') AS sim_ce,
+           (SELECT count(*) FROM br_ms_sim.microdados WHERE ano = 2023 AND substr(causa_basica,1,3) BETWEEN 'V01' AND 'V89' AND substr(id_municipio_ocorrencia,1,2) = '22') AS sim_pi
+    FROM t
+
+- gotcha: br_mj_sinesp/abrangencia_mistura_policias
+  sql: |
+    SELECT sum(quantidade_ocorrencias) FILTER (WHERE abrangencia = 'Estadual') AS estadual
+    FROM br_mj_sinesp.uf_mes WHERE ano = 2023 AND tipo_ocorrencia = 'roubo_de_veiculo'
+
+- gotcha: br_ms_sih/sigla_uf_nula
+  sql: |
+    SELECT count(*) AS aih
+    FROM br_ms_sih.aihs_reduzidas WHERE ano = 2024 AND substr(coalesce(cid_principal_categoria, cid_principal_subcategoria), 1, 3) IN ('A90', 'A91')
+
+- gotcha: br_ms_sih/municipio_seis_digitos
+  sql: |
+    SELECT count(*) FILTER (WHERE length(id_municipio_paciente) = 6) AS seis_digitos, count(*) AS aih
+    FROM br_ms_sih.aihs_reduzidas WHERE ano = 2024 AND cid_principal_categoria = 'A91'
+
+- gotcha: br_ms_sih/ano_e_competencia
+  sql: |
+    SELECT count(*) FILTER (WHERE year(data_internacao) = 2024) AS internadas_2024, count(*) FILTER (WHERE year(data_internacao) = 2023) AS internadas_2023
+    FROM br_ms_sih.aihs_reduzidas WHERE ano = 2024 AND substr(coalesce(cid_principal_categoria, cid_principal_subcategoria), 1, 3) IN ('A90', 'A91')
+
+- gotcha: br_ms_sih/cid_categoria_ou_subcategoria
+  sql: |
+    SELECT count(cid_principal_categoria) AS categoria, count(cid_principal_subcategoria) AS subcategoria, count(*) AS aih,
+           count(*) FILTER (WHERE cid_principal_categoria IS NOT NULL AND cid_principal_subcategoria IS NOT NULL) AS as_duas
+    FROM br_ms_sih.aihs_reduzidas WHERE ano = 2022
+
+# --- lote 2026-11-30: gotchas CNPJ, PGFN, estban, PNCP, CAPAG, TCU, CVM fundos, CNJ, PRODES, ANA, FGV, MC, IPEA, MGI, PNADC, IBAMA, TSE, SINAN, TIMSS, PIRLS, CNES, clima ---
+- gotcha: br_me_cnpj/so_o_ultimo_retrato
+  sql: |
+    SELECT (SELECT max(ano * 100 + mes) FROM br_me_cnpj.empresas) AS retrato, (SELECT count(*) FROM br_me_cnpj.empresas) AS empresas,
+           (SELECT count(*) FROM br_me_cnpj.estabelecimentos) AS estabelecimentos, (SELECT count(*) FROM br_me_cnpj.socios) AS socios
+
+- gotcha: br_me_cnpj/historico_como_ler
+  sql: |
+    SELECT (SELECT count(*) FROM br_me_cnpj.socios_historico) AS socios_hist, (SELECT count(*) FROM br_me_cnpj.socios_historico WHERE no_ultimo_retrato) AS socios_vigentes,
+           (SELECT count(*) FROM br_me_cnpj.empresas_historico) AS empresas_hist, (SELECT count(*) FROM br_me_cnpj.empresas_historico WHERE fim = (SELECT max(fim) FROM br_me_cnpj.empresas_historico)) AS empresas_vigentes,
+           (SELECT count(*) FROM br_me_cnpj.estabelecimentos_historico) AS estab_hist, (SELECT count(*) FROM br_me_cnpj.estabelecimentos_historico WHERE fim = (SELECT max(fim) FROM br_me_cnpj.estabelecimentos_historico)) AS estab_vigentes
+
+- gotcha: br_me_cnpj/historico_meses_ausentes
+  sql: |
+    SELECT count(*) FILTER (WHERE ultimo_retrato = 202201) AS ult_202201, count(*) FILTER (WHERE ultimo_retrato = 202112) AS ult_202112,
+           count(*) FILTER (WHERE ultimo_retrato = 202408) AS ult_202408, count(*) FILTER (WHERE ultimo_retrato = 202407) AS ult_202407,
+           count(*) FILTER (WHERE n_retratos < n_retratos_esperados) AS incompletos
+    FROM br_me_cnpj.socios_historico
+
+- gotcha: br_me_cnpj/capital_social_sentinela
+  sql: |
+    SELECT count(*) FILTER (WHERE capital_social = 999999999999) AS sentinela,
+           count(*) FILTER (WHERE capital_social >= 1e11 AND capital_social < 999999999999) AS acima_de_100bi,
+           round(sum(capital_social) FILTER (WHERE capital_social >= 1e11 AND capital_social < 999999999999) / 1e12, 1) AS soma_acima_tri,
+           round(sum(capital_social) FILTER (WHERE capital_social < 1e10) / 1e12, 1) AS soma_abaixo_tri
+    FROM br_me_cnpj.empresas
+
+- gotcha: br_me_cnpj/socios_linha_repetida
+  sql: |
+    SELECT (SELECT count(*) FROM br_me_cnpj.socios) AS socios_linhas,
+           (SELECT count(*) FROM (SELECT DISTINCT cnpj_basico, tipo, documento, nome, qualificacao FROM br_me_cnpj.socios)) AS vinculos_distintos,
+           (SELECT count(*) FROM br_me_cnpj.empresas) AS empresas_linhas, (SELECT count(DISTINCT cnpj_basico) FROM br_me_cnpj.empresas) AS empresas_distintas
+
+- gotcha: br_tcu_inidoneos/cargo_funcao_congelado
+  por_que: o texto diz 6.731 de 9.201 com CARGO/FUNCAO preenchido; hoje a coluna está 100% vazia (o valor congelado se perdeu em alguma recarga)
+  sql: |
+    SELECT count(*) AS linhas, count("CARGO/FUNCAO") AS com_cargo, count(*) - count("CARGO/FUNCAO") AS sem_cargo
+    FROM br_tcu_inidoneos.resp_contas_julgadas_irreg_implicacao_eleitoral
+
+- gotcha: br_pgfn_dividaativa/trimestre_e_retrato_do_estoque
+  por_que: o texto mede 26 trimestres (2020 T1 a 2026 T2); hoje há 27 (até 2026 T3)
+  sql: |
+    SELECT count(DISTINCT trimestre) AS trimestres, count(*) AS linhas,
+           count(*) FILTER (WHERE trimestre = '2020_trimestre_01') AS t_2020_1, count(*) FILTER (WHERE trimestre = '2026_trimestre_02') AS t_2026_2
+    FROM br_pgfn_dividaativa.divida_trimestres
+
+- gotcha: br_pgfn_dividaativa/trimestres_falsos_na_fonte
+  sql: |
+    SELECT count(*) FILTER (WHERE trimestre = '2020_trimestre_02') AS t_2020_2, count(*) FILTER (WHERE trimestre = '2020_trimestre_03') AS t_2020_3,
+           count(*) FILTER (WHERE trimestre = '2022_trimestre_04') AS t_2022_4
+    FROM br_pgfn_dividaativa.divida_trimestres
+
+- gotcha: br_pgfn_dividaativa/valor_consolidado_double
+  por_que: o texto mede o trimestre 2026 T2 (49.702.198 linhas, R$ 7,385 tri); `divida` hoje é o 2026 T3
+  sql: |
+    SELECT round(sum(VALOR_CONSOLIDADO) / 1e12, 3) AS tri, count(*) AS linhas FROM br_pgfn_dividaativa.divida
+
+- gotcha: br_bcb_estban/verbetes_agregados_na_agencia
+  sql: |
+    SELECT count(DISTINCT cnpj_agencia) FILTER (WHERE id_verbete = '144145146147152') AS agencias_grupo,
+           count(*) FILTER (WHERE length(id_verbete) > 4) AS linhas_agregadas, count(*) AS linhas
+    FROM br_bcb_estban.agencia WHERE ano = 2024 AND mes = 12
+
+- gotcha: br_bcb_estban/agencia_2025_quebrada
+  sql: |
+    SELECT round(sum(valor) FILTER (WHERE ano = 2024 AND mes = 12 AND id_verbete = '420') / 1e9, 1) AS dez24_bi, count(DISTINCT cnpj_agencia) FILTER (WHERE ano = 2024 AND mes = 12) AS ag_dez24,
+           round(sum(valor) FILTER (WHERE ano = 2025 AND mes = 1 AND id_verbete = '420') / 1e9, 1) AS jan25_bi, count(DISTINCT cnpj_agencia) FILTER (WHERE ano = 2025 AND mes = 1) AS ag_jan25,
+           round(sum(valor) FILTER (WHERE ano = 2025 AND mes = 2 AND id_verbete = '420') / 1e9, 1) AS fev25_bi, round(sum(valor) FILTER (WHERE ano = 2025 AND mes = 3 AND id_verbete = '420') / 1e9, 1) AS mar25_bi,
+           count(*) FILTER (WHERE ano = 2025 AND mes = 1 AND valor > 1e12) AS acima_1tri_jan25,
+           (SELECT max(ano * 100 + mes) FROM br_bcb_estban.municipio) AS municipio_ate
+    FROM br_bcb_estban.agencia WHERE (ano = 2024 AND mes = 12) OR (ano = 2025 AND mes <= 3)
+
+- gotcha: br_pncp/ano_contrato_corrompido
+  sql: |
+    SELECT count(*) FILTER (WHERE anoContrato NOT BETWEEN 2000 AND 2030) AS fora, count(*) AS linhas, max(anoContrato) AS maximo
+    FROM br_pncp.contratos
+
+- gotcha: br_tesouro_capag/colunas_deslocadas
+  sql: |
+    SELECT count(*) AS linhas, count(*) FILTER (WHERE CAPAG IN ('A', 'B', 'C', 'D')) AS com_nota,
+           max("UF") FILTER (WHERE CAPAG = 'Niterói') AS uf_niteroi
+    FROM br_tesouro_capag.municipios
+
+- gotcha: br_cvm_fundos/fundos_e_cadastro_antigo
+  sql: |
+    SELECT (SELECT count(*) FROM br_cvm_fundos.fundos WHERE SIT = 'EM FUNCIONAMENTO NORMAL') AS fundos_normais,
+           (SELECT count(DISTINCT CNPJ_Fundo) FROM br_cvm_fundos.registro_fundo WHERE Situacao = 'Em Funcionamento Normal') AS registro_cnpjs
+
+- gotcha: br_cvm_fundos/registro_fundo_repetido
+  sql: |
+    SELECT count(*) AS linhas, count(DISTINCT CNPJ_Fundo) AS cnpjs, count(DISTINCT ID_Registro_Fundo) AS ids
+    FROM br_cvm_fundos.registro_fundo WHERE Situacao = 'Em Funcionamento Normal'
+
+- gotcha: br_cnj_estatisticas_poder_judiciario/medias_corrompidas_desde_2015
+  por_que: o texto diz que despesa_media_magistrado vale ~5e14 de 2015 a 2021 (mediana de hoje ~5e5, dividida por 1e9) e que o máximo de despesa_total_justica_estadual é 6,13 tri (hoje R$ 106 bi); a coluna foi corrigida na carga
+  sql: |
+    SELECT round(median(despesa_media_magistrado) FILTER (WHERE ano BETWEEN 2015 AND 2021)) AS mediana_2015_2021,
+           round(max(despesa_total_justica_estadual) / 1e12, 2) AS maximo_tri
+    FROM br_cnj_estatisticas_poder_judiciario.recursos_financeiros
+
+- gotcha: br_inpe_prodes_acumulado/amazonia_legal_duplica
+  sql: |
+    SELECT round(sum(area_km) FILTER (WHERE bioma_arquivo = 'amazonia')) AS amazonia, round(sum(area_km) FILTER (WHERE bioma_arquivo = 'amazonia_legal')) AS amazonia_legal
+    FROM br_inpe_prodes_acumulado.desmatamento WHERE year >= 2023
+
+- gotcha: br_inpe_prodes_acumulado/incremento_municipio_desde_2017
+  sql: SELECT min(ano) AS primeiro_ano FROM br_inpe_prodes_acumulado.incremento_municipio
+
+- gotcha: br_ibge_pnad/renda_nominal_vazia
+  sql: |
+    SELECT count(renda_mensal_domiciliar) AS preenchidas_nominal, count(*) AS linhas, count(renda_mensal_domiciliar_compativel_1992) AS preenchidas_1992
+    FROM br_ibge_pnad.microdados_compatibilizados_domicilio
+
+- gotcha: br_ana_reservatorios/volume_util_nulo_e_fora_de_faixa
+  sql: |
+    SELECT count(*) - count(proporcao_volume_util) AS nulas, count(*) AS linhas,
+           count(*) FILTER (WHERE proporcao_volume_util NOT BETWEEN -50 AND 100) AS fora_50_100,
+           count(*) FILTER (WHERE proporcao_volume_util > 100 AND proporcao_volume_util <= 105) AS entre_100_105
+    FROM br_ana_reservatorios.sin
+
+- gotcha: br_ana_outorgas/vazao_em_m3h
+  sql: |
+    SELECT count(*) AS linhas, round(sum(int_qt_vazaomedia)) AS soma, round(sum(int_qt_vazaomedia) / 3600) AS m3s
+    FROM br_ana_outorgas.captacoes
+
+- gotcha: br_fgv_igp/ano_e_mes_trocados
+  por_que: o texto diz mes de 1989 a 2023 (407 linhas) e igp_m_ano parando em 2021; hoje a série vai até 2026
+  sql: |
+    SELECT min(mes) AS mes_min, max(mes) AS mes_max, count(*) AS linhas, (SELECT max(ano) FROM br_fgv_igp.igp_m_ano) AS ultimo_ano_anual,
+           (SELECT round(100 * (exp(sum(ln(1 + variacao_mensal / 100))) - 1), 2) FROM br_fgv_igp.igp_m_mes WHERE mes = 2020) AS igpm_2020
+    FROM br_fgv_igp.igp_m_mes
+
+- gotcha: br_mc_indicadores/ministerio_da_cidadania
+  sql: |
+    SELECT round(sum(valor_pago_pbf) FILTER (WHERE ano = 2019) / 1e9, 3) AS pago_2019_bi, count(DISTINCT id_municipio) FILTER (WHERE ano = 2019) AS municipios,
+           (SELECT round(sum(valor_parcela) / 1e9, 3) FROM br_cgu_beneficios_cidadao.bolsa_familia_pagamento WHERE ano_competencia = 2019) AS cgu_2019_bi
+    FROM br_mc_indicadores.transferencias_municipio
+
+- gotcha: br_mc_indicadores/valor_2020_auxilio
+  sql: |
+    SELECT round(sum(valor_pago_pbf) FILTER (WHERE ano = 2020 AND mes = 3) / 1e9, 3) AS mar_2020_bi, round(sum(valor_pago_pbf) FILTER (WHERE ano = 2020 AND mes = 4) / 1e9, 3) AS abr_2020_bi,
+           round(sum(familias_beneficiarias_pbf) FILTER (WHERE ano = 2020 AND mes = 4) / 1e6, 1) AS familias_abr_mi
+    FROM br_mc_indicadores.transferencias_municipio
+
+- gotcha: br_ipea_acesso_oportunidades/renda_quase_vazia
+  sql: |
+    SELECT count(*) AS hexagonos, count(decil_de_renda) AS decil, count(quintil_de_renda) AS quintil, count(renda_domiciliar_pc) AS renda
+    FROM br_ipea_acesso_oportunidades.estatisticas_2019
+
+- gotcha: br_mgi_compras_publicas/cpf_vencedor_com_letras
+  sql: |
+    SELECT (SELECT count(*) FILTER (WHERE regexp_matches(cpf_vencedor, '[A-Za-z]')) FROM br_mgi_compras_publicas.compra_sem_licitacao_item WHERE cpf_vencedor IS NOT NULL) AS com_letra,
+           (SELECT count(*) FILTER (WHERE regexp_full_match(cpf_vencedor, '\*\*\*[0-9]{6}\*\*')) FROM br_mgi_compras_publicas.compra_sem_licitacao_item WHERE cpf_vencedor IS NOT NULL) AS mascara,
+           (SELECT count(*) FROM br_mgi_compras_publicas.compra_sem_licitacao_item WHERE cpf_vencedor IS NOT NULL) AS com_cpf,
+           (SELECT count(*) FILTER (WHERE regexp_full_match(cpf_vencedor, '[0-9]{11}')) FROM br_mgi_compras_publicas.licitacao_item WHERE cpf_vencedor IS NOT NULL) AS licitacao_11_digitos,
+           (SELECT count(*) FROM br_mgi_compras_publicas.licitacao_item WHERE cpf_vencedor IS NOT NULL) AS licitacao_com_cpf
+
+- gotcha: br_ibge_pnadc/pesar_por_v1028
+  sql: |
+    SELECT round(sum(V1028) FILTER (WHERE VD4002 = '1') / 1e6, 1) AS ocupados_mi, count(*) AS linhas
+    FROM br_ibge_pnadc.microdados WHERE ano = 2025 AND trimestre = 3
+
+- gotcha: br_ibge_pnadc/populacao_cai_em_2025
+  por_que: o texto diz 217,5 mi em 2024-T4; hoje o espelho soma 212,3 mi (a queda sumiu, os pesos foram refeitos)
+  sql: |
+    SELECT round(sum(V1028) FILTER (WHERE ano = 2024 AND trimestre = 4) / 1e6, 1) AS t4_2024_mi, round(sum(V1028) FILTER (WHERE ano = 2025 AND trimestre = 1) / 1e6, 1) AS t1_2025_mi
+    FROM br_ibge_pnadc.microdados WHERE (ano = 2024 AND trimestre = 4) OR (ano = 2025 AND trimestre = 1)
+
+- gotcha: br_ibge_pnadc/amostra_menor_na_pandemia
+  sql: |
+    SELECT count(*) FILTER (WHERE ano = 2019 AND trimestre = 4) AS t4_2019, count(*) FILTER (WHERE ano = 2021 AND trimestre = 1) AS t1_2021, count(*) FILTER (WHERE ano = 2022 AND trimestre = 1) AS t1_2022
+    FROM br_ibge_pnadc.microdados WHERE (ano = 2019 AND trimestre = 4) OR (ano = 2021 AND trimestre = 1) OR (ano = 2022 AND trimestre = 1)
+
+- gotcha: br_ibge_pnadc/variavel_trocada_por_versao_a
+  sql: |
+    SELECT count(V3003) FILTER (WHERE ano = 2014) AS v3003_2014, count(V3003A) FILTER (WHERE ano = 2014) AS v3003a_2014,
+           count(V3003) FILTER (WHERE ano = 2020) AS v3003_2020, count(V3003A) FILTER (WHERE ano = 2020) AS v3003a_2020
+    FROM br_ibge_pnadc.microdados WHERE trimestre = 1 AND ano IN (2014, 2020)
+
+- gotcha: br_ms_cnes/competencia_final_99
+  sql: |
+    SELECT (SELECT count(*) FILTER (WHERE mes_competencia_final = 99) FROM br_ms_cnes.habilitacao) AS habilitacao_99, (SELECT count(*) FROM br_ms_cnes.habilitacao) AS habilitacao_linhas,
+           (SELECT count(*) FILTER (WHERE mes_competencia_final = 99) FROM br_ms_cnes.estabelecimento_filantropico) AS filantropico_99, (SELECT count(*) FROM br_ms_cnes.estabelecimento_filantropico) AS filantropico_linhas
+
+- gotcha: br_cgu_novo_bolsa_familia/diverge_da_copia_cgu
+  sql: |
+    SELECT (SELECT sum(valor_parcela) FROM br_cgu_novo_bolsa_familia.novo_bolsa_familia WHERE mes_competencia = '202403') AS aqui,
+           (SELECT sum(valor_parcela) FROM br_cgu_beneficios_cidadao.novo_bolsa_familia WHERE ano_competencia = 2024 AND mes_competencia = 3) AS la
+
+- gotcha: br_me_clima_organizacional/soma_repetida
+  sql: |
+    SELECT (SELECT sum(quantidade_resposta) FROM br_me_clima_organizacional.microdados) AS soma_toda,
+           (SELECT max(quantidade_resposta) FROM br_me_clima_organizacional.microdados WHERE classe = 'Médias') AS respondentes,
+           count(*) AS orgaos_nivel_1, sum(quantidade_resposta) AS soma_nivel_1, round(sum(media_geral * quantidade_resposta) / sum(quantidade_resposta), 2) AS media_ponderada
+    FROM br_me_clima_organizacional.microdados WHERE classe = 'Órgão' AND area_empresa = 'Empresa' AND NOT regexp_matches(subclasse, '\d+\.\d+')
+
+- gotcha: br_ms_sinan/dengue_classificacao_com_espaco
+  sql: |
+    SELECT count(*) FILTER (WHERE ano = 2019 AND classificacao_final = '5 ') AS c5_espaco_2019, count(*) FILTER (WHERE ano = 2019 AND classificacao_final = '5') AS c5_limpo_2019,
+           count(*) FILTER (WHERE ano = 2013 AND classificacao_final = '5') AS c5_2013
+    FROM br_ms_sinan.microdados_dengue WHERE ano IN (2013, 2019)
+
+- gotcha: br_ms_sinan/dengue_sem_descartados_desde_2022
+  sql: |
+    SELECT count(*) FILTER (WHERE ano = 2021 AND trim(classificacao_final) = '5') AS desc_2021, count(*) FILTER (WHERE ano = 2022 AND trim(classificacao_final) = '5') AS desc_2022,
+           count(*) FILTER (WHERE ano = 2024 AND trim(classificacao_final) = '5') AS desc_2024, count(*) FILTER (WHERE ano = 2024 AND coalesce(trim(classificacao_final), '') <> '5') AS provaveis_2024
+    FROM br_ms_sinan.microdados_dengue WHERE ano IN (2021, 2022, 2024)
+
+- gotcha: br_ms_sinan/dengue_espirito_santo_ausente_2021_2024
+  por_que: o texto diz 34.891 para 2025; hoje 34.049 (a fonte ainda se completa ou foi recarregada)
+  sql: |
+    SELECT count(*) FILTER (WHERE ano = 2019) AS es_2019, count(*) FILTER (WHERE ano = 2021) AS es_2021, count(*) FILTER (WHERE ano = 2022) AS es_2022,
+           count(*) FILTER (WHERE ano = 2023) AS es_2023, count(*) FILTER (WHERE ano = 2024) AS es_2024, count(*) FILTER (WHERE ano = 2025) AS es_2025,
+           (SELECT count(*) FROM br_ms_sih.aihs_reduzidas WHERE ano = 2024 AND substr(id_municipio_paciente, 1, 2) = '32' AND substr(coalesce(cid_principal_categoria, cid_principal_subcategoria), 1, 3) IN ('A90', 'A91')) AS sih_es_2024
+    FROM br_ms_sinan.microdados_dengue WHERE sigla_uf_residencia = 'ES' AND coalesce(trim(classificacao_final), '') <> '5' AND ano IN (2019, 2021, 2022, 2023, 2024, 2025)
+
+- gotcha: br_ms_sinan/dengue_idade_com_unidade
+  sql: |
+    SELECT max(n) FILTER (WHERE idade_paciente = '4-024') AS anos_24
+    FROM (SELECT idade_paciente, count(*) n FROM br_ms_sinan.microdados_dengue WHERE ano = 2024 GROUP BY 1)
+
+- gotcha: br_ms_sinan/dengue_comorbidade_so_desde_2017
+  sql: |
+    SELECT round(100.0 * count(*) FILTER (WHERE ano = 2014 AND (possui_diabetes IS NULL OR trim(possui_diabetes) IN ('', '9'))) / count(*) FILTER (WHERE ano = 2014), 1) AS p2014,
+           round(100.0 * count(*) FILTER (WHERE ano = 2015 AND (possui_diabetes IS NULL OR trim(possui_diabetes) IN ('', '9'))) / count(*) FILTER (WHERE ano = 2015), 1) AS p2015,
+           round(100.0 * count(*) FILTER (WHERE ano = 2016 AND (possui_diabetes IS NULL OR trim(possui_diabetes) IN ('', '9'))) / count(*) FILTER (WHERE ano = 2016), 1) AS p2016,
+           round(100.0 * count(*) FILTER (WHERE ano = 2017 AND (possui_diabetes IS NULL OR trim(possui_diabetes) IN ('', '9'))) / count(*) FILTER (WHERE ano = 2017), 1) AS p2017,
+           round(100.0 * count(*) FILTER (WHERE ano = 2024 AND (possui_diabetes IS NULL OR trim(possui_diabetes) IN ('', '9'))) / count(*) FILTER (WHERE ano = 2024), 1) AS p2024
+    FROM br_ms_sinan.microdados_dengue WHERE ano IN (2014, 2015, 2016, 2017, 2024) AND coalesce(trim(classificacao_final), '') <> '5'
+
+- gotcha: br_ms_sinan/srag_sexo_vazio
+  sql: SELECT count(*) AS linhas, count(sexo) AS com_sexo FROM br_ms_sinan.microdados_influenza_srag
+
+- gotcha: br_ms_sinan/srag_residencia_seis_digitos
+  sql: |
+    SELECT count(*) AS linhas, count(id_municipio_residencia) AS com_7, count(id_municipio_6_residencia) AS com_6
+    FROM br_ms_sinan.microdados_influenza_srag WHERE ano = 2022
+
+- gotcha: world_iea_timss/subnacional_sem_pais
+  sql: SELECT count(*) AS alunos FROM world_iea_timss.student_achievement_grade_8 WHERE country_m49 IS NULL
+
+- gotcha: world_iea_pirls/amostra_ponte
+  sql: |
+    SELECT round(sum((asrrea01 + asrrea02 + asrrea03 + asrrea04 + asrrea05) / 5 * total_student_weight) FILTER (WHERE country_iso3_code = '620' AND pirls_type = 'Normal') / sum(total_student_weight) FILTER (WHERE country_iso3_code = '620' AND pirls_type = 'Normal'), 1) AS portugal_normal,
+           round(sum((asrrea01 + asrrea02 + asrrea03 + asrrea04 + asrrea05) / 5 * total_student_weight) FILTER (WHERE country_iso3_code = '620' AND pirls_type = 'Bridge') / sum(total_student_weight) FILTER (WHERE country_iso3_code = '620' AND pirls_type = 'Bridge'), 1) AS portugal_bridge,
+           round(sum((asrrea01 + asrrea02 + asrrea03 + asrrea04 + asrrea05) / 5 * total_student_weight) FILTER (WHERE country_iso3_code = '724' AND pirls_type = 'Normal') / sum(total_student_weight) FILTER (WHERE country_iso3_code = '724' AND pirls_type = 'Normal'), 1) AS espanha_normal
+    FROM world_iea_pirls.student_achievement WHERE country_iso3_code IN ('620', '724')
+
+- gotcha: br_ibge_censo_demografico/censo2022_amostra_com_peso
+  sql: SELECT count(*) AS linhas, round(sum(peso_amostral)) AS populacao FROM br_ibge_censo_demografico.microdados_pessoa_2022
+
+- gotcha: br_ibge_censo_demografico/censo2022_controle_por_uf
+  sql: SELECT count(DISTINCT (id_uf, controle)) AS pares FROM br_ibge_censo_demografico.microdados_pessoa_2022
+
+- gotcha: br_ibama_embargos_novo/datas_impossiveis
+  sql: |
+    SELECT max(dat_embargo) AS maximo_texto,
+           max(try_strptime(dat_embargo, '%Y-%m-%d %H:%M:%S')) FILTER (WHERE try_strptime(dat_embargo, '%Y-%m-%d %H:%M:%S') < now()) AS maior_real
+    FROM br_ibama_embargos_novo.termo_embargo
+
+- gotcha: br_ibama_embargos_novo/cancelados
+  sql: |
+    SELECT count(*) FILTER (WHERE sit_cancelado = 'S') AS cancelados, count(*) FILTER (WHERE sit_cancelado = 'N') AS ativos
+    FROM br_ibama_embargos_novo.termo_embargo
+
+- gotcha: br_ibama_embargos_novo/area_embargada_texto
+  sql: |
+    SELECT count(qtd_area_embargada) AS preenchidos, count(*) AS termos, round(sum(qtd_area_embargada)) AS soma, max(qtd_area_embargada) AS maximo,
+           count(*) FILTER (WHERE qtd_area_embargada = 3.1256) AS repetido, count(*) FILTER (WHERE qtd_area_embargada = 0) AS zerados
+    FROM br_ibama_embargos_novo.termo_embargo
+
+- gotcha: br_tse_eleicoes/receitas_2026_parciais
+  sql: |
+    SELECT count(*) AS linhas, round(sum(valor_receita) / 1e9, 2) AS bi, count(*) FILTER (WHERE tipo_prestacao_contas = 'final') AS finais
+    FROM br_tse_eleicoes.receitas_candidato WHERE ano = 2026
+
+- gotcha: br_tse_eleicoes/doacao_presidencial_2022_pix
+  sql: |
+    SELECT count(*) FILTER (WHERE sigla_partido = 'PL') AS pl_linhas, round(sum(valor_receita) FILTER (WHERE sigla_partido = 'PL') / 1e6, 1) AS pl_mi,
+           count(*) FILTER (WHERE sigla_partido = 'PT') AS pt_linhas, round(sum(valor_receita) FILTER (WHERE sigla_partido = 'PT') / 1e6, 1) AS pt_mi
+    FROM br_tse_eleicoes.receitas_candidato WHERE ano = 2022 AND cargo = 'presidente'
+
+- gotcha: br_tse_eleicoes/cpf_candidato_2024_pela_metade
+  sql: |
+    SELECT count(cpf) FILTER (WHERE ano = 2024) AS cpf_2024, count(*) FILTER (WHERE ano = 2024) AS linhas_2024,
+           count(cpf) FILTER (WHERE ano = 2024 AND cargo = 'vereador') AS cpf_vereador, count(*) FILTER (WHERE ano = 2024 AND cargo = 'vereador') AS linhas_vereador,
+           count(cpf) FILTER (WHERE ano = 2020) AS cpf_2020, count(*) FILTER (WHERE ano = 2020) AS linhas_2020
+    FROM br_tse_eleicoes.candidatos WHERE ano IN (2020, 2024)
+
+- gotcha: br_tse_eleicoes/dois_id_eleicao_no_ano_geral
+  por_que: o texto mede 15.718.756 linhas em SP/2026 (outubro); a apuração recebeu mais seções desde então
+  sql: |
+    SELECT sum(votos) FILTER (WHERE id_eleicao = 6257 AND turno = 1) AS presidente, sum(votos) FILTER (WHERE cargo = 'governador' AND turno = 1) AS governador,
+           sum(votos) FILTER (WHERE cargo = 'deputado estadual') AS dep_estadual, sum(votos) FILTER (WHERE cargo = 'deputado federal') AS dep_federal,
+           (SELECT sum(aptos) FROM br_tse_eleicoes.detalhes_votacao_municipio WHERE ano = 2026 AND sigla_uf = 'SP' AND cargo = 'presidente' AND turno = 1) AS aptos,
+           (SELECT count(*) FROM br_tse_eleicoes.resultados_candidato_secao WHERE ano = 2026 AND sigla_uf = 'SP') AS linhas
+    FROM br_tse_eleicoes.resultados_candidato_secao WHERE ano = 2026 AND sigla_uf = 'SP' AND numero_partido = '13'
+
+- gotcha: br_ibge_pnad_covid/ocupado_pelo_c007
+  sql: |
+    SELECT round(sum(v1032) FILTER (WHERE c007 <> '9') / 1e3, 1) AS ocupados_mil,
+           round(100.0 * sum(v1032) FILTER (WHERE c015 = '1') / sum(v1032) FILTER (WHERE c015 = '1' OR c007 <> '9'), 2) AS desocupacao
+    FROM br_ibge_pnad_covid.microdados WHERE mes = 5
+
+- gotcha: br_ibge_pnad_covid/pesar_por_v1032
+  sql: |
+    SELECT round(sum(v1032)) AS populacao, count(*) AS linhas FROM br_ibge_pnad_covid.microdados WHERE mes = 5
+
+- gotcha: br_ibge_pnad_covid/nascimento_sentinela
+  sql: |
+    SELECT count(*) AS pessoas FROM br_ibge_pnad_covid.microdados WHERE a001b1 = '99' AND a001b2 = '99' AND a001b3 = '9999'
+
+# --- lote 2026-11-30: restantes ---
+- gotcha: br_ms_sim/causa_vs_circunstancia
+  sql: |
+    SELECT count(*) FILTER (WHERE substr(causa_basica,1,3) BETWEEN 'X60' AND 'X84') AS pelo_cid, count(*) FILTER (WHERE circunstancia_obito = '2') AS pela_circunstancia,
+           count(*) FILTER (WHERE circunstancia_obito = '2' AND NOT (substr(causa_basica,1,3) BETWEEN 'X60' AND 'X84')) AS fora_do_cid
+    FROM br_ms_sim.microdados WHERE ano = 2020 AND sigla_uf = 'RJ'
+
+- gotcha: br_rf_cafir/id_imovel_nulo
+  sql: |
+    SELECT count(*) FILTER (WHERE id_imovel_receita_federal IS NULL) AS nulos, count(*) AS linhas, count(DISTINCT id_imovel_receita_federal) AS ids
+    FROM br_rf_cafir.imoveis_rurais WHERE data_referencia = DATE '2025-09-02'
+
+- gotcha: br_ms_sia/meses_ausentes_por_municipio
+  por_que: só o intervalo de municípios do RJ por mês (69 a 92 de 92) é reproduzido; os meses ausentes de Nova Friburgo e as 1.573 linhas tardias dependem de um recorte que o texto não descreve
+  sql: |
+    SELECT min(n) AS menos_municipios, max(n) AS mais_municipios
+    FROM (SELECT ano, mes, count(DISTINCT id_municipio) AS n FROM br_ms_sia.producao_ambulatorial WHERE sigla_uf = 'RJ' AND ano = 2024 GROUP BY 1, 2)
+
+- gotcha: br_me_siconfi/funcao_08_assistencia
+  sql: |
+    SELECT (SELECT count(*) FROM br_me_siconfi.municipio_despesas_funcao WHERE ano = 2021 AND id_conta_bd = '3.08.000') AS assistencia_2021,
+           (SELECT count(*) FROM br_me_siconfi.municipio_despesas_funcao WHERE ano = 2021 AND id_conta_bd = '3.13.000') AS cultura_2021,
+           round(sum(valor) / 1e9, 2) AS assistencia_paga_2023_bi, count(DISTINCT id_municipio) AS municipios_2023
+    FROM br_me_siconfi.municipio_despesas_funcao WHERE ano = 2023 AND estagio_bd = 'Despesas Pagas' AND id_conta_bd = '3.08.000'
+
+- gotcha: br_tse_eleicoes/sequencial_nao_unico
+  por_que: só o 127 (candidaturas da Lista Suja) é reproduzido; as 276 linhas por ano+sequencial dependem de um recorte de resultados que o texto não descreve
+  sql: |
+    SELECT count(*) AS candidaturas
+    FROM br_tse_eleicoes.candidatos WHERE cpf IN (SELECT DISTINCT cpf_cnpj FROM br_mte_listasuja.empregadores_historico)

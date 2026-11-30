@@ -180,5 +180,2584 @@
    5553
   ],
   "falta": []
+ },
+ "nota:br_ms_sim.microdados:circunstancia_obito": {
+  "hash": "10020732907778612023",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sim.microdados": "146:1200910473:1793383457"
+  },
+  "ok": true,
+  "valores": [
+   749,
+   789
+  ],
+  "falta": []
+ },
+ "nota:br_cgu_novo_bolsa_familia.novo_bolsa_familia:*": {
+  "hash": "12249687373498003419",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cgu_beneficios_cidadao.novo_bolsa_familia": "18:1842671040:1793009962"
+  },
+  "ok": true,
+  "valores": [
+   5570
+  ],
+  "falta": []
+ },
+ "nota:br_cgu_novo_bolsa_familia.novo_bolsa_familia:codigo_municipio_siafi": {
+  "hash": "12268758574768465219",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_bd_diretorios_brasil.municipio": "1:335833:1783279685"
+  },
+  "ok": true,
+  "valores": [
+   5554
+  ],
+  "falta": []
+ },
+ "nota:br_tse_eleicoes.candidatos:situacao": {
+  "hash": "11049058009048243040",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_tse_eleicoes.candidatos": "7:177829944:1793192135",
+   "br_tse_eleicoes.resultados_candidato": "7:87756869:1793191636"
+  },
+  "ok": true,
+  "valores": [
+   513,
+   513
+  ],
+  "falta": []
+ },
+ "nota:br_cgu_gas_do_povo.gas_do_povo:*": {
+  "hash": "6159660349114610310",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cgu_gas_do_povo.gas_do_povo": "10:436413002:1793471789"
+  },
+  "ok": true,
+  "valores": [
+   10
+  ],
+  "falta": []
+ },
+ "nota:br_ms_sinan_violencia.microdados_violencia:nu_ano": {
+  "hash": "4179972427164298673",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sinan_violencia.microdados_violencia": "1:166013077:1793471831"
+  },
+  "ok": true,
+  "valores": [
+   100
+  ],
+  "falta": []
+ },
+ "nota:br_ok_queridodiario.diarios:*": {
+  "hash": "10825755091653574518",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ok_queridodiario.diarios": "4:20643590:1795506209"
+  },
+  "ok": true,
+  "valores": [
+   524
+  ],
+  "falta": []
+ },
+ "nota:br_inep_enem.microdados:nota_objetiva": {
+  "hash": "8318340475179708357",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_inep_enem.microdados": "845:6279735851:1783288985"
+  },
+  "ok": true,
+  "valores": [
+   0,
+   3389832
+  ],
+  "falta": []
+ },
+ "nota:br_me_siconfi.municipio_despesas_funcao:estagio_bd": {
+  "hash": "18309555213134610537",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_me_siconfi.municipio_despesas_funcao": "45:236382164:1791548594"
+  },
+  "ok": false,
+  "valores": [
+   31.1,
+   5545
+  ],
+  "falta": [
+   31.1,
+   5545
+  ]
+ },
+ "nota:br_bcb_sicor.operacao:*": {
+  "hash": "5957441714971550277",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_bcb_sicor.operacao": "58:933551422:1795206852",
+   "br_bcb_sicor.recurso_publico_complemento_operacao": "46:497170058:1791548300"
+  },
+  "ok": true,
+  "valores": [
+   1544303,
+   1991420,
+   5430
+  ],
+  "falta": []
+ },
+ "nota:br_camara_dados_abertos.deputado:*": {
+  "hash": "389849651689703296",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_camara_dados_abertos.deputado": "1:285059:1787469980",
+   "br_tse_eleicoes.candidatos": "7:177829944:1793192135"
+  },
+  "ok": true,
+  "valores": [
+   647,
+   553
+  ],
+  "falta": []
+ },
+ "nota:br_mobilidados_indicadores.tempo_deslocamento_casa_trabalho:*": {
+  "hash": "5757147921661007313",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_bd_diretorios_brasil.municipio": "1:335833:1783279685",
+   "br_mobilidados_indicadores.tempo_deslocamento_casa_trabalho": "1:2771:1783591200"
+  },
+  "ok": true,
+  "valores": [
+   229,
+   227
+  ],
+  "falta": []
+ },
+ "nota:br_ipea_avs.municipio:*": {
+  "hash": "14387457190925715965",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ipea_avs.municipio": "1:37181305:1783290219"
+  },
+  "ok": true,
+  "valores": [
+   5565,
+   1593
+  ],
+  "falta": []
+ },
+ "nota:br_tse_filiacao_partidaria.microdados:*": {
+  "hash": "3881096026921972016",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_tse_eleicoes.candidatos": "7:177829944:1793192135",
+   "br_tse_eleicoes.resultados_candidato": "7:87756869:1793191636",
+   "br_tse_filiacao_partidaria.microdados": "35:667578515:1791548603"
+  },
+  "ok": false,
+  "valores": [
+   17.5,
+   58143
+  ],
+  "falta": [
+   17.5
+  ]
+ },
+ "nota:br_inep_indicadores_educacionais.escola:ied_ef_anos_finais_nivel_1": {
+  "hash": "6915574531412733248",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_inep_indicadores_educacionais.escola": "34:229424853:1783289146"
+  },
+  "ok": true,
+  "valores": [
+   100
+  ],
+  "falta": []
+ },
+ "nota:br_me_cnpj.socios:cnpj_basico": {
+  "hash": "14051625372987274816",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_me_cnpj.socios": "10:613805790:1795173764",
+   "br_me_cnpj.socios_historico": "10:907561143:1795174278"
+  },
+  "ok": true,
+  "valores": [
+   28671796,
+   28671473
+  ],
+  "falta": []
+ },
+ "gotcha:br_cgu_emendas_parlamentares/cpf_completado": {
+  "hash": "9068057154676818078",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cgu_emendas_parlamentares.por_favorecido": "1:17612038:1795189121"
+  },
+  "ok": false,
+  "valores": [
+   21,
+   182571
+  ],
+  "falta": [
+   21
+  ]
+ },
+ "gotcha:br_comprasgov_sicaf/cpf_completado": {
+  "hash": "16762914421010515106",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_comprasgov_sicaf.fornecedores": "1:24678866:1791369078"
+  },
+  "ok": false,
+  "valores": [
+   -1,
+   189942
+  ],
+  "falta": [
+   -1
+  ]
+ },
+ "gotcha:br_cgu_cartao_pagamento/cpf_completado": {
+  "hash": "14335189524125102544",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cgu_cartao_pagamento.microdados_defesa_civil": "11:1612848:1795135805",
+   "br_cgu_cartao_pagamento.microdados_governo_federal": "1:35739490:1795185104"
+  },
+  "ok": false,
+  "valores": [
+   76657,
+   1546945,
+   3845,
+   132622
+  ],
+  "falta": [
+   76657,
+   1546945,
+   3845,
+   132622
+  ]
+ },
+ "gotcha:br_cgu_seguro_defeso/cpf_completado": {
+  "hash": "3043879619444706983",
+  "em": "2026-11-30",
+  "tabelas": {},
+  "ok": true,
+  "valores": [
+   21150727,
+   29457513
+  ],
+  "falta": []
+ },
+ "gotcha:br_minc_salic/cpf_completado": {
+  "hash": "7973260233206994749",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_minc_salic.entidades": "1:11641122:1792916990"
+  },
+  "ok": false,
+  "valores": [
+   146428,
+   164221
+  ],
+  "falta": [
+   146428,
+   164221
+  ]
+ },
+ "gotcha:br_cgu_gas_do_povo/cpf_completado": {
+  "hash": "2717796924488611084",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cgu_gas_do_povo.gas_do_povo": "10:436413002:1793471789"
+  },
+  "ok": false,
+  "valores": [
+   15912089,
+   24465489
+  ],
+  "falta": [
+   15912089,
+   24465489
+  ]
+ },
+ "gotcha:br_bcb_penalidades/cpf_completado": {
+  "hash": "12933993635838807595",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_bcb_penalidades.penalidades": "1:536331:1796024831"
+  },
+  "ok": false,
+  "valores": [
+   -1,
+   13258
+  ],
+  "falta": [
+   -1
+  ]
+ },
+ "gotcha:br_cgu_pessoal_executivo_federal/cpf_completado": {
+  "hash": "7704570953017887785",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cgu_pessoal_executivo_federal.terceirizados": "10:28836278:1795448935"
+  },
+  "ok": false,
+  "valores": [
+   864275,
+   1293208
+  ],
+  "falta": [
+   864275,
+   1293208
+  ]
+ },
+ "gotcha:br_cgu_viagens/cpf_completado": {
+  "hash": "578847968403346318",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cgu_viagens.viagem": "17:660206311:1793385503"
+  },
+  "ok": false,
+  "valores": [
+   6877231,
+   8578000
+  ],
+  "falta": [
+   6877231
+  ]
+ },
+ "gotcha:br_capes_bolsas/cpf_completado": {
+  "hash": "15573666545897601186",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_capes_bolsas.mobilidade_internacional": "1:4125682:1791367849"
+  },
+  "ok": true,
+  "valores": [
+   130348,
+   146036
+  ],
+  "falta": []
+ },
+ "gotcha:br_cgu_servidores_executivo_federal/cpf_completado": {
+  "hash": "11613403611360643243",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cgu_servidores_executivo_federal.cadastro_pensionistas": "55:514369486:1795183517"
+  },
+  "ok": false,
+  "valores": [
+   4890924,
+   31840454,
+   287852,
+   2084515
+  ],
+  "falta": [
+   4890924,
+   31840454,
+   287852,
+   2084515
+  ]
+ },
+ "gotcha:br_cgu_pe_de_meia/cpf_completado": {
+  "hash": "8227977383198487050",
+  "em": "2026-11-30",
+  "tabelas": {},
+  "ok": false,
+  "valores": [
+   17653756,
+   84118706,
+   2257724,
+   18640243
+  ],
+  "falta": [
+   17653756,
+   84118706,
+   2257724,
+   18640243
+  ]
+ },
+ "gotcha:br_ana_outorgas/cpf_completado": {
+  "hash": "7952334835885553543",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ana_outorgas.captacoes": "1:3213964:1791367877",
+   "br_ana_outorgas.lancamentos": "1:673756:1791367887"
+  },
+  "ok": true,
+  "valores": [
+   103775,
+   143425,
+   1363,
+   1872
+  ],
+  "falta": []
+ },
+ "gotcha:br_anm/cpf_completado": {
+  "hash": "2278527875642642269",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_anm.scm_alvara_de_pesquisa": "1:1898422:1791389538"
+  },
+  "ok": false,
+  "valores": [
+   -1,
+   26163
+  ],
+  "falta": [
+   -1
+  ]
+ },
+ "gotcha:br_cgu_novo_bolsa_familia/cpf_completado": {
+  "hash": "12550838608548095975",
+  "em": "2026-11-30",
+  "tabelas": {},
+  "ok": false,
+  "valores": [
+   476266134,
+   717433147
+  ],
+  "falta": [
+   476266134,
+   717433147
+  ]
+ },
+ "gotcha:br_cgu_beneficios_cidadao/cpf_completado": {
+  "hash": "2626633879830384098",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cgu_beneficios_cidadao.auxilio_emergencial": "38:4069124155:1793010537",
+   "br_cgu_beneficios_cidadao.bpc": "30:5527718083:1795135779"
+  },
+  "ok": false,
+  "valores": [
+   -1,
+   160840838,
+   55625210,
+   435784111
+  ],
+  "falta": [
+   -1,
+   55625210,
+   435784111
+  ]
+ },
+ "gotcha:br_me_cnpj/cpf_completado": {
+  "hash": "1701114946011752246",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_me_cnpj.socios": "10:613805790:1795173764",
+   "br_me_cnpj.socios_historico": "10:907561143:1795174278"
+  },
+  "ok": false,
+  "valores": [
+   22594689,
+   28671796,
+   27513443,
+   35542774
+  ],
+  "falta": [
+   28671796,
+   27513443,
+   35542774
+  ]
+ },
+ "gotcha:br_prf_acidentes/sem_vitimas_quebra_2015": {
+  "hash": "16196534738688053749",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_prf_acidentes.ocorrencia": "5:40105780:1794322871"
+  },
+  "ok": true,
+  "valores": [
+   113118,
+   98312,
+   58411,
+   34478,
+   10963,
+   69359,
+   56802
+  ],
+  "falta": []
+ },
+ "gotcha:br_prf_acidentes/pessoa_causa_tipo_multiplica": {
+  "hash": "5473589734671657558",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_prf_acidentes.pessoa_causa_tipo": "9:179952440:1794322875"
+  },
+  "ok": true,
+  "valores": [
+   26552,
+   5627
+  ],
+  "falta": []
+ },
+ "gotcha:br_prf_acidentes/so_rodovia_federal": {
+  "hash": "16358601598976126072",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sim.microdados": "146:1200910473:1793383457",
+   "br_prf_acidentes.ocorrencia": "5:40105780:1794322871"
+  },
+  "ok": true,
+  "valores": [
+   5627,
+   34881
+  ],
+  "falta": []
+ },
+ "gotcha:br_ons_avaliacao_operacao/geracao_vezes_1e8": {
+  "hash": "10649866554993852415",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ons_avaliacao_operacao.geracao_usina": "142:669151639:1791405543"
+  },
+  "ok": true,
+  "valores": [
+   191,
+   1455192,
+   94.6
+  ],
+  "falta": []
+ },
+ "gotcha:br_inpe_queimadas/duas_origens": {
+  "hash": "18117604928008786523",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_inpe_queimadas.microdados": "66:377113045:1796026165"
+  },
+  "ok": true,
+  "valores": [
+   3463949,
+   2154619
+  ],
+  "falta": []
+ },
+ "gotcha:br_inpe_queimadas/sentinela_999": {
+  "hash": "14434117565631233968",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_inpe_queimadas.microdados": "66:377113045:1796026165"
+  },
+  "ok": true,
+  "valores": [
+   39109,
+   27242
+  ],
+  "falta": []
+ },
+ "gotcha:br_ieps_saude/municipio_sem_contagens": {
+  "hash": "10205538643722542933",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ieps_saude.municipio": "1:10219044:1783591200"
+  },
+  "ok": true,
+  "valores": [
+   66840,
+   0
+  ],
+  "falta": []
+ },
+ "gotcha:br_ieps_saude/obitos_e_medicos_vazios": {
+  "hash": "4111760228016131926",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ieps_saude.macrorregiao": "1:353782:1783591200",
+   "br_ieps_saude.municipio": "1:10219044:1783591200",
+   "br_ieps_saude.regiao_saude": "1:1269396:1783591200",
+   "br_ieps_saude.uf": "1:104419:1783591200"
+  },
+  "ok": true,
+  "valores": [
+   66840,
+   5400,
+   1404,
+   324,
+   0
+  ],
+  "falta": []
+ },
+ "gotcha:br_cgu_emendas_parlamentares/destino_municipal_so_em_por_favorecido": {
+  "hash": "16674832525190863594",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cgu_emendas_parlamentares.microdados": "1:2271239:1793385634"
+  },
+  "ok": true,
+  "valores": [
+   302.5,
+   89.7
+  ],
+  "falta": []
+ },
+ "gotcha:br_cgu_emendas_parlamentares/banco_mandatario_infla_brasilia": {
+  "hash": "8222153122468040772",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cgu_emendas_parlamentares.por_favorecido": "1:17612038:1795189121"
+  },
+  "ok": true,
+  "valores": [
+   33.9,
+   58.8,
+   21.5
+  ],
+  "falta": []
+ },
+ "gotcha:br_cgu_emendas_parlamentares/id_municipio_por_nome": {
+  "hash": "15412239144677603279",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cgu_emendas_parlamentares.por_favorecido": "1:17612038:1795189121"
+  },
+  "ok": false,
+  "valores": [
+   10589,
+   836298,
+   0.46
+  ],
+  "falta": [
+   10589,
+   836298
+  ]
+ },
+ "gotcha:br_cgu_emendas_parlamentares/emendas_mais_nova_que_microdados": {
+  "hash": "2241897733017284450",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cgu_emendas_parlamentares.emendas": "1:2609415:1795189120",
+   "br_cgu_emendas_parlamentares.microdados": "1:2271239:1793385634"
+  },
+  "ok": true,
+  "valores": [
+   94948,
+   88993
+  ],
+  "falta": []
+ },
+ "gotcha:br_cgu_emendas_parlamentares/autor_nem_sempre_parlamentar": {
+  "hash": "17178821869381239445",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cgu_emendas_parlamentares.emendas": "1:2609415:1795189120"
+  },
+  "ok": true,
+  "valores": [
+   53.9,
+   47.4,
+   33.1
+  ],
+  "falta": []
+ },
+ "gotcha:br_comprasgov_sicaf/duplica_mgi": {
+  "hash": "14654500732670786228",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_comprasgov_sicaf.fornecedores": "1:24678866:1791369078",
+   "br_mgi_compras_publicas.fornecedor": "2:19620593:1791393644"
+  },
+  "ok": true,
+  "valores": [
+   772073,
+   772020
+  ],
+  "falta": []
+ },
+ "gotcha:br_mgi_compras_publicas/fornecedor_duplica_sicaf": {
+  "hash": "14654500732670786228",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_comprasgov_sicaf.fornecedores": "1:24678866:1791369078",
+   "br_mgi_compras_publicas.fornecedor": "2:19620593:1791393644"
+  },
+  "ok": true,
+  "valores": [
+   772073,
+   772020
+  ],
+  "falta": []
+ },
+ "gotcha:br_mj_consumidorgovbr/2019_sem_data_abertura": {
+  "hash": "11750016990437726944",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_mj_consumidorgovbr.reclamacoes": "2:194054228:1792591290"
+  },
+  "ok": true,
+  "valores": [
+   780179,
+   780179
+  ],
+  "falta": []
+ },
+ "gotcha:br_mj_consumidorgovbr/data_finalizacao_dois_formatos": {
+  "hash": "15196872249265086040",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_mj_consumidorgovbr.reclamacoes": "2:194054228:1792591290"
+  },
+  "ok": false,
+  "valores": [
+   12414596,
+   2977908,
+   3
+  ],
+  "falta": [
+   12414596
+  ]
+ },
+ "gotcha:br_mte_listasuja/historico_sao_retratos": {
+  "hash": "16196122542168337995",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_mte_listasuja.empregadores_historico": "3:131449:1793385562"
+  },
+  "ok": true,
+  "valores": [
+   1086,
+   578,
+   508,
+   647,
+   8692
+  ],
+  "falta": []
+ },
+ "gotcha:br_mte_listasuja/pessoa_fisica_e_ente_publico": {
+  "hash": "14229303524366329182",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_mte_listasuja.empregadores_historico": "3:131449:1793385562"
+  },
+  "ok": true,
+  "valores": [
+   211,
+   436,
+   81
+  ],
+  "falta": []
+ },
+ "gotcha:br_tcu_dadosabertos/data_sessao_texto": {
+  "hash": "11920667312650715774",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_tcu_dadosabertos.dados": "1:1708281:1795448780"
+  },
+  "ok": false,
+  "valores": [
+   39302
+  ],
+  "falta": [
+   39302
+  ]
+ },
+ "gotcha:br_bcb_ifdata/um_tipo_e_um_relatorio": {
+  "hash": "572335816295641562",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_bcb_ifdata.relatorio": "106:157588617:1790367109"
+  },
+  "ok": true,
+  "valores": [
+   17.05
+  ],
+  "falta": []
+ },
+ "gotcha:br_ans_operadoras/registro_ans_muda_de_nome_e_perde_zero": {
+  "hash": "9831310244788357016",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ans_operadoras.operadoras_ativas": "1:110310:1795626807",
+   "br_ans_operadoras.operadoras_canceladas": "1:284104:1795626808",
+   "br_ans_operadoras.penalidades": "1:4780261:1795626822",
+   "br_ans_operadoras.ressarcimento_sus_hc": "1:351518:1795626844"
+  },
+  "ok": true,
+  "valores": [
+   2304,
+   2304,
+   3032,
+   2874
+  ],
+  "falta": []
+ },
+ "gotcha:br_ans_operadoras/cnpj_so_no_cadastro": {
+  "hash": "8208474343498461055",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ans_operadoras.operadoras_ativas": "1:110310:1795626807",
+   "br_ans_operadoras.operadoras_canceladas": "1:284104:1795626808",
+   "br_ans_operadoras.penalidades": "1:4780261:1795626822"
+  },
+  "ok": true,
+  "valores": [
+   1102,
+   3084,
+   111928,
+   111826,
+   98,
+   2296
+  ],
+  "falta": []
+ },
+ "gotcha:br_ans_operadoras/plano_de_contas_hierarquico": {
+  "hash": "9777772511341373392",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ans_operadoras.demonstracoes_contabeis": "1:253829544:1795626800"
+  },
+  "ok": true,
+  "valores": [
+   52498420,
+   14815215
+  ],
+  "falta": []
+ },
+ "gotcha:br_ans_operadoras/ressarcimento_em_duas_tabelas": {
+  "hash": "3298495348344241436",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ans_operadoras.ressarcimento_sus_atendimentos": "1:223140916:1795626831",
+   "br_ans_operadoras.ressarcimento_sus_beneficiarios": "1:265281015:1795626841",
+   "br_ans_operadoras.ressarcimento_sus_cobranca_arrecadacao": "1:1316:1795626843"
+  },
+  "ok": false,
+  "valores": [
+   10697427,
+   10697427,
+   12.63,
+   13.27
+  ],
+  "falta": [
+   10697427,
+   10697427
+  ]
+ },
+ "gotcha:br_inep_saeb/agregado_para_em_2021": {
+  "hash": "8690855283553127648",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_inep_saeb.aluno_ef_9ano": "386:2805945429:1783289661",
+   "br_inep_saeb.brasil": "1:67260:1793386131"
+  },
+  "ok": true,
+  "valores": [
+   2025,
+   5005814,
+   257.1
+  ],
+  "falta": []
+ },
+ "gotcha:br_bcb_sicor/proagro_sem_ano_na_fonte": {
+  "hash": "5264752015677520845",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_bcb_sicor.proagro_parcela": "1:180522971:1795427933"
+  },
+  "ok": false,
+  "valores": [
+   119,
+   13488366,
+   0
+  ],
+  "falta": [
+   119,
+   0
+  ]
+ },
+ "gotcha:br_bcb_sicor/proagro_cop_chave_repetida": {
+  "hash": "14898359101559725132",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_bcb_sicor.proagro_cop": "1:14235058:1795685843"
+  },
+  "ok": true,
+  "valores": [
+   1015060,
+   11359
+  ],
+  "falta": []
+ },
+ "gotcha:br_bcb_sicor/proagro_gleba_wkt_invalido": {
+  "hash": "1752731269145425159",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_bcb_sicor.proagro_rcp_gleba": "1:1480311347:1795427938"
+  },
+  "ok": false,
+  "valores": [
+   56895,
+   1784364
+  ],
+  "falta": [
+   56895,
+   1784364
+  ]
+ },
+ "gotcha:br_sfb_sicar/app_total_agrega": {
+  "hash": "17645966765811028819",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_sfb_sicar.app": "27:599330185:1790362808"
+  },
+  "ok": true,
+  "valores": [
+   32.25
+  ],
+  "falta": []
+ },
+ "gotcha:br_sfb_sicar/area_imovel_e_serie_mensal": {
+  "hash": "10691968278522721107",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_sfb_sicar.area_imovel": "1:2935669178:1794324266"
+  },
+  "ok": false,
+  "valores": [
+   1,
+   8195400,
+   822.8,
+   715.8
+  ],
+  "falta": [
+   1
+  ]
+ },
+ "gotcha:br_rf_cno/snapshot_por_extracao": {
+  "hash": "8711275539651674598",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_rf_cno.microdados": "1:175710071:1793739849"
+  },
+  "ok": false,
+  "valores": [
+   1,
+   3259913
+  ],
+  "falta": [
+   1,
+   3259913
+  ]
+ },
+ "gotcha:br_rf_cno/id_responsavel_nan": {
+  "hash": "8678147632185966242",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_rf_cno.microdados": "1:175710071:1793739849"
+  },
+  "ok": false,
+  "valores": [
+   3259913,
+   0,
+   1102538
+  ],
+  "falta": [
+   3259913,
+   1102538
+  ]
+ },
+ "gotcha:br_bd_execucao_estadual/pe_2009_quatrilhoes": {
+  "hash": "17625937961994845555",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_bd_execucao_estadual.despesa": "251:7495031126:1791407260"
+  },
+  "ok": true,
+  "valores": [
+   36,
+   15181,
+   6.84
+  ],
+  "falta": []
+ },
+ "gotcha:br_bd_execucao_estadual/mes_nulo_e_mes_0_13": {
+  "hash": "7530275717578820796",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_bd_execucao_estadual.despesa": "251:7495031126:1791407260"
+  },
+  "ok": true,
+  "valores": [
+   3936052,
+   576.9,
+   17506,
+   28517
+  ],
+  "falta": []
+ },
+ "gotcha:br_ibge_censo_2022/sigilo_e_null": {
+  "hash": "4122042380163323033",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ibge_censo_2022.agregados_municipio": "1:12853924:1791635537"
+  },
+  "ok": true,
+  "valores": [
+   5570,
+   203080756,
+   11451999
+  ],
+  "falta": []
+ },
+ "gotcha:br_ibge_censo_2022/bairro_repetido": {
+  "hash": "18259109301880778867",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ibge_censo_2022.agregados_bairro": "1:20326171:1791635767"
+  },
+  "ok": true,
+  "valores": [
+   17576,
+   17575,
+   1632,
+   2444
+  ],
+  "falta": []
+ },
+ "gotcha:br_ibge_censo_2022/favela_e_por_setor": {
+  "hash": "4783352687780560975",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ibge_censo_2022.favela_entorno_cobertura": "1:199243:1791635782",
+   "br_ibge_censo_2022.favela_setor": "1:268369:1791635781"
+  },
+  "ok": true,
+  "valores": [
+   33272,
+   12348,
+   12348
+  ],
+  "falta": []
+ },
+ "gotcha:br_ibge_censo_2022/sidra_formato_longo": {
+  "hash": "6260019422949153560",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ibge_censo_2022.sidra_recortes": "1:19513952:1791702693",
+   "br_ibge_censo_2022.sidra_recortes_tabelas": "1:20408:1791702693"
+  },
+  "ok": true,
+  "valores": [
+   27358290,
+   245,
+   27270,
+   1694836,
+   314,
+   245
+  ],
+  "falta": []
+ },
+ "gotcha:br_ibge_censo_2022/setor_pct_em_tabelas_separadas": {
+  "hash": "12148785011891079531",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ibge_censo_2022.setor_censitario_pessoas_quilombolas": "1:16296755:1791669309"
+  },
+  "ok": true,
+  "valores": [
+   458772,
+   1317569
+  ],
+  "falta": []
+ },
+ "gotcha:br_ms_sinan_violencia/nu_ano_vazio_2020": {
+  "hash": "4469981451189537902",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sinan_violencia.microdados_violencia": "1:166013077:1793471831"
+  },
+  "ok": true,
+  "valores": [
+   326503,
+   405497,
+   60
+  ],
+  "falta": []
+ },
+ "gotcha:br_ms_sinan_violencia/ano_2022_magro": {
+  "hash": "2850981948162806054",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sinan_violencia.microdados_violencia": "1:166013077:1793471831"
+  },
+  "ok": false,
+  "valores": [
+   373262,
+   442680,
+   588388
+  ],
+  "falta": [
+   442680
+  ]
+ },
+ "gotcha:br_me_caged/duas_origens_na_mesma_tabela": {
+  "hash": "13741933521951466274",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_me_caged.microdados_movimentacao": "703:2259925685:1794414456"
+  },
+  "ok": true,
+  "valores": [
+   56316636,
+   147358,
+   441,
+   1346
+  ],
+  "falta": []
+ },
+ "gotcha:br_inep_formacao_docente/modalidade_soma_percentual": {
+  "hash": "15159006389845310669",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_inep_formacao_docente.uf": "1:174667:1783591200"
+  },
+  "ok": true,
+  "valores": [
+   618.8,
+   100
+  ],
+  "falta": []
+ },
+ "gotcha:br_anvisa_medicamentos_industrializados/tabela_cortada_em_10_milhoes": {
+  "hash": "4851361331709065956",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_anvisa_medicamentos_industrializados.microdados": "105:1699057529:1795435569"
+  },
+  "ok": false,
+  "valores": [
+   615769727,
+   68310586,
+   57082600
+  ],
+  "falta": [
+   615769727,
+   68310586,
+   57082600
+  ]
+ },
+ "gotcha:br_mp_pep/nao_e_pessoa_exposta": {
+  "hash": "12673762694445403786",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_mp_pep.cargos_funcoes": "4:7821352:1791547435"
+  },
+  "ok": true,
+  "valores": [
+   1799733
+  ],
+  "falta": []
+ },
+ "gotcha:br_stj_dadosabertos/linhas_duplicadas": {
+  "hash": "11548145678243611325",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_stj_dadosabertos.documentos": "1:88904071:1796026563"
+  },
+  "ok": true,
+  "valores": [
+   3640441,
+   3631424,
+   537509,
+   533230
+  ],
+  "falta": []
+ },
+ "gotcha:br_stj_dadosabertos/data_publicacao_texto": {
+  "hash": "14790911850519348288",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_stj_dadosabertos.documentos": "1:88904071:1796026563"
+  },
+  "ok": true,
+  "valores": [
+   533230,
+   705111,
+   3640441
+  ],
+  "falta": []
+ },
+ "gotcha:world_iea_pirls/sem_brasil": {
+  "hash": "17774826270601445996",
+  "em": "2026-11-30",
+  "tabelas": {
+   "world_iea_pirls.student_achievement": "1:111707216:1783551525"
+  },
+  "ok": true,
+  "valores": [
+   51
+  ],
+  "falta": []
+ },
+ "gotcha:br_senatran_frota/linha_total_dobra_soma": {
+  "hash": "13274633656790647075",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_senatran_frota.municipio_tipo": "166:40560778:1795624027"
+  },
+  "ok": true,
+  "valores": [
+   238455314,
+   119227657,
+   21
+  ],
+  "falta": []
+ },
+ "gotcha:br_senatran_frota/frota_e_estoque_mensal": {
+  "hash": "14652612953648734862",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_senatran_frota.municipio_tipo": "166:40560778:1795624027"
+  },
+  "ok": false,
+  "valores": [
+   115.1,
+   119.2
+  ],
+  "falta": [
+   115.1
+  ]
+ },
+ "gotcha:br_senatran_frota/municipio_nao_informado": {
+  "hash": "6439827515585400808",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_senatran_frota.municipio_tipo": "166:40560778:1795624027"
+  },
+  "ok": false,
+  "valores": [
+   220,
+   528,
+   2
+  ],
+  "falta": [
+   220
+  ]
+ },
+ "gotcha:br_ons_estimativa_custos/sin_e_soma_dos_subsistemas": {
+  "hash": "4946095045715430288",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ons_estimativa_custos.balanco_energia_subsistemas": "3:32852506:1791364340"
+  },
+  "ok": true,
+  "valores": [
+   1.8,
+   87.3,
+   5.7,
+   0.1,
+   94.9
+  ],
+  "falta": []
+ },
+ "gotcha:br_inpe_deter/pantanal_e_queimada": {
+  "hash": "5511044311556053380",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_inpe_deter.avisos": "4:23551980:1796024760"
+  },
+  "ok": false,
+  "valores": [
+   16508,
+   24526,
+   67
+  ],
+  "falta": [
+   24526,
+   67
+  ]
+ },
+ "gotcha:br_inpe_deter/municipio_por_centroide": {
+  "hash": "4809770284262055010",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_inpe_deter.avisos": "4:23551980:1796024760"
+  },
+  "ok": false,
+  "valores": [
+   24523,
+   96848
+  ],
+  "falta": [
+   24523,
+   96848
+  ]
+ },
+ "gotcha:br_anatel_telefonia_movel/densidade_por_100_habitantes": {
+  "hash": "10682262410652751715",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_anatel_telefonia_movel.densidade_brasil": "1:3393:1792049779",
+   "br_anatel_telefonia_movel.microdados": "16:617272131:1793643449"
+  },
+  "ok": true,
+  "valores": [
+   103.135,
+   212925716,
+   104.857
+  ],
+  "falta": []
+ },
+ "gotcha:br_anatel_telefonia_movel/densidade_com_meses_vazios": {
+  "hash": "2997211046390454424",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_anatel_telefonia_movel.densidade_brasil": "1:3393:1792049779",
+   "br_anatel_telefonia_movel.densidade_uf": "1:37819:1792049779"
+  },
+  "ok": true,
+  "valores": [
+   39,
+   259,
+   88,
+   6028
+  ],
+  "falta": []
+ },
+ "gotcha:br_anatel_telefonia_movel/dois_ddd": {
+  "hash": "91146861204767203",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_anatel_telefonia_movel.microdados": "16:617272131:1793643449"
+  },
+  "ok": true,
+  "valores": [
+   268604,
+   221.95,
+   2030910,
+   41.47,
+   1.62,
+   1.13
+  ],
+  "falta": []
+ },
+ "gotcha:br_anatel_telefonia_movel/acessos_nulo_nao_e_zero": {
+  "hash": "8598021658988413313",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_anatel_telefonia_movel.microdados": "16:617272131:1793643449"
+  },
+  "ok": false,
+  "valores": [
+   1769252,
+   179231907
+  ],
+  "falta": [
+   1769252,
+   179231907
+  ]
+ },
+ "gotcha:br_mps_beneficios/rotulo_truncado": {
+  "hash": "12589672673444124102",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_mps_beneficios.beneficio_mantido_municipio_mes": "110:331591445:1791405137"
+  },
+  "ok": true,
+  "valores": [
+   13165773,
+   386
+  ],
+  "falta": []
+ },
+ "gotcha:br_bcb_ptax/ptax_e_o_fechamento": {
+  "hash": "2602250646803103464",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_bcb_ptax.cotacao_dolar_dia": "1:160926:1796026092",
+   "br_bcb_ptax.cotacao_moeda_dia": "1:10809361:1796026094"
+  },
+  "ok": false,
+  "valores": [
+   10509,
+   10509,
+   8
+  ],
+  "falta": [
+   8
+  ]
+ },
+ "gotcha:br_cvm_cia_aberta/dois_exercicios_por_documento": {
+  "hash": "9805628231449248508",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cvm_cia_aberta.dfp_dre_con": "1:1630968:1795632305"
+  },
+  "ok": true,
+  "valores": [
+   226077,
+   225253,
+   490829000,
+   511994000
+  ],
+  "falta": []
+ },
+ "gotcha:br_cvm_cia_aberta/escala_moeda": {
+  "hash": "9938612227597790153",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cvm_cia_aberta.dfp_dre_con": "1:1630968:1795632305"
+  },
+  "ok": true,
+  "valores": [
+   439762,
+   11568
+  ],
+  "falta": []
+ },
+ "gotcha:br_cvm_cia_aberta/cnpj_pontuado": {
+  "hash": "9405928608843917402",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cvm_cia_aberta.cadastro": "1:375876:1795632272",
+   "br_me_cnpj.estabelecimentos": "10:4272756362:1795131378"
+  },
+  "ok": true,
+  "valores": [
+   2679,
+   2679,
+   2532,
+   2516
+  ],
+  "falta": []
+ },
+ "gotcha:br_ms_sia/id_paciente_proto_e_municipio": {
+  "hash": "709446317218987152",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_bd_diretorios_brasil.municipio": "1:335833:1783279685",
+   "br_ms_sia.producao_ambulatorial": "478:42055250458:1795042261"
+  },
+  "ok": true,
+  "valores": [
+   5613,
+   5570,
+   1
+  ],
+  "falta": []
+ },
+ "gotcha:br_ms_sia/bpa_consolidado_sem_paciente": {
+  "hash": "7097480619498994219",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sia.producao_ambulatorial": "478:42055250458:1795042261"
+  },
+  "ok": true,
+  "valores": [
+   6313904,
+   189762245,
+   331287982,
+   0
+  ],
+  "falta": []
+ },
+ "gotcha:br_inep_educacao_especial/etapa_ensino_soma_a_mais": {
+  "hash": "4872242204629570930",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_inep_educacao_especial.etapa_ensino": "24:6875202:1783288510",
+   "br_inep_educacao_especial.localizacao": "22:4297830:1783288511",
+   "br_inep_educacao_especial.sexo_raca_cor": "23:6444825:1783288513",
+   "br_inep_educacao_especial.tempo_ensino": "22:4326329:1783288513"
+  },
+  "ok": true,
+  "valores": [
+   1955026,
+   1923692,
+   1923692,
+   1923692
+  ],
+  "falta": []
+ },
+ "gotcha:br_presidencia_comunicabr/uma_coleta_por_arquivo": {
+  "hash": "15519387630157810425",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_presidencia_comunicabr.municipio": "2:12831740:1795624598"
+  },
+  "ok": false,
+  "valores": [
+   2,
+   1551434
+  ],
+  "falta": [
+   2
+  ]
+ },
+ "gotcha:br_presidencia_comunicabr/total_e_partes_na_mesma_coluna": {
+  "hash": "590099053148856744",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_presidencia_comunicabr.municipio": "2:12831740:1795624598"
+  },
+  "ok": true,
+  "valores": [
+   3775,
+   1703,
+   2072
+  ],
+  "falta": []
+ },
+ "gotcha:br_presidencia_comunicabr/quantidade_e_valor_em_blocos_diferentes": {
+  "hash": "15675976215667581954",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_presidencia_comunicabr.municipio": "2:12831740:1795624598"
+  },
+  "ok": true,
+  "valores": [
+   8072,
+   73931653
+  ],
+  "falta": []
+ },
+ "gotcha:br_presidencia_comunicabr/percentual_em_fracao_e_acima_de_1": {
+  "hash": "12129858754869481635",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_presidencia_comunicabr.municipio": "2:12831740:1795624598"
+  },
+  "ok": true,
+  "valores": [
+   28028,
+   66836,
+   4.25,
+   0.522
+  ],
+  "falta": []
+ },
+ "gotcha:br_presidencia_comunicabr/unidades_he_e_dolar": {
+  "hash": "4971808931003517185",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_presidencia_comunicabr.brasil": "2:23679:1795624596",
+   "br_presidencia_comunicabr.municipio": "2:12831740:1795624598",
+   "br_presidencia_comunicabr.uf": "2:168803:1795624599"
+  },
+  "ok": true,
+  "valores": [
+   3,
+   1,
+   98.9
+  ],
+  "falta": []
+ },
+ "gotcha:br_mj_sinesp/uf_mes_nao_e_soma_de_municipio": {
+  "hash": "9311378943477576163",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_mj_sinesp.municipio_mes": "18:24885149:1791393845",
+   "br_mj_sinesp.uf_mes": "1:408854:1791364284"
+  },
+  "ok": true,
+  "valores": [
+   481819,
+   790,
+   2069542
+  ],
+  "falta": []
+ },
+ "gotcha:br_mj_sinesp/transito_estadual_cobertura_desigual": {
+  "hash": "16067852359463438978",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_mj_sinesp.municipio_mes": "18:24885149:1791393845",
+   "br_ms_sim.microdados": "146:1200910473:1793383457"
+  },
+  "ok": true,
+  "valores": [
+   23725,
+   1732,
+   225,
+   34881,
+   1374,
+   1045
+  ],
+  "falta": []
+ },
+ "gotcha:br_mj_sinesp/abrangencia_mistura_policias": {
+  "hash": "13485091353269498961",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_mj_sinesp.uf_mes": "1:408854:1791364284"
+  },
+  "ok": true,
+  "valores": [
+   135041
+  ],
+  "falta": []
+ },
+ "gotcha:br_ms_sih/sigla_uf_nula": {
+  "hash": "8130647210401549605",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sih.aihs_reduzidas": "134:7356929053:1794918339"
+  },
+  "ok": true,
+  "valores": [
+   159600
+  ],
+  "falta": []
+ },
+ "gotcha:br_ms_sih/municipio_seis_digitos": {
+  "hash": "2096265151808336682",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sih.aihs_reduzidas": "134:7356929053:1794918339"
+  },
+  "ok": true,
+  "valores": [
+   9774,
+   9774
+  ],
+  "falta": []
+ },
+ "gotcha:br_ms_sih/ano_e_competencia": {
+  "hash": "2902783536022694133",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sih.aihs_reduzidas": "134:7356929053:1794918339"
+  },
+  "ok": true,
+  "valores": [
+   157769,
+   1831
+  ],
+  "falta": []
+ },
+ "gotcha:br_ms_sih/cid_categoria_ou_subcategoria": {
+  "hash": "10453284272723344630",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sih.aihs_reduzidas": "134:7356929053:1794918339"
+  },
+  "ok": true,
+  "valores": [
+   1341611,
+   11179303,
+   12520914,
+   0
+  ],
+  "falta": []
+ },
+ "gotcha:br_me_cnpj/so_o_ultimo_retrato": {
+  "hash": "1113529732788219111",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_me_cnpj.empresas": "10:1147159821:1795081399",
+   "br_me_cnpj.estabelecimentos": "10:4272756362:1795131378",
+   "br_me_cnpj.socios": "10:613805790:1795173764"
+  },
+  "ok": false,
+  "valores": [
+   202611,
+   71068586,
+   74373417,
+   28671796
+  ],
+  "falta": [
+   71068586,
+   74373417,
+   28671796
+  ]
+ },
+ "gotcha:br_me_cnpj/historico_como_ler": {
+  "hash": "12015574955527725736",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_me_cnpj.empresas_historico": "10:1580833134:1795173875",
+   "br_me_cnpj.estabelecimentos_historico": "10:6894705843:1795174223",
+   "br_me_cnpj.socios_historico": "10:907561143:1795174278"
+  },
+  "ok": false,
+  "valores": [
+   35542774,
+   28671473,
+   81349067,
+   71068585,
+   199535574,
+   74373417
+  ],
+  "falta": [
+   35542774,
+   28671473,
+   81349067,
+   71068585,
+   199535574,
+   74373417
+  ]
+ },
+ "gotcha:br_me_cnpj/historico_meses_ausentes": {
+  "hash": "17227980695906553022",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_me_cnpj.socios_historico": "10:907561143:1795174278"
+  },
+  "ok": false,
+  "valores": [
+   233509,
+   67185,
+   175396,
+   81344,
+   153986
+  ],
+  "falta": [
+   153986
+  ]
+ },
+ "gotcha:br_me_cnpj/capital_social_sentinela": {
+  "hash": "9076337605527422628",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_me_cnpj.empresas": "10:1147159821:1795081399"
+  },
+  "ok": false,
+  "valores": [
+   124,
+   906,
+   128.8,
+   16.9
+  ],
+  "falta": [
+   16.9
+  ]
+ },
+ "gotcha:br_me_cnpj/socios_linha_repetida": {
+  "hash": "11043874899791395554",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_me_cnpj.empresas": "10:1147159821:1795081399",
+   "br_me_cnpj.socios": "10:613805790:1795173764"
+  },
+  "ok": false,
+  "valores": [
+   28671796,
+   28671473,
+   71068586,
+   71068585
+  ],
+  "falta": [
+   28671796,
+   28671473,
+   71068586,
+   71068585
+  ]
+ },
+ "gotcha:br_tcu_inidoneos/cargo_funcao_congelado": {
+  "hash": "11017725131475726179",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_tcu_inidoneos.resp_contas_julgadas_irreg_implicacao_eleitoral": "1:294459:1796026539"
+  },
+  "ok": false,
+  "valores": [
+   9369,
+   0,
+   9369
+  ],
+  "falta": [
+   9369,
+   0,
+   9369
+  ]
+ },
+ "gotcha:br_pgfn_dividaativa/trimestre_e_retrato_do_estoque": {
+  "hash": "14840002519390755834",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_pgfn_dividaativa.divida_trimestres": "27:19770862298:1793355998"
+  },
+  "ok": false,
+  "valores": [
+   27,
+   860990976,
+   23713771,
+   49702198
+  ],
+  "falta": [
+   27,
+   860990976
+  ]
+ },
+ "gotcha:br_pgfn_dividaativa/trimestres_falsos_na_fonte": {
+  "hash": "4266851113232874508",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_pgfn_dividaativa.divida_trimestres": "27:19770862298:1793355998"
+  },
+  "ok": true,
+  "valores": [
+   24607286,
+   24607286,
+   6401148
+  ],
+  "falta": []
+ },
+ "gotcha:br_pgfn_dividaativa/valor_consolidado_double": {
+  "hash": "9034477272398387572",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_pgfn_dividaativa.divida": "1:1032881616:1793356144"
+  },
+  "ok": false,
+  "valores": [
+   7.625,
+   53566733
+  ],
+  "falta": [
+   7.625,
+   53566733
+  ]
+ },
+ "gotcha:br_bcb_estban/verbetes_agregados_na_agencia": {
+  "hash": "15756409045451273552",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_bcb_estban.agencia": "1524:1536115200:1783276619"
+  },
+  "ok": true,
+  "valores": [
+   15695,
+   125560,
+   706275
+  ],
+  "falta": []
+ },
+ "gotcha:br_bcb_estban/agencia_2025_quebrada": {
+  "hash": "12574338990663213486",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_bcb_estban.agencia": "1524:1536115200:1783276619",
+   "br_bcb_estban.municipio": "846:1336045922:1793523607"
+  },
+  "ok": true,
+  "valores": [
+   1026.1,
+   15695,
+   1908.5,
+   15659,
+   1529.8,
+   1466.1,
+   50,
+   202512
+  ],
+  "falta": []
+ },
+ "gotcha:br_pncp/ano_contrato_corrompido": {
+  "hash": "1366906281078767442",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_pncp.contratos": "9:468542135:1795685813"
+  },
+  "ok": false,
+  "valores": [
+   69,
+   4525064,
+   26042024
+  ],
+  "falta": [
+   69,
+   4525064
+  ]
+ },
+ "gotcha:br_tesouro_capag/colunas_deslocadas": {
+  "hash": "13538376235601021676",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_tesouro_capag.municipios": "1:251326:1795679351"
+  },
+  "ok": true,
+  "valores": [
+   5568,
+   0,
+   3303302
+  ],
+  "falta": []
+ },
+ "gotcha:br_cvm_fundos/fundos_e_cadastro_antigo": {
+  "hash": "3464550159089274130",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cvm_fundos.fundos": "1:2263208:1796024835",
+   "br_cvm_fundos.registro_fundo": "1:3626115:1792591141"
+  },
+  "ok": false,
+  "valores": [
+   21,
+   33768
+  ],
+  "falta": [
+   21
+  ]
+ },
+ "gotcha:br_cvm_fundos/registro_fundo_repetido": {
+  "hash": "2093312603503922479",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cvm_fundos.registro_fundo": "1:3626115:1792591141"
+  },
+  "ok": true,
+  "valores": [
+   34454,
+   33768,
+   33768
+  ],
+  "falta": []
+ },
+ "gotcha:br_cnj_estatisticas_poder_judiciario/medias_corrompidas_desde_2015": {
+  "hash": "881476289723077097",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cnj_estatisticas_poder_judiciario.recursos_financeiros": "1:559046:1795430876"
+  },
+  "ok": false,
+  "valores": [
+   505480,
+   0.11
+  ],
+  "falta": [
+   505480,
+   0.11
+  ]
+ },
+ "gotcha:br_inpe_prodes_acumulado/amazonia_legal_duplica": {
+  "hash": "11908027580824482392",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_inpe_prodes_acumulado.desmatamento": "7:386648131:1788533053"
+  },
+  "ok": true,
+  "valores": [
+   18979,
+   19532
+  ],
+  "falta": []
+ },
+ "gotcha:br_inpe_prodes_acumulado/incremento_municipio_desde_2017": {
+  "hash": "14925770008655130946",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_inpe_prodes_acumulado.incremento_municipio": "1:467513:1791361516"
+  },
+  "ok": true,
+  "valores": [
+   2017
+  ],
+  "falta": []
+ },
+ "gotcha:br_ibge_pnad/renda_nominal_vazia": {
+  "hash": "17505723354438933990",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ibge_pnad.microdados_compatibilizados_domicilio": "17:19973997:1783286324"
+  },
+  "ok": true,
+  "valores": [
+   0,
+   1877416,
+   1826956
+  ],
+  "falta": []
+ },
+ "gotcha:br_ana_reservatorios/volume_util_nulo_e_fora_de_faixa": {
+  "hash": "12690765762695659193",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ana_reservatorios.sin": "1:18174853:1783275864"
+  },
+  "ok": true,
+  "valores": [
+   659712,
+   1157621,
+   16369,
+   11367
+  ],
+  "falta": []
+ },
+ "gotcha:br_ana_outorgas/vazao_em_m3h": {
+  "hash": "7679416899896074442",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ana_outorgas.captacoes": "1:3213964:1791367877"
+  },
+  "ok": true,
+  "valores": [
+   181917,
+   20584537,
+   5718
+  ],
+  "falta": []
+ },
+ "gotcha:br_mc_indicadores/ministerio_da_cidadania": {
+  "hash": "6141828413465297389",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cgu_beneficios_cidadao.bolsa_familia_pagamento": "32:3367079705:1793033029",
+   "br_mc_indicadores.transferencias_municipio": "1:10373293:1783591200"
+  },
+  "ok": true,
+  "valores": [
+   31.159,
+   5570,
+   31.144
+  ],
+  "falta": []
+ },
+ "gotcha:br_mc_indicadores/valor_2020_auxilio": {
+  "hash": "18122142734419831841",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_mc_indicadores.transferencias_municipio": "1:10373293:1783591200"
+  },
+  "ok": true,
+  "valores": [
+   2.505,
+   0.113,
+   14.3
+  ],
+  "falta": []
+ },
+ "gotcha:br_ipea_acesso_oportunidades/renda_quase_vazia": {
+  "hash": "15096870101339281481",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ipea_acesso_oportunidades.estatisticas_2019": "1:18498460:1783591200"
+  },
+  "ok": true,
+  "valores": [
+   336427,
+   0,
+   0,
+   64983
+  ],
+  "falta": []
+ },
+ "gotcha:br_mgi_compras_publicas/cpf_vencedor_com_letras": {
+  "hash": "14648719859103509709",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_mgi_compras_publicas.compra_sem_licitacao_item": "10:640169187:1791393642",
+   "br_mgi_compras_publicas.licitacao_item": "10:294008964:1791393659"
+  },
+  "ok": true,
+  "valores": [
+   53088,
+   361977,
+   415065,
+   7630,
+   8536
+  ],
+  "falta": []
+ },
+ "gotcha:br_ibge_pnadc/pesar_por_v1028": {
+  "hash": "11849816494984146720",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ibge_pnadc.microdados": "59:12829851183:1795081257"
+  },
+  "ok": true,
+  "valores": [
+   102.4,
+   490488
+  ],
+  "falta": []
+ },
+ "gotcha:br_ibge_pnadc/populacao_cai_em_2025": {
+  "hash": "5235510507019642145",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ibge_pnadc.microdados": "59:12829851183:1795081257"
+  },
+  "ok": true,
+  "valores": [
+   212.3,
+   212.5
+  ],
+  "falta": []
+ },
+ "gotcha:br_ibge_pnadc/amostra_menor_na_pandemia": {
+  "hash": "5472196143699382086",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ibge_pnadc.microdados": "59:12829851183:1795081257"
+  },
+  "ok": true,
+  "valores": [
+   542802,
+   319898,
+   475193
+  ],
+  "falta": []
+ },
+ "gotcha:br_ibge_pnadc/variavel_trocada_por_versao_a": {
+  "hash": "16457845558405340204",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ibge_pnadc.microdados": "59:12829851183:1795081257"
+  },
+  "ok": true,
+  "valores": [
+   154056,
+   0,
+   0,
+   116288
+  ],
+  "falta": []
+ },
+ "gotcha:br_ms_cnes/competencia_final_99": {
+  "hash": "8480966031678275188",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_cnes.estabelecimento_filantropico": "9:196542:1795210521",
+   "br_ms_cnes.habilitacao": "18:45769152:1795427394"
+  },
+  "ok": false,
+  "valores": [
+   4556541,
+   5063878,
+   167429,
+   167429
+  ],
+  "falta": [
+   4556541,
+   5063878,
+   167429,
+   167429
+  ]
+ },
+ "gotcha:br_cgu_novo_bolsa_familia/diverge_da_copia_cgu": {
+  "hash": "16089671518700374224",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cgu_beneficios_cidadao.novo_bolsa_familia": "18:1842671040:1793009962"
+  },
+  "ok": true,
+  "valores": [
+   13399004244,
+   13028687949
+  ],
+  "falta": []
+ },
+ "gotcha:br_me_clima_organizacional/soma_repetida": {
+  "hash": "17550012463534578121",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_me_clima_organizacional.microdados": "1:1058418:1783591200"
+  },
+  "ok": true,
+  "valores": [
+   764186,
+   32393,
+   188,
+   32393,
+   55.83
+  ],
+  "falta": []
+ },
+ "gotcha:br_ms_sinan/dengue_classificacao_com_espaco": {
+  "hash": "18417357383096642943",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sinan.microdados_dengue": "179:511798203:1796025345"
+  },
+  "ok": true,
+  "valores": [
+   707830,
+   0,
+   561799
+  ],
+  "falta": []
+ },
+ "gotcha:br_ms_sinan/dengue_sem_descartados_desde_2022": {
+  "hash": "12938090230167052909",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sinan.microdados_dengue": "179:511798203:1796025345"
+  },
+  "ok": true,
+  "valores": [
+   478368,
+   0,
+   0,
+   6434137
+  ],
+  "falta": []
+ },
+ "gotcha:br_ms_sinan/dengue_espirito_santo_ausente_2021_2024": {
+  "hash": "17644008475152481445",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sih.aihs_reduzidas": "134:7356929053:1794918339",
+   "br_ms_sinan.microdados_dengue": "179:511798203:1796025345"
+  },
+  "ok": false,
+  "valores": [
+   64735,
+   32,
+   66,
+   252,
+   575,
+   34049,
+   2688
+  ],
+  "falta": [
+   34049
+  ]
+ },
+ "gotcha:br_ms_sinan/dengue_idade_com_unidade": {
+  "hash": "2687410986923311664",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sinan.microdados_dengue": "179:511798203:1796025345"
+  },
+  "ok": true,
+  "valores": [
+   123809
+  ],
+  "falta": []
+ },
+ "gotcha:br_ms_sinan/dengue_comorbidade_so_desde_2017": {
+  "hash": "2302770944138629768",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sinan.microdados_dengue": "179:511798203:1796025345"
+  },
+  "ok": true,
+  "valores": [
+   100,
+   97.9,
+   53.8,
+   17.4,
+   1.8
+  ],
+  "falta": []
+ },
+ "gotcha:br_ms_sinan/srag_sexo_vazio": {
+  "hash": "17241406675749595939",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sinan.microdados_influenza_srag": "35:117927456:1783403936"
+  },
+  "ok": true,
+  "valores": [
+   3724213,
+   0
+  ],
+  "falta": []
+ },
+ "gotcha:br_ms_sinan/srag_residencia_seis_digitos": {
+  "hash": "10582635716809554785",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sinan.microdados_influenza_srag": "35:117927456:1783403936"
+  },
+  "ok": true,
+  "valores": [
+   416945,
+   0,
+   416859
+  ],
+  "falta": []
+ },
+ "gotcha:world_iea_timss/subnacional_sem_pais": {
+  "hash": "10725567602416284998",
+  "em": "2026-11-30",
+  "tabelas": {
+   "world_iea_timss.student_achievement_grade_8": "1:223347794:1783551950"
+  },
+  "ok": true,
+  "valores": [
+   26658
+  ],
+  "falta": []
+ },
+ "gotcha:world_iea_pirls/amostra_ponte": {
+  "hash": "13056227894832811378",
+  "em": "2026-11-30",
+  "tabelas": {
+   "world_iea_pirls.student_achievement": "1:111707216:1783551525"
+  },
+  "ok": true,
+  "valores": [
+   519.8,
+   530.8,
+   521.2
+  ],
+  "falta": []
+ },
+ "gotcha:br_ibge_censo_demografico/censo2022_amostra_com_peso": {
+  "hash": "1880259442855028102",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ibge_censo_demografico.microdados_pessoa_2022": "27:606003272:1790354530"
+  },
+  "ok": true,
+  "valores": [
+   21538508,
+   203080756
+  ],
+  "falta": []
+ },
+ "gotcha:br_ibge_censo_demografico/censo2022_controle_por_uf": {
+  "hash": "10519904508119039826",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ibge_censo_demografico.microdados_pessoa_2022": "27:606003272:1790354530"
+  },
+  "ok": true,
+  "valores": [
+   7689914
+  ],
+  "falta": []
+ },
+ "gotcha:br_ibama_embargos_novo/datas_impossiveis": {
+  "hash": "11603236131813517719",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ibama_embargos_novo.termo_embargo": "1:55440969:1796026177"
+  },
+  "ok": true,
+  "valores": [],
+  "falta": []
+ },
+ "gotcha:br_ibama_embargos_novo/cancelados": {
+  "hash": "10690408128292826089",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ibama_embargos_novo.termo_embargo": "1:55440969:1796026177"
+  },
+  "ok": false,
+  "valores": [
+   6399,
+   111068
+  ],
+  "falta": [
+   6399
+  ]
+ },
+ "gotcha:br_ibama_embargos_novo/area_embargada_texto": {
+  "hash": "16129509200072227866",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ibama_embargos_novo.termo_embargo": "1:55440969:1796026177"
+  },
+  "ok": false,
+  "valores": [
+   72894,
+   117467,
+   11147916,
+   131239,
+   1701,
+   542
+  ],
+  "falta": [
+   72894
+  ]
+ },
+ "gotcha:br_tse_eleicoes/receitas_2026_parciais": {
+  "hash": "10564693263652431645",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_tse_eleicoes.receitas_candidato": "32:1235967342:1795503189"
+  },
+  "ok": false,
+  "valores": [
+   270016,
+   7.03,
+   268990
+  ],
+  "falta": [
+   270016,
+   268990
+  ]
+ },
+ "gotcha:br_tse_eleicoes/doacao_presidencial_2022_pix": {
+  "hash": "3508593044733582891",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_tse_eleicoes.receitas_candidato": "32:1235967342:1795503189"
+  },
+  "ok": true,
+  "valores": [
+   392138,
+   125,
+   533,
+   135.5
+  ],
+  "falta": []
+ },
+ "gotcha:br_tse_eleicoes/cpf_candidato_2024_pela_metade": {
+  "hash": "8965831610233824365",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_tse_eleicoes.candidatos": "7:177829944:1793192135"
+  },
+  "ok": true,
+  "valores": [
+   230724,
+   462821,
+   208319,
+   431578,
+   555033,
+   557313
+  ],
+  "falta": []
+ },
+ "gotcha:br_tse_eleicoes/dois_id_eleicao_no_ano_geral": {
+  "hash": "9354955700127184073",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_tse_eleicoes.detalhes_votacao_municipio": "1:19262272:1793191600",
+   "br_tse_eleicoes.resultados_candidato_secao": "1468:3401265531:1793190870"
+  },
+  "ok": false,
+  "valores": [
+   9505413,
+   8423656,
+   3146068,
+   2467871,
+   34122892,
+   15926068
+  ],
+  "falta": [
+   15926068
+  ]
+ },
+ "gotcha:br_ibge_pnad_covid/ocupado_pelo_c007": {
+  "hash": "798973096988461331",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ibge_pnad_covid.microdados": "7:62996032:1790354408"
+  },
+  "ok": true,
+  "valores": [
+   84404.2,
+   10.71
+  ],
+  "falta": []
+ },
+ "gotcha:br_ibge_pnad_covid/pesar_por_v1032": {
+  "hash": "8457228468451874150",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ibge_pnad_covid.microdados": "7:62996032:1790354408"
+  },
+  "ok": true,
+  "valores": [
+   210869401,
+   349306
+  ],
+  "falta": []
+ },
+ "gotcha:br_ibge_pnad_covid/nascimento_sentinela": {
+  "hash": "17497813986327015213",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ibge_pnad_covid.microdados": "7:62996032:1790354408"
+  },
+  "ok": true,
+  "valores": [
+   141773
+  ],
+  "falta": []
+ },
+ "gotcha:br_fgv_igp/ano_e_mes_trocados": {
+  "hash": "3892998563410738264",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_fgv_igp.igp_m_ano": "1:2081:1795188272",
+   "br_fgv_igp.igp_m_mes": "1:20832:1795188272"
+  },
+  "ok": false,
+  "valores": [
+   1989,
+   2026,
+   449,
+   2025,
+   23.14
+  ],
+  "falta": [
+   449
+  ]
+ },
+ "gotcha:br_ms_sim/causa_vs_circunstancia": {
+  "hash": "11710855637886402689",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sim.microdados": "146:1200910473:1793383457"
+  },
+  "ok": true,
+  "valores": [
+   789,
+   749,
+   0
+  ],
+  "falta": []
+ },
+ "gotcha:br_rf_cafir/id_imovel_nulo": {
+  "hash": "367441009282357178",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_rf_cafir.imoveis_rurais": "470:4258735425:1793523654"
+  },
+  "ok": true,
+  "valores": [
+   6270208,
+   10157996,
+   3887782
+  ],
+  "falta": []
+ },
+ "gotcha:br_ms_sia/meses_ausentes_por_municipio": {
+  "hash": "1298315780711406432",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sia.producao_ambulatorial": "478:42055250458:1795042261"
+  },
+  "ok": true,
+  "valores": [
+   69,
+   92
+  ],
+  "falta": []
+ },
+ "gotcha:br_me_siconfi/funcao_08_assistencia": {
+  "hash": "46247223500075185",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_me_siconfi.municipio_despesas_funcao": "45:236382164:1791548594"
+  },
+  "ok": true,
+  "valores": [
+   24517,
+   19704,
+   31.15,
+   5545
+  ],
+  "falta": []
+ },
+ "gotcha:br_tse_eleicoes/sequencial_nao_unico": {
+  "hash": "15824827419141952888",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_mte_listasuja.empregadores_historico": "3:131449:1793385562",
+   "br_tse_eleicoes.candidatos": "7:177829944:1793192135"
+  },
+  "ok": true,
+  "valores": [
+   127
+  ],
+  "falta": []
  }
 }
