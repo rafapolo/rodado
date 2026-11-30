@@ -287,15 +287,12 @@
   "tabelas": {
    "br_me_siconfi.municipio_despesas_funcao": "45:236382164:1791548594"
   },
-  "ok": false,
+  "ok": true,
   "valores": [
    31.1,
    5545
   ],
-  "falta": [
-   31.1,
-   5545
-  ]
+  "falta": []
  },
  "nota:br_bcb_sicor.operacao:*": {
   "hash": "5957441714971550277",
@@ -361,14 +358,12 @@
    "br_tse_eleicoes.resultados_candidato": "7:87756869:1793191636",
    "br_tse_filiacao_partidaria.microdados": "35:667578515:1791548603"
   },
-  "ok": false,
+  "ok": true,
   "valores": [
    17.5,
    58143
   ],
-  "falta": [
-   17.5
-  ]
+  "falta": []
  },
  "nota:br_inep_indicadores_educacionais.escola:ied_ef_anos_finais_nivel_1": {
   "hash": "6915574531412733248",
@@ -400,31 +395,27 @@
   "hash": "9068057154676818078",
   "em": "2026-11-30",
   "tabelas": {
-   "br_cgu_emendas_parlamentares.por_favorecido": "1:17612038:1795189121"
+   "br_cgu_emendas_parlamentares.por_favorecido": "1:17872287:1796029898"
   },
-  "ok": false,
+  "ok": true,
   "valores": [
-   21,
+   136833,
    182571
   ],
-  "falta": [
-   21
-  ]
+  "falta": []
  },
  "gotcha:br_comprasgov_sicaf/cpf_completado": {
   "hash": "16762914421010515106",
   "em": "2026-11-30",
   "tabelas": {
-   "br_comprasgov_sicaf.fornecedores": "1:24678866:1791369078"
+   "br_comprasgov_sicaf.fornecedores": "1:24340233:1796029907"
   },
-  "ok": false,
+  "ok": true,
   "valores": [
-   -1,
+   153320,
    189942
   ],
-  "falta": [
-   -1
-  ]
+  "falta": []
  },
  "gotcha:br_cgu_cartao_pagamento/cpf_completado": {
   "hash": "14335189524125102544",
@@ -494,16 +485,14 @@
   "hash": "12933993635838807595",
   "em": "2026-11-30",
   "tabelas": {
-   "br_bcb_penalidades.penalidades": "1:536331:1796024831"
+   "br_bcb_penalidades.penalidades": "1:555686:1796029885"
   },
-  "ok": false,
+  "ok": true,
   "valores": [
-   -1,
+   12030,
    13258
   ],
-  "falta": [
-   -1
-  ]
+  "falta": []
  },
  "gotcha:br_cgu_pessoal_executivo_federal/cpf_completado": {
   "hash": "7704570953017887785",
@@ -607,16 +596,14 @@
   "hash": "2278527875642642269",
   "em": "2026-11-30",
   "tabelas": {
-   "br_anm.scm_alvara_de_pesquisa": "1:1898422:1791389538"
+   "br_anm.scm_alvara_de_pesquisa": "1:1921010:1796029891"
   },
-  "ok": false,
+  "ok": true,
   "valores": [
-   -1,
+   21200,
    26163
   ],
-  "falta": [
-   -1
-  ]
+  "falta": []
  },
  "gotcha:br_cgu_novo_bolsa_familia/cpf_completado": {
   "hash": "12550838608548095975",
@@ -806,7 +793,7 @@
   "hash": "8222153122468040772",
   "em": "2026-11-30",
   "tabelas": {
-   "br_cgu_emendas_parlamentares.por_favorecido": "1:17612038:1795189121"
+   "br_cgu_emendas_parlamentares.por_favorecido": "1:17872287:1796029898"
   },
   "ok": true,
   "valores": [
@@ -820,7 +807,7 @@
   "hash": "15412239144677603279",
   "em": "2026-11-30",
   "tabelas": {
-   "br_cgu_emendas_parlamentares.por_favorecido": "1:17612038:1795189121"
+   "br_cgu_emendas_parlamentares.por_favorecido": "1:17872287:1796029898"
   },
   "ok": false,
   "valores": [
@@ -865,7 +852,7 @@
   "hash": "14654500732670786228",
   "em": "2026-11-30",
   "tabelas": {
-   "br_comprasgov_sicaf.fornecedores": "1:24678866:1791369078",
+   "br_comprasgov_sicaf.fornecedores": "1:24340233:1796029907",
    "br_mgi_compras_publicas.fornecedor": "2:19620593:1791393644"
   },
   "ok": true,
@@ -879,7 +866,7 @@
   "hash": "14654500732670786228",
   "em": "2026-11-30",
   "tabelas": {
-   "br_comprasgov_sicaf.fornecedores": "1:24678866:1791369078",
+   "br_comprasgov_sicaf.fornecedores": "1:24340233:1796029907",
    "br_mgi_compras_publicas.fornecedor": "2:19620593:1791393644"
   },
   "ok": true,
@@ -1958,18 +1945,17 @@
   "hash": "11017725131475726179",
   "em": "2026-11-30",
   "tabelas": {
-   "br_tcu_inidoneos.resp_contas_julgadas_irreg_implicacao_eleitoral": "1:294459:1796026539"
+   "br_tcu_inidoneos.resp_contas_julgadas_irreg_implicacao_eleitoral": "1:337433:1796031505"
   },
   "ok": false,
   "valores": [
    9369,
-   0,
-   9369
+   6720,
+   2649
   ],
   "falta": [
    9369,
-   0,
-   9369
+   2649
   ]
  },
  "gotcha:br_pgfn_dividaativa/trimestre_e_retrato_do_estoque": {

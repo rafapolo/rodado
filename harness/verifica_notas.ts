@@ -73,7 +73,13 @@ export async function verifica(todas = false): Promise<RelatoNotas> {
     if (!texto) { r.erros.push(`${id}: a nota ou gotcha não existe mais`); continue; }
     const feita = estado[id];
     const precisa = todas || !feita || feita.hash !== hashDe(v) || tabelasMudaram(feita, agora);
-    if (!precisa) { if (!feita.ok) r.velhas.push(`${id}: afirma o que o espelho não confirma (${feita.falta.join(", ")} hoje)`); continue; }
+    if (!precisa) {
+      // o texto pode ter sido reescrito depois da medição: confere de novo contra os valores guardados, sem rodar a SQL
+      const falta = faltam(texto, feita.valores);
+      estado[id] = { ...feita, ok: !falta.length, falta };
+      if (falta.length) r.velhas.push(`${id}: afirma o que o espelho não confirma (${falta.join(", ")} hoje)`);
+      continue;
+    }
     const q = await runSqlSsh(v.sql);
     r.rodadas++;
     if (q.error || q.rows?.length !== 1) { r.erros.push(`${id}: ${q.error?.slice(0, 150) ?? `esperava 1 linha, veio ${q.rows?.length}`}`); continue; }

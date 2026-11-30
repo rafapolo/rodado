@@ -127,7 +127,7 @@
   "br_me_siconfi.municipio_despesas_funcao": {
     "id_conta_bd": "'3.<função>.<subfunção>': '3.08.000' Assistência Social, '3.10.000' Saúde, '3.12.000' Educação, '3.13.000' Cultura; '3.08.241' em diante são subfunções — não some função com as próprias subfunções",
     "conta_bd": "nome da função/subfunção; ILIKE '%assist%' também pega 'Assistência Hospitalar e Ambulatorial' (3.10.302, Saúde) e 'Assistência aos Povos Indígenas' (3.14.423) — filtre por id_conta_bd",
-    "estagio_bd": "a mesma despesa aparece em até 5 estágios (Empenhadas, Liquidadas, Pagas e duas de Restos a Pagar); filtre UM, ex.: 'Despesas Pagas' — 2023: Assistência Social paga R$ 30,3 bi em 5.356 municípios"
+    "estagio_bd": "a mesma despesa aparece em até 5 estágios (Empenhadas, Liquidadas, Pagas e duas de Restos a Pagar); filtre UM, ex.: 'Despesas Pagas' — 2023: Assistência Social paga R$ 31,1 bi em 5.545 municípios (2026-11-30)"
   },
   "br_bcb_sicor.operacao": {
     "*": "uma linha por operação de crédito rural, SEM município; o município está em br_bcb_sicor.recurso_publico_complemento_operacao.id_municipio, junte por (id_referencia_bacen, numero_ordem) — 2022: 1,54 mi de 1,99 mi operações casam, 5.430 municípios"
@@ -158,7 +158,7 @@
     "*": "uma linha por município e turno (prefeito 2020: 5.727 linhas — 5.567 municípios na eleição ordinária do 1º turno e 57 no 2º, o resto são eleições suplementares até 2023: filtre tipo_eleicao = 'eleicao ordinaria'): comparecimento, votos válidos, brancos e nulos do MUNICÍPIO — não tem voto de candidato. Margem entre 1º e 2º colocados sai de resultados_candidato_municipio.votos (turno = 1)"
   },
   "br_tse_filiacao_partidaria.microdados": {
-    "*": "FILIADOS a partido (17,2M), não candidatos nem eleitos. Sobrenome/dinastia entre ELEITOS: br_tse_eleicoes.resultados_candidato (resultado eleito) JOIN br_tse_eleicoes.candidatos ON ano, sigla_uf e sequencial = sequencial_candidato, pelo nome — vereadores eleitos 2020: 58.143, todos com nome, 5.565 municípios (2026-09-27)"
+    "*": "FILIADOS a partido (17,5M em 2026-11-30), não candidatos nem eleitos. Sobrenome/dinastia entre ELEITOS: br_tse_eleicoes.resultados_candidato (resultado eleito) JOIN br_tse_eleicoes.candidatos ON ano, sigla_uf e sequencial = sequencial_candidato, pelo nome — vereadores eleitos 2020: 58.143, todos com nome, 5.565 municípios (2026-09-27)"
   },
   "br_inep_indicadores_educacionais.escola": {
     "*": "indicadores de FLUXO e de oferta por escola, sem nota de prova e sem contagem de educação especial. Proficiência SAEB está em br_inep_saeb; público da educação especial em br_inep_educacao_especial.matricula_aee (grão UF × rede)",
