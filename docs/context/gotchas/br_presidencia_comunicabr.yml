@@ -5,7 +5,7 @@ gotchas:
     tabelas: [municipio, uf, brasil]
     colunas: [data_coleta]
     severidade: silencioso
-    verificado: "1 coleta (2026-10-13) no disco hoje; municipio 1.551.434 linhas — medido 2026-10-13"
+    verificado: "2 coletas no disco (2026-10-13 e 2026-11-25): a view soma as duas se não filtrar — medido 2026-11-30"
   - id: total_e_partes_na_mesma_coluna
     resumo: "Um programa traz o total e as partes como variáveis irmãs: somar valor por programa conta duas vezes. Ex.: BPC = BPC - Idoso + BPC - PCD. Filtrar uma variavel antes de somar."
     tabelas: [municipio, uf, brasil]

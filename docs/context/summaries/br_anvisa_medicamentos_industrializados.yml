@@ -5,8 +5,8 @@ tabelas:
   microdados:
     ultima_data: "2021-03"  # dado mais recente, gerado por scripts/gera_ultima_data.py
     grao: "uma venda agregada de medicamento controlado (SNGPC) por mês × município × princípio ativo × apresentação × prescritor"
-    chave: "nenhuma: microdados sem id; a tabela foi cortada em exatamente 10.000.000 linhas (ver gotcha tabela_cortada_em_10_milhoes)"
-    tempo: {natureza: serie_mensal, coluna: "ano + mes", cobertura: "2014–2021, só 52 pares (ano, mes) presentes de 96 possíveis"}
+    chave: "nenhuma: microdados sem id; 2022 a 2025 não estão no espelho (ver gotcha anos_2022_a_2025_ausentes)"
+    tempo: {natureza: serie_mensal, coluna: "ano + mes", cobertura: "2014–2021 e 2026; 2022–2025 ausentes"}
     territorio: {nivel: municipio, colunas: {id_municipio: "código IBGE de 7 dígitos, VARCHAR (235 distintos no perfil de 2021)", sigla_uf: "UF da venda", sigla_uf_conselho_prescritor: "UF do conselho do prescritor"}}
     medidas:
       - {coluna: quantidade_vendida, o_que: "unidades vendidas", unidade: "caixas ou frascos conforme unidade_medida", soma: sim}
@@ -17,6 +17,6 @@ tabelas:
       - "sexo 1/2 e unidade_idade 1/2: significado não documentado; nulos em 34,29% (2021)"
       - "meses ausentes são lacuna da fonte: 2019-10 tem metade das linhas e 2020-07 o dobro"
     use_para: "ver composição de vendas de controlados por princípio ativo, UF e prescritor dentro dos meses presentes"
-    nao_use_para: "totais nacionais ou séries mensais completas (recorte de 10 milhões de linhas, meses faltando)"
+    nao_use_para: "séries que atravessem 2022–2025 (ausentes no espelho)"
     rascunho: [use_para, nao_use_para]
     verificado: "10.000.000 linhas; 52 pares (ano,mes), 2014–2021; 2021 só mes 2 e 3 (193.192 e 193.335 linhas); quantidade_vendida de 2021 soma 742.688 + 1.542.312 — medido 2026-10-27"

@@ -15,15 +15,15 @@ gotchas:
     severidade: silencioso
     verificado: "1 data_extracao por tabela: microdados 3.259.913 linhas = 3.259.913 id_cno (2026-01-28), areas 4.531.627, cnaes 3.942.713, vinculos 431.211 (2026-09-12); contagens iguais às do mesmo retrato antes da troca — medido 2026-11-03"
   - id: id_responsavel_nan
-    resumo: "id_responsavel é a string 'nan' para todo responsável pessoa física: não junte por CPF."
+    resumo: "id_responsavel é NULL em toda obra de pessoa física (até out/2026 era a string 'nan'): não junte por CPF."
     detalhe: >
-      Artefato de pipeline (NaN serializado como texto), não NULL. Só as
-      linhas com 14 dígitos (CNPJ) servem para join; nome_responsavel segue
-      preenchido nas demais.
+      Só as linhas com 14 dígitos (CNPJ) servem para join; nome_responsavel
+      segue preenchido nas demais. O id da gotcha ficou o mesmo para não
+      quebrar referências.
     tabelas: [microdados]
     colunas: [id_responsavel, nome_responsavel]
     severidade: silencioso
-    verificado: "extração 2025-07-28: 1.981.742 de 3.006.410 linhas com id_responsavel = 'nan', 1.024.668 com 14 dígitos, 0 NULL — medido 2026-09-25"
+    verificado: "1.102.538 de 3.259.913 preenchidos, todos com 14 dígitos; 0 'nan' — medido 2026-11-30"
   - id: retratos_com_buraco_desde_2025_07
     resumo: "No histórico de microdados não há retrato entre 2025-07-28 e 2026-01-28: não calcule evolução nesse trecho."
     detalhe: >
