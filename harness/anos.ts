@@ -7,7 +7,8 @@
  * ele filtrou `ano = 2022`. Não tinha como saber — nada no prompt dizia.
  *
  * Uma consulta por tabela, cacheada em disco. Regerar depois de um sync com
- * `bun harness/anos.ts --atualiza`.
+ * `bun harness/anos.ts --atualiza`; `lote.ts` confere antes de cada rodada
+ * (`confereAnos`) e regera sozinho se o espelho andou.
  */
 import { readFileSync, existsSync, writeFileSync } from "node:fs";
 import { runSqlSsh } from "./beelink.ts";
@@ -115,6 +116,32 @@ export async function atualizaOutras(): Promise<number> {
   }
   writeFileSync(CACHE, JSON.stringify(f));
   return n;
+}
+
+/**
+ * Tabelas que andam com frequência: se o último ano de alguma no espelho não é
+ * o do cache, o cache inteiro está velho. 2026-11-30: ficou de 27/09 a 30/11
+ * sem regerar, com 149 tabelas atrás — o modelo dizia "não há dado" para PIB
+ * municipal 2023 e SIM 2024, e duas golden erravam 4 de 4.
+ */
+export const SENTINELAS = ["br_ibge_pib.municipio", "br_ms_sim.microdados", "br_me_caged.microdados_movimentacao"];
+
+/** Ids cujo último ano no espelho difere do cache. `undefined` = não deu para conferir. */
+export async function anosDefasados(): Promise<string[] | undefined> {
+  const f = carrega();
+  const r = await runSqlSsh(SENTINELAS.map((id) => `SELECT '${id}' AS t, max(ano) AS hi FROM ${id}`).join("\nUNION ALL\n"));
+  if (r.error || !r.rows?.length) return undefined;
+  return r.rows.filter((l) => Number(l.hi) !== f[String(l.t)]?.max).map((l) => String(l.t));
+}
+
+/** Confere as sentinelas e, se alguma andou, regera o cache. Devolve o que fez, para o log da rodada. */
+export async function confereAnos(): Promise<string> {
+  const velhas = await anosDefasados();
+  if (velhas === undefined) return "faixa de anos: não deu para conferir no beelink — seguindo com o cache";
+  if (!velhas.length) return "faixa de anos: em dia";
+  const n = await atualiza();
+  const m = await atualizaOutras();
+  return `faixa de anos: velha em ${velhas.join(", ")} — regerada (${n} tabelas + ${m})`;
 }
 
 if (import.meta.main) {

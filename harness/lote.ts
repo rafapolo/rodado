@@ -24,6 +24,7 @@ import { sobeGuarda, resumoGuarda, type Estatistica } from "./guarda.ts";
 import { garanteTunel } from "./modelo.ts";
 import { comandoPi, SESSOES } from "./pi.ts";
 import { carregaCasos, N_INALCANCAVEL } from "./casos.ts";
+import { confereAnos } from "./anos.ts";
 import { coeficientes, julgaR } from "./rejulga.ts";
 
 /**
@@ -307,6 +308,9 @@ if (import.meta.main) {
 
   // harness_tasks.md O2: confere raciocínio desligado e cache de prefixo
   // vivo ANTES de gastar horas rodando com um servidor mal configurado.
+  // antes do boot: cada pergunta sobe um mcp.ts novo que lê anos.json, então
+  // regerar depois do 1º caso misturaria duas faixas na mesma rodada
+  console.log(await confereAnos());
   console.log("conferindo o boot do servidor…");
   if (!await confereBoot()) {
     console.error("\nboot reprovado — ver mensagem acima. Rodando mesmo assim seria o desperdício mais caro disponível aqui.");
