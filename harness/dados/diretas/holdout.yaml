@@ -1,0 +1,115 @@
+- id: hol_covid_2021
+  pergunta: "Quantos óbitos por COVID-19 (CID-10 B34.2 como causa básica) houve no Brasil em 2021?"
+  sql: |-
+    SELECT count(*) AS v FROM br_ms_sim.microdados WHERE ano = 2021 AND causa_basica = 'B342'
+  sql2: |-
+    SELECT count(*) AS v FROM br_ms_sim.microdados WHERE ano = 2021 AND substr(causa_basica,1,4) = 'B342'
+  nota: "COVID-19 é B34.2 como causa básica, escrita sem ponto ('B342'); via 2 compara os 4 primeiros caracteres."
+- id: hol_maes_adolescentes_pe_2020
+  pergunta: "Quantos bebês nasceram de mães com menos de 20 anos em Pernambuco em 2020?"
+  sql: |-
+    SELECT count(*) AS v FROM br_ms_sinasc.microdados WHERE ano = 2020 AND sigla_uf = 'PE' AND idade_mae < 20
+  sql2: |-
+    SELECT count(*) AS v FROM br_ms_sinasc.microdados WHERE ano = 2020 AND sigla_uf = 'PE' AND idade_mae BETWEEN 10 AND 19
+  nota: "Mães com menos de 20 anos (idade_mae < 20), e na faixa 10 a 19 como conferência; sigla_uf do SINASC."
+- id: hol_peso_medio_2019
+  pergunta: "Qual foi o peso médio ao nascer, em gramas, dos nascidos vivos no Brasil em 2019?"
+  sql: |-
+    SELECT avg(peso) AS v FROM br_ms_sinasc.microdados WHERE ano = 2019
+  sql2: |-
+    SELECT sum(peso) / count(peso) AS v FROM br_ms_sinasc.microdados WHERE ano = 2019
+  tol: "1"
+  casas: 1
+  nota: "Média de peso (gramas) dos nascidos vivos; avg ignora nulos, a via 2 soma e conta os não nulos."
+- id: hol_escolas_municipais_ce_2022
+  pergunta: "Quantas escolas da rede municipal estavam em atividade no Ceará em 2022?"
+  sql: |-
+    SELECT count(*) AS v FROM br_inep_censo_escolar.escola WHERE ano = 2022 AND sigla_uf = 'CE' AND rede = '3' AND tipo_situacao_funcionamento = '1'
+  sql2: |-
+    SELECT count(DISTINCT id_escola) AS v FROM br_inep_censo_escolar.escola WHERE ano = 2022 AND id_municipio LIKE '23%' AND rede = '3' AND tipo_situacao_funcionamento = '1'
+  nota: "Rede municipal é rede '3' e em atividade é tipo_situacao_funcionamento '1'; via 2 filtra pelo prefixo do município e conta escolas distintas."
+- id: hol_saldo_pr_2022
+  pergunta: "Qual foi o saldo de empregos formais do Paraná em 2022, segundo o CAGED?"
+  sql: |-
+    SELECT sum(saldo_movimentacao) AS v FROM br_me_caged.microdados_movimentacao WHERE ano = 2022 AND sigla_uf = 'PR'
+  sql2: |-
+    SELECT sum(saldo_movimentacao) AS v FROM br_me_caged.microdados_movimentacao WHERE ano = 2022 AND id_municipio LIKE '41%'
+  nota: "Saldo = SUM(saldo_movimentacao) (+1 admissão, -1 desligamento), por sigla_uf e por prefixo do município."
+- id: hol_rais_remuneracao_se_2021
+  pergunta: "Qual era a remuneração média de dezembro dos vínculos ativos em 31/12 em Sergipe em 2021, segundo a RAIS?"
+  sql: |-
+    SELECT avg(valor_remuneracao_dezembro) AS v FROM br_me_rais.microdados_vinculos WHERE ano = 2021 AND sigla_uf = 'SE' AND vinculo_ativo_3112 = '1'
+  sql2: |-
+    SELECT sum(valor_remuneracao_dezembro) / count(valor_remuneracao_dezembro) AS v FROM br_me_rais.microdados_vinculos WHERE ano = 2021 AND sigla_uf = 'SE' AND vinculo_ativo_3112 = '1'
+  tol: "0,5%"
+  nota: "Remuneração de dezembro em R$ (não as colunas _sm, em salários mínimos) dos vínculos ativos em 31/12."
+- id: hol_pib_campinas_2019
+  pergunta: "Qual foi o PIB do município de Campinas em 2019?"
+  sql: |-
+    SELECT pib AS v FROM br_ibge_pib.municipio WHERE ano = 2019 AND id_municipio = '3509502'
+  sql2: |-
+    SELECT va + impostos_liquidos AS v FROM br_ibge_pib.municipio WHERE ano = 2019 AND id_municipio = '3509502'
+  tol: "0,5%"
+  nota: "PIB em R$ correntes inteiros (IBGE: R$ 65,8 bi); via 2 soma valor adicionado e impostos."
+- id: hol_pop_am_2020
+  pergunta: "Qual era a população estimada do estado do Amazonas em 2020?"
+  sql: |-
+    SELECT populacao AS v FROM br_ibge_populacao.uf WHERE ano = 2020 AND sigla_uf = 'AM'
+  sql2: |-
+    SELECT sum(populacao) AS v FROM br_ibge_populacao.municipio WHERE ano = 2020 AND sigla_uf = 'AM'
+  tol: "0,1%"
+  nota: "Tabela de UF e soma dos municípios."
+- id: hol_vereadores_sp_2020
+  pergunta: "Quantos vereadores foram eleitos no estado de São Paulo em 2020?"
+  sql: |-
+    SELECT count(*) AS v FROM br_tse_eleicoes.resultados_candidato WHERE ano = 2020 AND sigla_uf = 'SP' AND cargo = 'vereador' AND resultado IN ('eleito','eleito por qp','eleito por media')
+  sql2: |-
+    SELECT count(*) AS v FROM br_tse_eleicoes.resultados_candidato_municipio WHERE ano = 2020 AND sigla_uf = 'SP' AND cargo = 'vereador' AND resultado IN ('eleito','eleito por qp','eleito por media')
+  nota: "Eleito proporcional = 'eleito por qp' (4.328) + 'eleito por media' (2.635); filtrar só 'eleito' perde quase todos."
+- id: hol_queimadas_mes_mt_2020
+  pergunta: "Em que mês de 2020 houve mais focos de queimada em Mato Grosso?"
+  sql: |-
+    SELECT (['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'])[mes] AS v FROM (SELECT mes, count(*) AS n FROM br_inpe_queimadas.microdados WHERE ano = 2020 AND sigla_uf = 'MT' GROUP BY mes ORDER BY n DESC LIMIT 1)
+  sql2: |-
+    SELECT (['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'])[arg_max(mes, n)] AS v FROM (SELECT mes, count(*) AS n FROM br_inpe_queimadas.microdados WHERE ano = 2020 AND sigla_uf = 'MT' GROUP BY mes)
+  texto: true
+  nota: "Mês com mais focos (setembro, 20.312). v é o nome do mês em minúsculas; via 2 usa arg_max."
+- id: hol_ideb_medio_estadual_2019
+  pergunta: "Qual foi o IDEB do ensino médio da rede estadual do Brasil em 2019?"
+  sql: |-
+    SELECT ideb AS v FROM br_inep_ideb.brasil WHERE ano = 2019 AND rede = 'estadual' AND ensino = 'medio'
+  sql2: |-
+    SELECT round(nota_saeb_media_padronizada * indicador_rendimento, 1) AS v FROM br_inep_ideb.brasil WHERE ano = 2019 AND rede = 'estadual' AND ensino = 'medio'
+  casas: 1
+  nota: "IDEB do ensino médio da rede estadual do Brasil; via 2 recompõe nota x rendimento."
+- id: hol_enem_redacao_1000_2022
+  pergunta: "Quantos participantes tiraram nota 1000 na redação do ENEM 2022?"
+  sql: |-
+    SELECT count(*) AS v FROM br_inep_enem.microdados WHERE ano = 2022 AND nota_redacao = 1000
+  sql2: |-
+    SELECT sum(n) AS v FROM (SELECT count(*) AS n FROM br_inep_enem.microdados WHERE ano = 2022 AND nota_redacao = 1000 GROUP BY sigla_uf_prova)
+  nota: "Nota 1000 na redação no espelho: 32; a soma por UF de prova confere."
+- id: hol_bolsa_pe_jan2024
+  pergunta: "Qual foi o valor total pago pelo Bolsa Família em Pernambuco em janeiro de 2024?"
+  sql: |-
+    SELECT sum(valor_parcela) AS v FROM br_cgu_novo_bolsa_familia.novo_bolsa_familia WHERE ano_mes = '202401' AND uf = 'PE'
+  sql2: |-
+    SELECT sum(valor_parcela) AS v FROM br_cgu_novo_bolsa_familia.pagamento WHERE ano_mes = '202401' AND uf = 'PE'
+  tol: "0,5%"
+  nota: "valor_parcela já é número em reais: soma direta, sem replace; R$ 1.036,72 milhões."
+- id: hol_prodes_amazonia_2021
+  pergunta: "Quantos km² de desmatamento o PRODES registrou no bioma Amazônia no ano de 2021?"
+  sql: |-
+    SELECT sum(desmatado) FILTER (WHERE ano = 2021) - sum(desmatado) FILTER (WHERE ano = 2020) AS v FROM br_inpe_prodes.municipio_bioma WHERE ano IN (2020, 2021) AND bioma = 'Amazônia'
+  sql2: |-
+    SELECT sum(area_km2) AS v FROM br_inpe_prodes_acumulado.incremento_municipio WHERE ano = 2021 AND bioma = 'Amazônia'
+  tol: "1%"
+  casas: 1
+  nota: "Desmatamento do ano = estoque de 2021 menos estoque de 2020; via 2 usa o incremento municipal do PRODES."
+- id: hol_obitos_sp_capital_2019
+  pergunta: "Quantos óbitos de residentes do município de São Paulo foram registrados em 2019?"
+  sql: |-
+    SELECT count(*) AS v FROM br_ms_sim.microdados WHERE ano = 2019 AND id_municipio_residencia = '3550308'
+  sql2: |-
+    SELECT numero_obitos AS v FROM br_ms_sim.municipio WHERE ano = 2019 AND id_municipio = '3550308'
+  nota: "Residentes: id_municipio_residencia (78.581); por ocorrência daria 87.251 (leitura errada)."

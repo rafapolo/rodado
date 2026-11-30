@@ -1,24 +1,25 @@
+# Gerado por harness/gabaritos.ts a partir de dados/diretas/holdout2.yaml — NÃO editar à mão; cada número por duas vias (sql e sql2), remedido quando a tabela muda.
 # Segundo conjunto separado, escrito DEPOIS dos ajustes do primeiro: ranking com
 # nome, taxa com duas tabelas, variação entre anos, proporção. Nenhuma nota nem
 # regra foi escrita a partir dele. Gabarito conferido no beelink em 2026-09-22.
-#
-# homicídio/100 mil 2019: X85–Y09 do SIM por UF ÷ br_ibge_populacao.uf — Sergipe 42,1 (Pará e Amapá 39,0)
-# nascidos de mães residentes em Salvador 2020: id_municipio_residencia — 30.149 (38.599 por local de nascimento)
-# óbitos 2019→2021: 1.349.802 → 1.832.649, +35,8%
-# queimadas PA 2020 por município: São Félix do Xingu 5.290 (Altamira 4.865)
-# escolas estaduais ativas com biblioteca MG 2023: biblioteca=1 3.299; com biblioteca ou sala de leitura 3.312
-# PIB per capita Florianópolis 2020: pib/populacao — 41.861,28
-# candidatos a vereador RS 2020: 29.772 em resultados_candidato, 30.820 em candidatos (inclui registro negado)
-# baixo peso (<2500 g) 2020: 8,58%
-# etanol PR 2022: AVG(preco_venda) produto='Etanol' — R$ 4,82
-# municípios com saldo CAGED negativo em 2023: 1.533 de 5.570
+# ho2_estado_maior_taxa_homicidio_2019 v = Sergipe (sql2 Sergipe) — 2026-11-30
+# ho2_estado_maior_taxa_homicidio_2019 v = Sergipe (sql2 Sergipe) — 2026-11-30
 Qual estado teve a maior taxa de homicídios (CID-10 X85 a Y09) por 100 mil habitantes em 2019?	Sergipe
+# ho2_nascidos_salvador_2020 v = 30149 (sql2 30149) — 2026-11-30
 Quantos nascidos vivos de mães residentes em Salvador houve em 2020?	30149
-Qual foi a variação percentual do número de óbitos no Brasil entre 2019 e 2021?	35,8~0,3
+# ho2_variacao_obitos_2019_2021 v = 35.771791545568576 (sql2 35.771791545568576) — 2026-11-30
+Qual foi a variação percentual do número de óbitos no Brasil entre 2019 e 2021?	35,77~0,3
+# ho2_municipio_pa_mais_queimadas_2020 v = São Félix do Xingu (sql2 São Félix do Xingu) — 2026-11-30
 Qual município do Pará teve mais focos de queimada em 2020?	São Félix do Xingu
+# ho2_escolas_estaduais_biblioteca_mg_2023 v = 3299 (sql2 3299) — 2026-11-30
 Quantas escolas da rede estadual em atividade tinham biblioteca em Minas Gerais em 2023?	3299|3312
+# ho2_pib_pc_florianopolis_2020 v = 41861.282638858866 (sql2 41861.282638858866) — 2026-11-30
 Qual foi o PIB per capita de Florianópolis em 2020?	41861,28~0,5%
+# ho2_candidatos_vereador_rs_2020 v = 29772 (sql2 29772) — 2026-11-30
 Quantos candidatos a vereador disputaram a eleição de 2020 no Rio Grande do Sul?	29772~0,5%|30820~0,5%
+# ho2_baixo_peso_2020 v = 8.584880498610007 (sql2 8.584880498610007) — 2026-11-30
 Qual foi o percentual de nascidos vivos com baixo peso (menos de 2.500 g) no Brasil em 2020?	8,58~0,1
+# ho2_etanol_pr_2022 v = 4.815804613869767 (sql2 4.815804613869742) — 2026-11-30
 Qual foi o preço médio do etanol no Paraná em 2022, segundo a ANP?	4,82~0,02
+# ho2_municipios_saldo_negativo_2023 v = 1533 (sql2 1533) — 2026-11-30
 Em quantos municípios o saldo de empregos formais do CAGED foi negativo em 2023?	1533

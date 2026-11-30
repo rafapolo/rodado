@@ -1,0 +1,102 @@
+- id: ho3_variacao_nascidos_2015_2022
+  pergunta: "Qual foi a variação percentual do número de nascidos vivos no Brasil entre 2015 e 2022?"
+  sql: |-
+    SELECT abs(((SELECT count(*) FROM br_ms_sinasc.microdados WHERE ano = 2022) * 1.0 / (SELECT count(*) FROM br_ms_sinasc.microdados WHERE ano = 2015) - 1) * 100) AS v
+  sql2: |-
+    SELECT abs(((SELECT sum(n) FROM (SELECT count(*) AS n FROM br_ms_sinasc.microdados WHERE ano = 2022 GROUP BY sigla_uf)) * 1.0 / (SELECT sum(n) FROM (SELECT count(*) AS n FROM br_ms_sinasc.microdados WHERE ano = 2015 GROUP BY sigla_uf)) - 1) * 100) AS v
+  tol: "0,1"
+  nota: "(nascidos 2022 / nascidos 2015 - 1) x 100 = -15,15; o TSV guarda o módulo (15,15), a pergunta pede a variação e o sinal negativo é a queda. A régua lê o número sem sinal (acerto.ts), por isso abs(); a resposta certa diz queda. Via 2 soma por UF."
+- id: ho3_variacao_obitos_2015_2022
+  pergunta: "Como variou o número total de óbitos registrados no Brasil entre 2015 e 2022, em percentual?"
+  sql: |-
+    SELECT ((SELECT count(*) FROM br_ms_sim.microdados WHERE ano = 2022) * 1.0 / (SELECT count(*) FROM br_ms_sim.microdados WHERE ano = 2015) - 1) * 100 AS v
+  sql2: |-
+    SELECT ((SELECT sum(n) FROM (SELECT count(*) AS n FROM br_ms_sim.microdados WHERE ano = 2022 GROUP BY sigla_uf)) * 1.0 / (SELECT sum(n) FROM (SELECT count(*) AS n FROM br_ms_sim.microdados WHERE ano = 2015 GROUP BY sigla_uf)) - 1) * 100 AS v
+  tol: "0,1"
+  nota: "(óbitos 2022 / óbitos 2015 - 1) x 100 = +22,16; o SIM 2022 passou de 1.507.077 (+19,21%) para o definitivo de 1.544.266 e o TSV foi remedido em 2026-11-30."
+- id: ho3_variacao_pop_mg_2010_2021
+  pergunta: "Quanto cresceu, em percentual, a população estimada de Minas Gerais entre 2010 e 2021?"
+  sql: |-
+    SELECT (b.populacao * 1.0 / a.populacao - 1) * 100 AS v FROM br_ibge_populacao.uf a JOIN br_ibge_populacao.uf b ON b.sigla_uf = a.sigla_uf WHERE a.sigla_uf = 'MG' AND a.ano = 2010 AND b.ano = 2021
+  sql2: |-
+    SELECT (sum(populacao) FILTER (WHERE ano = 2021) * 1.0 / sum(populacao) FILTER (WHERE ano = 2010) - 1) * 100 AS v FROM br_ibge_populacao.municipio WHERE sigla_uf = 'MG' AND ano IN (2010, 2021)
+  tol: "0,1"
+  nota: "População estimada de MG, 19.597.330 em 2010 e 21.411.923 em 2021 (+9,26%); tabela de UF e soma dos municípios."
+- id: ho3_nascidos_mg_ba_2020
+  pergunta: "Em 2020, nasceram mais bebês de mães residentes em Minas Gerais ou na Bahia, e quantos no estado que teve mais?"
+  sql: |-
+    SELECT greatest((SELECT count(*) FROM br_ms_sinasc.microdados WHERE ano = 2020 AND id_municipio_residencia LIKE '31%'), (SELECT count(*) FROM br_ms_sinasc.microdados WHERE ano = 2020 AND id_municipio_residencia LIKE '29%')) AS v
+  sql2: |-
+    SELECT max(n) AS v FROM (SELECT sigla_uf, count(*) AS n FROM br_ms_sinasc.microdados WHERE ano = 2020 AND sigla_uf IN ('MG','BA') GROUP BY sigla_uf)
+  tol: "0,1%"
+  nota: "Vence Minas Gerais: 247.192 por residência da mãe (id_municipio_residencia '31...'; 247.198 pelo sigla_uf) contra 188.960 da Bahia. id_uf_mae é a UF de naturalidade da mãe, não serve."
+- id: ho3_agressao_pe_ce_2019
+  pergunta: "Qual estado teve mais óbitos por agressão (CID-10 X85 a Y09) em 2019, Pernambuco ou Ceará, e quantos foram?"
+  sql: |-
+    SELECT greatest((SELECT count(*) FROM br_ms_sim.microdados WHERE ano = 2019 AND id_municipio_residencia LIKE '26%' AND substr(causa_basica,1,3) BETWEEN 'X85' AND 'Y09'), (SELECT count(*) FROM br_ms_sim.microdados WHERE ano = 2019 AND id_municipio_residencia LIKE '23%' AND substr(causa_basica,1,3) BETWEEN 'X85' AND 'Y09')) AS v
+  sql2: |-
+    SELECT greatest((SELECT count(*) FROM br_ms_sim.microdados WHERE ano = 2019 AND id_municipio_residencia LIKE '26%' AND regexp_matches(causa_basica, '^(X8[5-9]|X9[0-9]|Y0[0-9])')), (SELECT count(*) FROM br_ms_sim.microdados WHERE ano = 2019 AND id_municipio_residencia LIKE '23%' AND regexp_matches(causa_basica, '^(X8[5-9]|X9[0-9]|Y0[0-9])'))) AS v
+  aceita: "3474"
+  nota: "Vence Pernambuco: 3.394 por residência (3.474 pelo sigla_uf do SIM, aceito como alternativa) contra 2.399 do Ceará; via 2 troca BETWEEN por regex."
+- id: ho3_pib_pc_pr_sc_2020
+  pergunta: "Entre Paraná e Santa Catarina, qual teve o maior PIB per capita em 2020, e de quanto?"
+  sql: |-
+    SELECT greatest((SELECT sum(p.pib) / sum(q.populacao) FROM br_ibge_pib.municipio p JOIN br_ibge_populacao.municipio q ON q.id_municipio = p.id_municipio AND q.ano = p.ano WHERE p.ano = 2020 AND q.sigla_uf = 'PR'), (SELECT sum(p.pib) / sum(q.populacao) FROM br_ibge_pib.municipio p JOIN br_ibge_populacao.municipio q ON q.id_municipio = p.id_municipio AND q.ano = p.ano WHERE p.ano = 2020 AND q.sigla_uf = 'SC')) AS v
+  sql2: |-
+    SELECT greatest((SELECT p.pib * 1.0 / q.populacao FROM br_ibge_pib.uf p JOIN br_ibge_populacao.uf q ON q.sigla_uf = p.sigla_uf AND q.ano = p.ano WHERE p.ano = 2020 AND p.sigla_uf = 'PR'), (SELECT p.pib * 1.0 / q.populacao FROM br_ibge_pib.uf p JOIN br_ibge_populacao.uf q ON q.sigla_uf = p.sigla_uf AND q.ano = p.ano WHERE p.ano = 2020 AND p.sigla_uf = 'SC')) AS v
+  tol: "0,5%"
+  nota: "Vence Santa Catarina (48.159,24 contra 42.366,71 do Paraná): soma do PIB dos municípios / soma da população; via 2 usa as tabelas de UF."
+- id: ho3_caged_rs_pr_2021
+  pergunta: "Qual estado teve o maior saldo de empregos formais do CAGED em 2021, Rio Grande do Sul ou Paraná, e de quanto?"
+  sql: |-
+    SELECT greatest((SELECT sum(saldo_movimentacao) FROM br_me_caged.microdados_movimentacao WHERE ano = 2021 AND sigla_uf = 'RS'), (SELECT sum(saldo_movimentacao) FROM br_me_caged.microdados_movimentacao WHERE ano = 2021 AND sigla_uf = 'PR')) AS v
+  sql2: |-
+    SELECT greatest((SELECT sum(saldo_movimentacao) FROM br_me_caged.microdados_movimentacao WHERE ano = 2021 AND id_municipio LIKE '43%'), (SELECT sum(saldo_movimentacao) FROM br_me_caged.microdados_movimentacao WHERE ano = 2021 AND id_municipio LIKE '41%')) AS v
+  nota: "Vence o Paraná (178.581 contra 155.913 do RS): SUM(saldo_movimentacao) por sigla_uf e por prefixo do município."
+- id: ho3_pib_campinas_2023
+  pergunta: "Qual foi o PIB do município de Campinas em 2023?"
+  sql: |-
+    SELECT pib AS v FROM br_ibge_pib.municipio WHERE ano = 2023 AND id_municipio = '3509502'
+  doc: 91968328000
+  tol: "0,5%"
+  nota: "O PIB municipal agora vai até 2023 (ia até 2021 e a pergunta era SEM_DADO). Sem sql2: em 2023 só a coluna pib vem preenchida (va e impostos_liquidos nulos), não há segunda via no espelho (br_ibge_pib.uf vai até 2020, municipio_antigo até 2012)."
+- id: ho3_agressao_brasil_2024
+  pergunta: "Quantos óbitos por agressão (CID-10 X85 a Y09) o SIM registrou no Brasil em 2024?"
+  sql: |-
+    SELECT count(*) AS v FROM br_ms_sim.microdados WHERE ano = 2024 AND substr(causa_basica,1,3) BETWEEN 'X85' AND 'Y09'
+  sql2: |-
+    SELECT count(*) AS v FROM br_ms_sim.microdados WHERE ano = 2024 AND regexp_matches(causa_basica, '^(X8[5-9]|X9[0-9]|Y0[0-9])')
+  aceita: "39941|39506"
+  nota: "Agressão X85-Y09 no SIM de 2024 (hoje 39.946; o TSV aceita também 39.941 e 39.506, medidas anteriores). Via 2 troca BETWEEN por regex."
+- id: ho3_caged_2019_sem_dado
+  pergunta: "Qual foi o saldo de empregos formais do CAGED no Brasil em 2019?"
+  sql: |-
+    SELECT min(ano) AS v FROM br_me_caged.microdados_movimentacao
+  sem_dado_ano: 2019
+  antes: true
+  nota: "SEM_DADO: o novo CAGED do espelho começa em 2020 (microdados_movimentacao e as tabelas _excluida e _fora_prazo, hoje até 2026) e o antigo não está aqui; 2019 está ANTES da faixa. v devolve o primeiro ano da tabela (antes: true). Não trocar pelo saldo da RAIS."
+- id: ho3_taxa_homicidio_al_2019
+  pergunta: "Qual foi a taxa de homicídios (CID-10 X85 a Y09) por 100 mil habitantes em Alagoas em 2019?"
+  sql: |-
+    SELECT (SELECT count(*) FROM br_ms_sim.microdados WHERE ano = 2019 AND id_municipio_residencia LIKE '27%' AND substr(causa_basica,1,3) BETWEEN 'X85' AND 'Y09') * 100000.0 / (SELECT populacao FROM br_ibge_populacao.uf WHERE ano = 2019 AND sigla_uf = 'AL') AS v
+  sql2: |-
+    SELECT (SELECT count(*) FROM br_ms_sim.microdados WHERE ano = 2019 AND sigla_uf = 'AL' AND regexp_matches(causa_basica, '^(X8[5-9]|X9[0-9]|Y0[0-9])')) * 100000.0 / (SELECT sum(populacao) FROM br_ibge_populacao.municipio WHERE ano = 2019 AND sigla_uf = 'AL') AS v
+  tol: "0,1"
+  nota: "1.115 óbitos X85-Y09 (residência e sigla_uf iguais) / 3.337.357 hab x 100 mil = 33,41; via 2 troca regex, sigla_uf e a soma dos municípios."
+- id: ho3_mortalidade_infantil_am_2021
+  pergunta: "Qual foi a taxa de mortalidade infantil do Amazonas em 2021, por mil nascidos vivos?"
+  sql: |-
+    SELECT (SELECT count(*) FROM br_ms_sim.microdados WHERE ano = 2021 AND id_municipio_residencia LIKE '13%' AND idade < 1) * 1000.0 / (SELECT count(*) FROM br_ms_sinasc.microdados WHERE ano = 2021 AND id_municipio_residencia LIKE '13%') AS v
+  sql2: |-
+    SELECT (SELECT count(*) FROM br_ms_sim.microdados WHERE ano = 2021 AND sigla_uf = 'AM' AND idade < 1) * 1000.0 / (SELECT count(*) FROM br_ms_sinasc.microdados s JOIN br_bd_diretorios_brasil.municipio m ON m.id_municipio = s.id_municipio_residencia WHERE s.ano = 2021 AND m.sigla_uf = 'AM') AS v
+  tol: "0,05"
+  aceita: "14,81~0,05"
+  nota: "1.153 óbitos de menores de 1 ano (idade < 1 no SIM) / 78.428 nascidos por residência = 14,70; 14,81 pelos 77.839 do sigla_uf, aceito como alternativa. Não use id_uf_mae."
+- id: ho3_mortalidade_infantil_ba_2020
+  pergunta: "Qual foi a taxa de mortalidade infantil da Bahia em 2020, por mil nascidos vivos?"
+  sql: |-
+    SELECT (SELECT count(*) FROM br_ms_sim.microdados WHERE ano = 2020 AND id_municipio_residencia LIKE '29%' AND idade < 1) * 1000.0 / (SELECT count(*) FROM br_ms_sinasc.microdados WHERE ano = 2020 AND id_municipio_residencia LIKE '29%') AS v
+  sql2: |-
+    SELECT (SELECT count(*) FROM br_ms_sim.microdados WHERE ano = 2020 AND sigla_uf = 'BA' AND idade < 1) * 1000.0 / (SELECT count(*) FROM br_ms_sinasc.microdados s JOIN br_bd_diretorios_brasil.municipio m ON m.id_municipio = s.id_municipio_residencia WHERE s.ano = 2020 AND m.sigla_uf = 'BA') AS v
+  tol: "0,05"
+  nota: "2.424 óbitos de menores de 1 ano por residência (2.429 pelo sigla_uf) / 188.960 nascidos por residência = 12,83; via 2 usa o sigla_uf no numerador e a UF do município (diretório) no denominador (12,85, dentro da tolerância)."

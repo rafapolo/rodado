@@ -1,0 +1,136 @@
+- id: dir_suicidio_rj_2020
+  pergunta: "Quantos óbitos por suicídio houve no estado do Rio de Janeiro em 2020?"
+  sql: |-
+    SELECT count(*) AS v FROM br_ms_sim.microdados WHERE ano = 2020 AND sigla_uf = 'RJ' AND substr(causa_basica,1,3) BETWEEN 'X60' AND 'X84'
+  sql2: |-
+    SELECT sum(n) AS v FROM (SELECT count(*) AS n FROM br_ms_sim.microdados WHERE ano = 2020 AND sigla_uf = 'RJ' AND regexp_matches(causa_basica, '^X(6[0-9]|7[0-9]|8[0-4])') GROUP BY sexo)
+  nota: "Suicídio é X60 a X84 pela causa básica (CID sem ponto), por faixa de 3 caracteres e por regex somado por sexo. circunstancia_obito subconta (749)."
+- id: dir_pib_pc_mg_2020
+  pergunta: "Qual foi o PIB per capita do estado de Minas Gerais em 2020?"
+  sql: |-
+    SELECT sum(p.pib) / sum(q.populacao) AS v FROM br_ibge_pib.municipio p JOIN br_ibge_populacao.municipio q ON q.id_municipio = p.id_municipio AND q.ano = p.ano WHERE p.ano = 2020 AND q.sigla_uf = 'MG'
+  sql2: |-
+    SELECT p.pib / q.populacao AS v FROM br_ibge_pib.uf p JOIN br_ibge_populacao.uf q ON q.sigla_uf = p.sigla_uf AND q.ano = p.ano WHERE p.ano = 2020 AND p.sigla_uf = 'MG'
+  tol: "0,5%"
+  nota: "PIB do estado é SUM(pib)/SUM(populacao) dos municípios; a via 2 usa as tabelas de UF. A média simples dos municípios daria 23.704,50 (leitura errada)."
+- id: dir_nascidos_brasil_2021
+  pergunta: "Quantos nascidos vivos foram registrados no Brasil em 2021?"
+  sql: |-
+    SELECT count(*) AS v FROM br_ms_sinasc.microdados WHERE ano = 2021
+  sql2: |-
+    SELECT sum(n) AS v FROM (SELECT count(*) AS n FROM br_ms_sinasc.microdados WHERE ano = 2021 GROUP BY sigla_uf)
+  tol: "0,2%"
+  nota: "count(*) do SINASC no ano, total e somado por UF. O DATASUS publica cerca de 2.677.101."
+- id: dir_caged_maior_saldo_2023
+  pergunta: "Qual município teve o maior saldo de empregos formais no CAGED em 2023?"
+  sql: |-
+    SELECT m.nome AS v FROM (SELECT id_municipio, sum(saldo_movimentacao) AS s FROM br_me_caged.microdados_movimentacao WHERE ano = 2023 GROUP BY id_municipio ORDER BY s DESC LIMIT 1) t JOIN br_bd_diretorios_brasil.municipio m ON m.id_municipio = t.id_municipio
+  sql2: |-
+    SELECT arg_max(m.nome, t.s) AS v FROM (SELECT id_municipio, sum(saldo_movimentacao) AS s FROM br_me_caged.microdados_movimentacao WHERE ano = 2023 GROUP BY id_municipio) t JOIN br_bd_diretorios_brasil.municipio m ON m.id_municipio = t.id_municipio
+  texto: true
+  nota: "Saldo = SUM(saldo_movimentacao) por município (3550308, São Paulo, +136.109). Não conte admissões pelo tipo_movimentacao (97 domina)."
+- id: dir_escolas_rurais_ba_2023
+  pergunta: "Quantas escolas rurais em atividade havia na Bahia em 2023, segundo o Censo Escolar?"
+  sql: |-
+    SELECT count(*) AS v FROM br_inep_censo_escolar.escola WHERE ano = 2023 AND sigla_uf = 'BA' AND tipo_localizacao = '2' AND tipo_situacao_funcionamento = '1'
+  sql2: |-
+    SELECT count(DISTINCT id_escola) AS v FROM br_inep_censo_escolar.escola WHERE ano = 2023 AND id_municipio LIKE '29%' AND tipo_localizacao = '2' AND tipo_situacao_funcionamento = '1'
+  nota: "Rural = tipo_localizacao '2'; em atividade = tipo_situacao_funcionamento '1'. Sem o filtro de situação dá 10.144 (inclui paralisadas e extintas)."
+- id: dir_pop_bh_2021
+  pergunta: "Qual era a população estimada de Belo Horizonte em 2021?"
+  sql: |-
+    SELECT populacao AS v FROM br_ibge_populacao.municipio WHERE ano = 2021 AND id_municipio = '3106200'
+  sql2: |-
+    SELECT sum(populacao) AS v FROM br_ms_populacao.municipio WHERE ano = 2021 AND id_municipio = '3106200'
+  tol: "0,1%"
+  nota: "Estimativa IBGE de BH (3106200) em br_ibge_populacao.municipio; via 2 soma a população do DATASUS por sexo e idade."
+- id: dir_homicidios_brasil_2019
+  pergunta: "Quantos óbitos por agressão (homicídios, CID-10 X85 a Y09) houve no Brasil em 2019?"
+  sql: |-
+    SELECT count(*) AS v FROM br_ms_sim.microdados WHERE ano = 2019 AND substr(causa_basica,1,3) BETWEEN 'X85' AND 'Y09'
+  sql2: |-
+    SELECT count(*) AS v FROM br_ms_sim.microdados WHERE ano = 2019 AND regexp_matches(causa_basica, '^(X8[5-9]|X9[0-9]|Y0[0-9])')
+  nota: "Agressão é X85 a Y09 pela causa básica, por BETWEEN e por regex nas partes X85-X99 e Y00-Y09."
+- id: dir_prodes_amazonia_acumulado_2022
+  pergunta: "Qual era a área total desmatada acumulada na Amazônia até 2022, segundo o PRODES?"
+  sql: |-
+    SELECT sum(desmatado) AS v FROM br_inpe_prodes.municipio_bioma WHERE ano = 2022 AND bioma = 'Amazônia'
+  sql2: |-
+    SELECT sum(area_total - vegetacao_natural - nao_vegetacao_natural - hidrografia) AS v FROM br_inpe_prodes.municipio_bioma WHERE ano = 2022 AND bioma = 'Amazônia'
+  tol: "0,5%"
+  casas: 1
+  nota: "desmatado é estoque acumulado até o ano (km2), não incremento; total do bioma = SUM sobre os municípios. Via 2 obtém o desmatado como resto (área total menos vegetação natural, não vegetação e hidrografia)."
+- id: dir_queimadas_pa_2020
+  pergunta: "Quantos focos de queimada foram registrados no Pará em 2020?"
+  sql: |-
+    SELECT count(*) AS v FROM br_inpe_queimadas.microdados WHERE ano = 2020 AND sigla_uf = 'PA'
+  sql2: |-
+    SELECT sum(n) AS v FROM (SELECT count(*) AS n FROM br_inpe_queimadas.microdados WHERE ano = 2020 AND sigla_uf = 'PA' GROUP BY mes)
+  nota: "Um foco de calor por linha (satélite de referência), no ano e UF; via 2 soma os meses. INPE: 38.603."
+- id: dir_psd_prefeitos_2020
+  pergunta: "Quantos prefeitos o PSD elegeu em 2020?"
+  sql: |-
+    SELECT count(*) AS v FROM br_tse_eleicoes.resultados_candidato WHERE ano = 2020 AND cargo = 'prefeito' AND sigla_partido = 'PSD' AND resultado = 'eleito' AND tipo_eleicao = 'eleicao ordinaria'
+  sql2: |-
+    SELECT count(*) AS v FROM br_tse_eleicoes.resultados_candidato_municipio WHERE ano = 2020 AND cargo = 'prefeito' AND sigla_partido = 'PSD' AND resultado = 'eleito' AND tipo_eleicao = 'eleicao ordinaria'
+  aceita: "663|664|654"
+  nota: "657 na eleição ordinária; 664 somando as suplementares (663 municípios distintos); o TSE divulgou 654 após o 2º turno. Não filtre turno (eleito no 2º turno aparece como eleito)."
+- id: dir_ideb_iniciais_publica_2019
+  pergunta: "Qual foi o IDEB dos anos iniciais do ensino fundamental da rede pública do Brasil em 2019?"
+  sql: |-
+    SELECT ideb AS v FROM br_inep_ideb.brasil WHERE ano = 2019 AND rede = 'publica' AND ensino = 'fundamental' AND anos_escolares = 'iniciais (1-5)'
+  sql2: |-
+    SELECT round(nota_saeb_media_padronizada * indicador_rendimento, 1) AS v FROM br_inep_ideb.brasil WHERE ano = 2019 AND rede = 'publica' AND ensino = 'fundamental' AND anos_escolares = 'iniciais (1-5)'
+  casas: 1
+  nota: "IDEB do Brasil, rede pública, anos iniciais; a via 2 recompõe o índice (nota padronizada x indicador de rendimento). Oficial: 5,7."
+- id: dir_bolsa_familia_ce_mar2024
+  pergunta: "Quantas famílias receberam o Bolsa Família no Ceará em março de 2024?"
+  sql: |-
+    SELECT count(DISTINCT nis_favorecido) AS v FROM br_cgu_novo_bolsa_familia.novo_bolsa_familia WHERE ano_mes = '202403' AND uf = 'CE'
+  sql2: |-
+    SELECT count(DISTINCT favorecido_id) AS v FROM br_cgu_novo_bolsa_familia.pagamento WHERE ano_mes = '202403' AND uf = 'CE'
+  tol: "0,5%"
+  aceita: "1455369~0,5%"
+  nota: "Famílias = NIS distintos (1.441.716); 1.455.369 é a contagem de pagamentos, aceita como alternativa. ano_mes é texto AAAAMM."
+- id: dir_gasolina_sp_2023
+  pergunta: "Qual foi o preço médio de venda da gasolina comum no estado de São Paulo em 2023, segundo a ANP?"
+  sql: |-
+    SELECT avg(preco_venda) AS v FROM br_anp_precos_combustiveis.microdados WHERE ano = 2023 AND sigla_uf = 'SP' AND produto = 'Gasolina'
+  sql2: |-
+    SELECT sum(s) / sum(n) AS v FROM (SELECT sum(preco_venda) AS s, count(preco_venda) AS n FROM br_anp_precos_combustiveis.microdados WHERE ano = 2023 AND sigla_uf = 'SP' AND produto = 'Gasolina' GROUP BY id_municipio)
+  tol: "0,02"
+  nota: "Média do preco_venda do produto 'Gasolina' (comum; 'Gasolina Aditivada' é outro produto); via 2 soma e conta por município."
+- id: dir_rais_ativos_ac_2021
+  pergunta: "Quantos vínculos de emprego formal estavam ativos em 31 de dezembro de 2021 no Acre, segundo a RAIS?"
+  sql: |-
+    SELECT count(*) AS v FROM br_me_rais.microdados_vinculos WHERE ano = 2021 AND sigla_uf = 'AC' AND vinculo_ativo_3112 = '1'
+  sql2: |-
+    SELECT sum(n) AS v FROM (SELECT count(*) AS n FROM br_me_rais.microdados_vinculos WHERE ano = 2021 AND sigla_uf = 'AC' AND vinculo_ativo_3112 = '1' GROUP BY tipo_vinculo)
+  tol: "0,2%"
+  nota: "Ativo em 31/12 = vinculo_ativo_3112 = '1'; via 2 soma por tipo de vínculo."
+- id: dir_enem_matematica_2022
+  pergunta: "Qual foi a nota média de matemática no ENEM 2022?"
+  sql: |-
+    SELECT avg(nota_matematica) AS v FROM br_inep_enem.microdados WHERE ano = 2022 AND nota_matematica IS NOT NULL
+  sql2: |-
+    SELECT sum(s) / sum(n) AS v FROM (SELECT sum(nota_matematica) AS s, count(nota_matematica) AS n FROM br_inep_enem.microdados WHERE ano = 2022 GROUP BY sigla_uf_prova)
+  tol: "0,1"
+  casas: 1
+  nota: "Média das notas de matemática de quem tem nota (nulos fora); via 2 soma e conta por UF de prova. Oficial INEP: 542,5."
+- id: dir_cesarea_brasil_2021
+  pergunta: "Qual foi o percentual de partos cesáreos entre os nascidos vivos no Brasil em 2021?"
+  sql: |-
+    SELECT 100.0 * count(*) FILTER (WHERE tipo_parto = '2') / count(*) AS v FROM br_ms_sinasc.microdados WHERE ano = 2021
+  sql2: |-
+    SELECT 100.0 * count(*) FILTER (WHERE tipo_parto = '2') / count(*) FILTER (WHERE tipo_parto IN ('1','2')) AS v FROM br_ms_sinasc.microdados WHERE ano = 2021
+  tol: "0,5"
+  casas: 1
+  nota: "Cesárea = tipo_parto '2' (normal '1'); com ou sem os ignorados no denominador dá 57,0%."
+- id: dir_caps_cnes_dez2023
+  pergunta: "Quantos estabelecimentos do tipo CAPS (Centro de Atenção Psicossocial) estavam cadastrados no CNES em dezembro de 2023?"
+  sql: |-
+    SELECT count(DISTINCT id_estabelecimento_cnes) AS v FROM br_ms_cnes.estabelecimento WHERE ano = 2023 AND mes = 12 AND tipo_unidade = '70'
+  sql2: |-
+    SELECT sum(n) AS v FROM (SELECT count(DISTINCT id_estabelecimento_cnes) AS n FROM br_ms_cnes.estabelecimento WHERE ano = 2023 AND mes = 12 AND tipo_unidade = '70' GROUP BY sigla_uf)
+  tol: "1%"
+  nota: "A tabela tem uma linha por estabelecimento por mês: filtrar ano e mes e contar CNES distintos; CAPS = tipo_unidade '70'; via 2 soma por UF."
