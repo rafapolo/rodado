@@ -3,6 +3,7 @@
  * escreveu de verdade no beelink em 2026-09-01, ou um erro que o pipeline do
  * ask-web apanhou em produção. O portão existe por causa deles.
  */
+import { faixaDeAnos } from "./anos.ts";
 import { expect, test, describe } from "bun:test";
 import {
   portao, alertasDeSanidade,
@@ -158,14 +159,16 @@ describe("CTE — o caso multi-dataset, que é o que importa", () => {
 describe("camada ano — o filtro cai fora da faixa real da tabela", () => {
   // O caso medido em 2026-09-01: CAGED × RAIS × PIB com chave e LPAD certos,
   // filtrado ano = 2022. br_ibge_pib.municipio termina em 2021, o join deu
-  // zero e o zero passou por resposta. harness_tasks.md B6.
-  test("ano = 2022 rejeita br_ibge_pib.municipio, que termina em 2021", () => {
+  // zero e o zero passou por resposta. harness_tasks.md B6. A faixa vem de
+  // dados/anos.json: desde 2026-11-30 a tabela vai até 2023, e o teste segue.
+  test("ano depois do último rejeita br_ibge_pib.municipio", () => {
+    const { max } = faixaDeAnos("br_ibge_pib.municipio")!;
     const v = portao(
-      "SELECT sigla_uf, SUM(pib) AS n FROM br_ibge_pib.municipio WHERE ano = 2022 GROUP BY sigla_uf",
+      `SELECT sigla_uf, SUM(pib) AS n FROM br_ibge_pib.municipio WHERE ano = ${max + 1} GROUP BY sigla_uf`,
     );
     expect(v.ok).toBe(false);
     expect(v.camada).toBe("ano");
-    expect(v.erro).toContain("2021");
+    expect(v.erro).toContain(String(max));
   });
   test("ano dentro da faixa passa", () => {
     const v = portao(
