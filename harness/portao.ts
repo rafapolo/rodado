@@ -1292,6 +1292,33 @@ export function alertasDeSanidade(sql: string, linhas: Linha[], pergunta = ""): 
   // preenchido. O modelo achou o número errado, plausível, sem o portão
   // acusar nada: é a mesma classe da camada 6 (codificação), só que num
   // campo que ela não cobre.
+  // 2026-11-30, noite do LoRA: três erros que a nota da tabela não impediu —
+  // o modelo leu e fez assim mesmo. Aviso no resultado, com a expressão certa
+  // (README, "Nota que o modelo leu não impede o erro"). Exemplos de outro ano e
+  // outra UF de propósito: as golden de origem não ganham a resposta.
+  if (/\bbr_inpe_prodes_acumulado\.desmatamento\b/i.test(sql) && /\bsum\s*\(\s*(?:\w+\.)?area_km\b/i.test(sql) &&
+      /\byear\s*(<=?|between)/i.test(sql) && !ablado("alerta:prodes_poligonos")) {
+    alertas.push(
+      "Somar area_km dos polígonos até um ano NÃO dá a área desmatada acumulada: na Amazônia os polígonos anuais " +
+      "só existem desde 2008, o desmatado antes está numa máscara única (até 2021: 103.504 km² de polígonos contra " +
+      "755.198 oficiais). Estoque até o ano N: SELECT SUM(desmatado) FROM br_inpe_prodes.municipio_bioma " +
+      "WHERE ano = N AND bioma = 'Amazônia'.",
+    );
+  }
+  if (/\bid_uf_mae\b/i.test(sql) && !/\bid_municipio_residencia\b/i.test(sql) && !ablado("alerta:id_uf_mae")) {
+    alertas.push(
+      "id_uf_mae é a UF onde a MÃE NASCEU (naturalidade), não onde mora. Para mãe residente use " +
+      "substr(id_municipio_residencia, 1, 2) = código da UF (SP 2019: 583.183 por residência contra 494.937 por id_uf_mae).",
+    );
+  }
+  if (/\bbr_ms_sinasc\./i.test(sql) && !/\bbr_ms_sim\./i.test(sql) && /mortalidade|[óo]bito/i.test(pergunta) &&
+      !ablado("alerta:obito_no_sinasc")) {
+    alertas.push(
+      "O SINASC só tem nascidos vivos; óbito (inclusive o infantil) está em br_ms_sim.microdados. Mortalidade infantil = " +
+      "óbitos com idade < 1 do SIM ÷ nascidos do SINASC × 1000, os dois por substr(id_municipio_residencia, 1, 2) " +
+      "(Pará 2021: 2.013 ÷ 137.128 × 1000 = 14,68).",
+    );
+  }
   if (/\bcircunstancia_obito\b/i.test(sql) && !/\bcausa_basica\b/i.test(sql) && !ablado("alerta:circunstancia_obito")) {
     alertas.push(
       "circunstancia_obito classifica causa de óbito, mas está SUB-PREENCHIDO: " +

@@ -1033,3 +1033,20 @@ describe("dicaCodigo6 — junção vazia por código de 6 dígitos (remedição 
     expect(dicaCodigo6(sql)).toBeUndefined();
   });
 });
+
+describe("alertas da noite do LoRA (2026-11-30) — nota lida não bastou", () => {
+  test("soma de polígonos do PRODES até um ano avisa que não é o estoque", () => {
+    const a = alertasDeSanidade("SELECT SUM(area_km) FROM br_inpe_prodes_acumulado.desmatamento WHERE year <= 2022 AND bioma_arquivo = 'amazonia'", [{ s: 1 }], "área desmatada acumulada?");
+    expect(a.join(" ")).toContain("br_inpe_prodes.municipio_bioma");
+    expect(alertasDeSanidade("SELECT SUM(area_km) FROM br_inpe_prodes_acumulado.desmatamento WHERE year = 2022", [{ s: 1 }]).join(" ")).not.toContain("municipio_bioma");
+  });
+  test("id_uf_mae sem residência avisa que é naturalidade", () => {
+    expect(alertasDeSanidade("SELECT id_uf_mae, COUNT(*) AS n FROM br_ms_sinasc.microdados WHERE ano = 2020 GROUP BY 1", [{ n: 1 }]).join(" ")).toContain("NASCEU");
+    expect(alertasDeSanidade("SELECT COUNT(*) AS n FROM br_ms_sinasc.microdados WHERE substr(id_municipio_residencia,1,2)='31'", [{ n: 1 }]).join(" ")).not.toContain("NASCEU");
+  });
+  test("óbito procurado só no SINASC aponta o SIM", () => {
+    const sql = "SELECT COUNT(*) AS n FROM br_ms_sinasc.microdados WHERE ano = 2021 AND sigla_uf = 'AM'";
+    expect(alertasDeSanidade(sql, [{ n: 1 }], "Qual foi a taxa de mortalidade infantil do Amazonas em 2021?").join(" ")).toContain("br_ms_sim.microdados");
+    expect(alertasDeSanidade(sql, [{ n: 1 }], "Quantos nascidos vivos no Amazonas em 2021?").join(" ")).not.toContain("br_ms_sim.microdados");
+  });
+});
