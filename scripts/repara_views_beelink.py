@@ -88,12 +88,21 @@ def main():
         # diretório e a view NÃO cita. Nada quebra — a consulta responde, só que a
         # menos. Um re-export que gere mais shards que o anterior cai exatamente
         # aqui, porque todos os nomes antigos continuam existindo.
-        table_dir = os.path.dirname(refs[0])
-        atuais = {f for f in existing if os.path.dirname(f) == table_dir}
+        # Raiz comum das referências: em view particionada (ano=AAAA/...) a pasta do 1º arquivo
+        # é só a 1ª partição, e o mês novo em ano=2026 passava batido (Senatran, 25 a 30/11/2026).
+        # Só desce se a raiz fica dentro de uma tabela (~/rodado/<ds>/<tab>/...): view que junta
+        # datasets (politicos.contato) tem raiz comum ~/rodado e pegaria o espelho inteiro.
+        raiz = os.path.commonpath(refs) if len(refs) > 1 else ""
+        if raiz and len(raiz.split("/rodado/", 1)[-1].split("/")) >= 2 and "/rodado/" in raiz:
+            table_dir = raiz
+            atuais = {f for f in existing if f.startswith(table_dir + "/")}
+        else:
+            table_dir = os.path.dirname(refs[0])
+            atuais = {f for f in existing if os.path.dirname(f) == table_dir}
         ignorados = sorted(atuais - set(refs))
         if missing or ignorados:
             broken.append({**v, "refs": refs, "missing": missing,
-                           "ignorados": ignorados})
+                           "ignorados": ignorados, "atuais": sorted(atuais)})
 
     faltando = duck("""SELECT m.dataset, m."table" FROM _rodado_metadata m
         LEFT JOIN duckdb_views() v ON v.schema_name = m.dataset AND v.view_name = m."table"
@@ -126,8 +135,9 @@ def main():
     if broken:
         print(f"\n{len(broken)} views fora de sincronia com o disco:\n")
     for b in broken:
-        table_dir = os.path.dirname(b["refs"][0])
-        files = sorted(f for f in existing if os.path.dirname(f) == table_dir)
+        # a mesma lista da detecção: recalcular pela pasta do 1º arquivo recriaria a view
+        # particionada só com a 1ª partição
+        files = b["atuais"]
         name = f'"{b["schema_name"]}"."{b["view_name"]}"'
         sintoma = []
         if b["missing"]:

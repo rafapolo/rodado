@@ -2,7 +2,7 @@
 
 **Gerado por `scripts/gera_catalog_md.py`, a partir de `_rodado_metadata/catalog.parquet` — não editar à mão.** Descrições vêm de `docs/context/dataset_descriptions.yaml`; a coluna Dado até vem de `docs/context/dataset_freshness.yaml` (curado, só ~6 datasets por enquanto — vazio não significa "sem gap", significa "não conferido ainda"). Editar os YAML e regenerar (`build_metadata_catalog.py` → `gera_catalog_md.py`), nunca este arquivo.
 
-**354 datasets, 2.393 tabelas, 37.076.800.712 linhas.** 13 com data de frescor conferida (de 354).
+**354 datasets, 2.393 tabelas, 37.076.970.939 linhas.** 13 com data de frescor conferida (de 354).
 
 | Dataset | Descrição | Tabelas | Linhas | Dado até | Fonte |
 |---|---|---:|---:|---|---|
@@ -30,7 +30,7 @@
 | `br_ans_operadoras` | ANS — operadoras de planos de saúde (cadastro, reclamações, penalidades, ressarcimento ao SUS, demonstrações contábeis) | 18 | 111.586.112 | — | CVM cia aberta e ANS operadoras, recoleta de 2026-11-11 |
 | `br_antt_dadosabertos` | ANTT — RNTRC (transportadores e veículos de carga), CIOT e acidentes nas rodovias federais concedidas | 4 | 18.909.325 | — | ANTT — RNTRC, veículos, CIOT, acidentes em rodovias concedidas |
 | `br_anvisa_cmed` | CMED/ANVISA — preços regulados de medicamentos | 1 | 53.388 | — | CMED (preços de medicamentos, ANVISA) |
-| `br_anvisa_consultas` | ANVISA — registros de agrotóxicos, alimentos e produtos regulados | 3 | 101.413 | — | ANVISA (consulta completa) |
+| `br_anvisa_consultas` | ANVISA — registros de agrotóxicos, alimentos e produtos regulados | 3 | 101.421 | — | ANVISA (consulta completa) |
 | `br_anvisa_medicamentos_industrializados` | ANVISA — medicamentos industrializados registrados | 1 | 615.769.727 | — | ANVISA SNGPC — venda de medicamentos industrializados controlados, mês inteiro (a BD tinha amostra de 10 M linhas) |
 | `br_b3_cotacoes` | B3 — cotações históricas diárias do mercado à vista (COTAHIST), por papel e pregão | 1 | 24.760.472 | — | B3 — cotações históricas diárias (COTAHIST) |
 | `br_ba_feiradesantana_camara_leis` | Câmara Municipal de Feira de Santana — leis municipais | 1 | 6.033 | — | Base dos Dados |
@@ -38,11 +38,11 @@
 | `br_bcb_desenrola` | BCB — programa Desenrola Brasil (renegociação de dívidas de pessoa física) | 1 | 14.122 | — | BCB Desenrola Brasil |
 | `br_bcb_estban` | BCB ESTBAN — estatísticas bancárias por agência/município | 3 | 779.013.036 | — | Base dos Dados |
 | `br_bcb_ifdata` | BCB IF.data — indicadores financeiros de instituições financeiras | 5 | 55.700.812 | — | BCB — IF.data (valores e cadastro por instituição) |
-| `br_bcb_penalidades` | BCB — penalidades aplicadas a instituições financeiras | 1 | 17.097 | — | BCB Penalties |
+| `br_bcb_penalidades` | BCB — penalidades aplicadas a instituições financeiras | 1 | 17.118 | — | BCB Penalties |
 | `br_bcb_pix_municipio` | BCB — volume de transações Pix por município, separado por perfil pagador/recebedor PF/PJ | 1 | 401.019 | — | BCB — Estatísticas do Pix por município |
-| `br_bcb_ptax` | BCB PTAX — cotação de fechamento do dólar e das demais moedas, diária, via Olinda | 3 | 806.630 | — | BCB — PTAX (cotações diárias) |
+| `br_bcb_ptax` | BCB PTAX — cotação de fechamento do dólar e das demais moedas, diária, via Olinda | 3 | 806.732 | — | BCB — PTAX (cotações diárias) |
 | `br_bcb_scrdata` | BCB SCR.data — carteira de crédito do Sistema de Informações de Crédito | 1 | 43.690.931 | — | BCB SCR.data |
-| `br_bcb_sgs` | BCB SGS — séries temporais macroeconômicas (câmbio, Selic, inflação etc.) | 1 | 25.281 | 2026-11-24 | BACEN/BCB SGS séries |
+| `br_bcb_sgs` | BCB SGS — séries temporais macroeconômicas (câmbio, Selic, inflação etc.) | 1 | 35.888 | 2026-11-27 | BACEN/BCB SGS séries |
 | `br_bcb_sicor` | BCB SICOR — operações de crédito rural | 20 | 821.240.405 | — | Base dos Dados |
 | `br_bd_diretorios_brasil` | Base dos Dados — diretórios de referência (CEP, CNAE, CID, município etc.) | 23 | 2.033.171 | — | Base dos Dados |
 | `br_bd_diretorios_data_tempo` | Base dos Dados — diretório de calendário/tempo | 11 | 1.922.812 | — | Base dos Dados |
@@ -56,8 +56,8 @@
 | `br_brasilapi` | BrasilAPI — bancos, DDDs, feriados nacionais, taxas de referência | 4 | 6.149 | — | BrasilAPI |
 | `br_brasilio_holdings` | Brasil.IO — estrutura societária de holdings empresariais | 1 | 515.191 | — | Brasil.IO holdings |
 | `br_caixa_sinapi` | SINAPI/Caixa — custos e insumos de construção civil | 1 | 2.267.886 | — | SINAPI (custos/insumos de construção civil) |
-| `br_caixa_sorteios` | Caixa Econômica — resultados da Mega-Sena | 1 | 18.540 | — | SIDRA/IBGE (IPCA, IPCA-15, INPC, IPP, população, PAM, PEVS) e Loterias Caixa (Mega-Sena) |
-| `br_camara_dados_abertos` | Câmara dos Deputados — deputados, votações, despesas, licitações internas | 30 | 15.057.224 | — | Base dos Dados |
+| `br_caixa_sorteios` | Caixa Econômica — resultados da Mega-Sena | 1 | 18.552 | — | SIDRA/IBGE (IPCA, IPCA-15, INPC, IPP, população, PAM, PEVS) e Loterias Caixa (Mega-Sena) |
+| `br_camara_dados_abertos` | Câmara dos Deputados — deputados, votações, despesas, licitações internas | 30 | 15.059.766 | — | Base dos Dados |
 | `br_capes_bolsas` | CAPES — bolsas de mobilidade acadêmica internacional | 1 | 146.036 | — | Base dos Dados |
 | `br_ccee_dadosabertos` | CCEE — dados abertos do mercado de energia: PLD (horário desde 2021), geração e consumo por usina, perfil e submercado, contratos, leilões, garantia física, CVU, CCC dos sistemas isolados e encargos (205 tabelas) | 205 | 1.071.442.941 | — | CCEE — dados abertos, todos os pacotes do CKAN |
 | `br_ce_fortaleza_sefin_iptu` | Prefeitura de Fortaleza — cadastro de IPTU por face de quadra | 1 | 68.932 | — | Base dos Dados |
@@ -90,8 +90,8 @@
 | `br_comprasgov_sicaf` | SICAF — cadastro de fornecedores habilitados a contratar com o governo | 1 | 962.016 | — | SICAF fornecedores |
 | `br_cvm_administradores_carteira` | CVM — administradores de carteira de valores mobiliários | 3 | 16.476 | — | Base dos Dados |
 | `br_cvm_cia_aberta` | CVM — companhias abertas (cadastro, demonstrações financeiras, formulário de referência, administradores e remuneração) | 118 | 71.294.089 | — | CVM cia aberta e ANS operadoras, recoleta de 2026-11-11 |
-| `br_cvm_fundos` | CVM — cadastro de fundos de investimento | 39 | 440.462.913 | 2026-11-23 | CVM Fundos |
-| `br_cvm_oferta_publica_distribuicao` | CVM — ofertas públicas de distribuição de valores mobiliários | 1 | 64.234 | — | Base dos Dados |
+| `br_cvm_fundos` | CVM — cadastro de fundos de investimento | 39 | 440.462.913 | 2026-11-26 | CVM Fundos |
+| `br_cvm_oferta_publica_distribuicao` | CVM — ofertas públicas de distribuição de valores mobiliários | 1 | 64.183 | — | Base dos Dados |
 | `br_datahackers_state_data` | Data Hackers — pesquisa State of Data sobre o mercado de dados no Brasil | 1 | 4.271 | — | Base dos Dados |
 | `br_datasus_cid10` | DATASUS — tabela de códigos CID-10 e CID-O | 6 | 15.672 | — | CID-10 (tabela de códigos, DATASUS) |
 | `br_epe_webmap` | EPE — infraestrutura energética: usinas existentes e planejadas, linhas de transmissão e subestações, gás natural, combustíveis líquidos, biocombustíveis, eólica offshore, hidrogênio e irradiação solar | 53 | 308.545 | — | EPE — Webmap EPE: usinas existentes e planejadas por fonte (com CEG), linhas de transmissão e subestações existentes e planejadas, gás natural, combustíveis líquidos, biocombustíveis, eólica offshore, hidrogênio, UHEs planejadas (reservatórios), irradiação solar |
@@ -108,7 +108,7 @@
 | `br_ggb_relatorio_lgbtqi` | Grupo Gay da Bahia — relatório de mortes de pessoas LGBTQI+ | 5 | 248 | — | GGB — mortes violentas de LGBT+ no Brasil, 2020-2025 (sem 2022) |
 | `br_ibama_autos` | IBAMA — autos de infração ambiental | 8 | 3.103.683 | — | IBAMA — autos de infração |
 | `br_ibama_ctf` | IBAMA — Cadastro Técnico Federal de atividades potencialmente poluidoras | 2 | 1.473.755 | — | IBAMA — CTF/APP (atividades potencialmente poluidoras) |
-| `br_ibama_embargos_novo` | IBAMA — termos de embargo ambiental | 8 | 983.893 | — | IBAMA — termos de embargo (re-raspagem) |
+| `br_ibama_embargos_novo` | IBAMA — termos de embargo ambiental | 8 | 984.541 | — | IBAMA — termos de embargo (re-raspagem) |
 | `br_ibge_amc` | IBGE — correspondência de áreas mínimas comparáveis entre municípios ao longo do tempo | 1 | 434.070 | — | Base dos Dados |
 | `br_ibge_areas_risco` | IBGE + Cemaden — população em áreas de risco de desastre (2018, base Censo 2010): domicílios e moradores por área | 4 | 21.499 | — | IBGE + Cemaden — População em áreas de risco no Brasil (2018, base Censo 2010) |
 | `br_ibge_cbo_2002` | IBGE — Classificação Brasileira de Ocupações 2002 | 2 | 177.556 | — | Base dos Dados |
@@ -122,8 +122,8 @@
 | `br_ibge_estadic` | IBGE — Pesquisa de Informações Básicas Estaduais (ESTADIC) | 42 | 7.670 | — | IBGE — MUNIC e ESTADIC, bases completas 2020–2024 |
 | `br_ibge_inpc` | IBGE — Índice Nacional de Preços ao Consumidor | 4 | 722.924 | — | Base dos Dados |
 | `br_ibge_ipca` | IBGE — Índice de Preços ao Consumidor Amplo | 4 | 740.446 | — | Base dos Dados |
-| `br_ibge_ipca15` | IBGE — IPCA-15, prévia mensal do IPCA | 4 | 434.802 | — | Base dos Dados |
-| `br_ibge_ipp` | IBGE — Índice de Preços ao Produtor | 6 | 8.088 | — | SIDRA/IBGE (IPCA, IPCA-15, INPC, IPP, população, PAM, PEVS) e Loterias Caixa (Mega-Sena) |
+| `br_ibge_ipca15` | IBGE — IPCA-15, prévia mensal do IPCA | 4 | 440.167 | — | Base dos Dados |
+| `br_ibge_ipp` | IBGE — Índice de Preços ao Produtor | 6 | 8.142 | — | SIDRA/IBGE (IPCA, IPCA-15, INPC, IPP, população, PAM, PEVS) e Loterias Caixa (Mega-Sena) |
 | `br_ibge_lspa` | IBGE SIDRA — Levantamento Sistemático da Produção Agrícola (LSPA) em formato longo | 2 | 80.757 | — | IBGE SIDRA — LSPA, PIA, PAC, PAIC, PAS e Censo Agropecuário 2017, em formato longo |
 | `br_ibge_munic` | IBGE — Pesquisa de Informações Básicas Municipais (MUNIC) | 56 | 1.153.374 | — | IBGE — MUNIC e ESTADIC, bases completas 2020–2024 |
 | `br_ibge_nomes_brasil` | IBGE — frequência de nomes por município, Censo 2010 (nomes raros suprimidos: soma 145 mi de 191 mi) | 1 | 1.959.116 | — | Base dos Dados |
@@ -161,10 +161,10 @@
 | `br_inep_saeb` | INEP — SAEB, proficiência de alunos por etapa/disciplina | 11 | 201.337.763 | — | Base dos Dados |
 | `br_inep_sinopse_estatistica_educacao_basica` | INEP — sinopse estatística da educação básica | 18 | 121.127.598 | — | Base dos Dados |
 | `br_inmet_bdmep` | INMET — Banco de Dados Meteorológicos, séries por estação | 2 | 90.064.017 | — | Base dos Dados |
-| `br_inpe_deter` | INPE DETER — alertas quase em tempo real de desmatamento | 2 | 1.426.804 | — | INPE — polígonos do PRODES (6 biomas) e do DETER |
+| `br_inpe_deter` | INPE DETER — alertas quase em tempo real de desmatamento | 2 | 1.429.110 | — | INPE — polígonos do PRODES (6 biomas) e do DETER |
 | `br_inpe_prodes` | INPE PRODES — desmatamento anual agregado por município e bioma | 1 | 156.864 | — | Base dos Dados |
 | `br_inpe_prodes_acumulado` | INPE PRODES — polígonos de desmatamento acumulado por bioma, geometria em centroide | 3 | 14.457.350 | — | INPE — polígonos do PRODES (6 biomas) e do DETER |
-| `br_inpe_queimadas` | INPE — focos de queimada detectados por satélite | 1 | 24.322.246 | — | Base dos Dados |
+| `br_inpe_queimadas` | INPE — focos de queimada detectados por satélite | 1 | 24.436.867 | — | Base dos Dados |
 | `br_inpe_sisam` | INPE SISAM — qualidade do ar | 1 | 158.705.816 | — | Base dos Dados |
 | `br_inss_cat` | INSS — Comunicações de Acidente de Trabalho (CAT), uma linha por comunicação, com CNAE, CBO, CID e município do empregador, 2011–2026 | 1 | 7.847.481 | — | INSS — CAT, Comunicações de Acidente de Trabalho 2011-01 a 2026-09 |
 | `br_ipea_acesso_oportunidades` | IPEA — grade H3 das 20 maiores cidades, 2019: população por renda e raça e contagem de escolas e unidades de saúde por hexágono (sem os indicadores de tempo de acesso) | 1 | 336.427 | — | Base dos Dados |
@@ -221,14 +221,14 @@
 | `br_ms_sia` | SIA/SUS — produção ambulatorial e psicossocial | 3 | 7.261.667.965 | — | Base dos Dados |
 | `br_ms_sih` | SIH/SUS — Autorizações de Internação Hospitalar (AIH) | 3 | 2.848.310.544 | 2026-07-31 | Base dos Dados |
 | `br_ms_sim` | SIM — Sistema de Informações sobre Mortalidade | 6 | 107.245.069 | — | Base dos Dados |
-| `br_ms_sinan` | SINAN — notificação compulsória de dengue e influenza/SRAG | 3 | 37.172.816 | — | Base dos Dados |
+| `br_ms_sinan` | SINAN — notificação compulsória de dengue e influenza/SRAG | 3 | 37.179.100 | — | Base dos Dados |
 | `br_ms_sinan_acidente_trabalho_grave` | SINAN — notificação compulsória de acidente de trabalho grave (microdados do FTP do DataSUS) | 1 | 3.739.881 | — | Sem procedência registrada |
 | `br_ms_sinan_acidente_trabalho_material_biologico` | SINAN — notificação compulsória de acidente de trabalho com material biológico (microdados do FTP do DataSUS) | 1 | 1.142.363 | — | Sem procedência registrada |
 | `br_ms_sinan_animais_peconhentos` | SINAN — notificação compulsória de acidentes por animais peçonhentos (microdados do FTP do DataSUS) | 1 | 4.441.546 | — | Sem procedência registrada |
 | `br_ms_sinan_atendimento_antirrabico` | SINAN — notificação compulsória de atendimento antirrábico humano (microdados do FTP do DataSUS) | 1 | 12.776.652 | — | Sem procedência registrada |
 | `br_ms_sinan_botulismo` | SINAN — notificação compulsória de botulismo (microdados do FTP do DataSUS) | 1 | 618 | — | Sem procedência registrada |
 | `br_ms_sinan_chagas` | SINAN — notificação compulsória de doença de Chagas aguda (microdados do FTP do DataSUS) | 1 | 87.636 | — | Sem procedência registrada |
-| `br_ms_sinan_chikungunya` | SINAN — notificação compulsória de chikungunya | 1 | 2.519.878 | — | SINAN Chikungunya |
+| `br_ms_sinan_chikungunya` | SINAN — notificação compulsória de chikungunya | 1 | 2.518.955 | — | SINAN Chikungunya |
 | `br_ms_sinan_colera` | SINAN — notificação compulsória de cólera (microdados do FTP do DataSUS) | 1 | 3 | — | Sem procedência registrada |
 | `br_ms_sinan_coqueluche` | SINAN — notificação compulsória de coqueluche (microdados do FTP do DataSUS) | 1 | 170.216 | — | Sem procedência registrada |
 | `br_ms_sinan_dermatoses_ocupacionais` | SINAN — notificação compulsória de dermatoses ocupacionais (microdados do FTP do DataSUS) | 1 | 12.948 | — | Sem procedência registrada |
@@ -320,16 +320,16 @@
 | `br_sp_gov_ssp` | SSP-SP — SPDados criminais, um registro por rubrica de boletim de ocorrência, 2022–2026 | 1 | 5.607.730 | — | SSP-SP — SPDados criminais, um registro por rubrica de boletim de ocorrência |
 | `br_sp_saopaulo_geosampa_iptu` | Prefeitura de São Paulo — cadastro de IPTU (GeoSampa) | 1 | 93.430.758 | — | Base dos Dados |
 | `br_stf_corte_aberta` | STF — decisões do projeto Corte Aberta | 2 | 2.708.896 | — | Base dos Dados |
-| `br_stj_dadosabertos` | STJ — decisões monocráticas e acórdãos publicados em 2021 (só este ano) | 1 | 3.604.791 | — | STJ dados abertos |
+| `br_stj_dadosabertos` | STJ — decisões monocráticas e acórdãos publicados em 2021 (só este ano) | 1 | 3.640.441 | — | STJ dados abertos |
 | `br_stn_capag` | Tesouro Nacional — CAPAG, base de cálculo do indicador por município (2024–2026) | 1 | 2.968.462 | — | Base dos Dados — CAPAG, base de cálculo dos municípios (STN), 2024-2026 |
 | `br_susep_dados_abertos` | SUSEP — dados abertos (API Olinda): cadastro de empresas, administradores, produtos, receitas, despesas, provisões e demonstrações contábeis | 22 | 11.940.674 | — | SUSEP — dados abertos pela API Olinda (cadastro, administradores, produtos, receitas, despesas, provisões, contábeis) |
-| `br_tce_es` | TCE-ES — fiscalização de contas de municípios e do estado | 5 | 13.068 | — | TCE-ES |
+| `br_tce_es` | TCE-ES — fiscalização de contas de municípios e do estado | 5 | 13.012 | — | TCE-ES |
 | `br_tce_pi` | TCE-PI — despesas, licitações e receitas de municípios | 5 | 405 | — | TCE-PI |
 | `br_tce_rj` | TCE-RJ — contratos, licitações, convênios e gastos com pessoal | 6 | 225.683 | — | TCE-RJ |
 | `br_tce_sp` | TCE-SP — municípios fiscalizados | 1 | 644 | — | TCE-SP |
 | `br_tce_to` | TCE-TO — pautas de julgamento | 1 | 50 | — | TCE-TO |
 | `br_tcu_dadosabertos` | TCU — acórdãos (Plenário e Câmaras) com relator, sumário e link, 2024–2026 | 1 | 39.302 | — | TCU |
-| `br_tcu_inidoneos` | TCU — empresas e responsáveis inidôneos ou inabilitados | 4 | 58.715 | — | TCU inidôneos e suspensos |
+| `br_tcu_inidoneos` | TCU — empresas e responsáveis inidôneos ou inabilitados | 4 | 58.777 | — | TCU inidôneos e suspensos |
 | `br_tesouro_capag` | Tesouro Nacional — Capacidade de Pagamento (CAPAG) de estados e municípios | 2 | 5.842 | — | CAPAG (capacidade de pagamento, entes SICONFI) |
 | `br_tesouro_cauc` | Tesouro Transparente — CAUC, regularidade fiscal de estados e municípios | 3 | 5.674 | — | Tesouro Transparente — CAUC |
 | `br_tesouro_transferencias` | Tesouro Transparente — transferências constitucionais (FPM, FPE, Fundeb, royalties) a estados e municípios | 2 | 25.346.631 | — | Tesouro Transparente — transferências constitucionais (FPM, FPE, Fundeb, royalties…) para municípios e estados |
@@ -341,9 +341,9 @@
 | `br_ufmg_censo_demografico_1872` | Recenseamento Geral do Império do Brasil de 1872 (UFMG) por província, município e paróquia, nos dados originais e corrigidos | 58 | 1.251.630 | — | Base dos Dados |
 | `eu_sanctions` | União Europeia — lista de sanções | 1 | 44.286 | — | EU Sanctions |
 | `global_ibge_tabua_mares` | IBGE — tábua de marés | 2 | 1.261.446 | — | Tábua de Marés |
-| `global_icij_offshoreleaks` | ICIJ Offshore Leaks — empresas offshore, intermediários e beneficiários | 6 | 5.356.929 | — | ICIJ Offshore Leaks |
+| `global_icij_offshoreleaks` | ICIJ Offshore Leaks — empresas offshore, intermediários e beneficiários | 6 | 5.348.752 | — | ICIJ Offshore Leaks |
 | `global_ofac_sanctions` | OFAC (EUA) — lista de sanções | 1 | 19.599 | — | OFAC |
-| `global_opensanctions` | OpenSanctions — consolidado mundial de listas de sanções e PEP | 1 | 1.253.279 | — | OpenSanctions |
+| `global_opensanctions` | OpenSanctions — consolidado mundial de listas de sanções e PEP | 1 | 1.254.431 | — | OpenSanctions |
 | `mundo_transfermarkt_competicoes` | Transfermarkt — Campeonato Brasileiro Série A e Copa do Brasil | 2 | 9.054 | — | Base dos Dados |
 | `mundo_transfermarkt_competicoes_internacionais` | Transfermarkt — Champions League | 1 | 2.617 | — | Base dos Dados |
 | `politicos` | Base dos Dados — contatos de políticos | 1 | 7.664 | — | Políticos — contato (Câmara + Senado) |
