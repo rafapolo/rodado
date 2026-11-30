@@ -20,6 +20,7 @@ O `--ref` é a foto do cadastro (ano-mês de uma partição de
 existir. A série semestral usa março e setembro de cada ano.
 """
 
+import re
 import argparse
 import json
 import os
@@ -188,7 +189,11 @@ def limpa(t):
     """O cadastro da RFB traz bytes quebrados em alguns endereços; U+FFFD não
     passa no publish do Artifact. Vira '?' — o caractere é ilegível na fonte,
     não some."""
-    return t.replace("\ufffd", "?") if isinstance(t, str) else t
+    if not isinstance(t, str):
+        return t
+    # a razão social do MEI termina no CPF inteiro: na página sai mascarado (***.456.789-**)
+    t = re.sub(r"(?<!\d)(\d{3})(\d{3})(\d{3})(\d{2})(?=\s*$)", r"***.\2.\3-**", t)
+    return t.replace("\ufffd", "?")
 
 
 def monta(estab, serie, rais, total_mun, ano_rais, ano, mes):
