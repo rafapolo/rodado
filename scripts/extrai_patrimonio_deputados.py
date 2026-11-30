@@ -98,6 +98,7 @@ Uso:
 """
 import argparse
 import json
+import re
 import os
 import subprocess
 import sys
@@ -431,6 +432,12 @@ def monta_sql(modelo: str) -> str:
                          qualif=str(QUALIF_SOCIO))
 
 
+def sem_cpf(texto: str) -> str:
+    """CPF que a pessoa digitou na descrição do bem: publica mascarado (***.456.789-**)."""
+    texto = re.sub(r"(?<!\d)\d{3}\.?(\d{3})\.?(\d{3})-\d{2}(?!\d)", r"***.\1.\2-**", texto)
+    return re.sub(r"(?i)(c\.?p\.?f\.?[^0-9*]{0,25})\d{3}(\d{3})(\d{3})\d{2}(?!\d)", r"\1***.\2.\3-**", texto)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--saida", default=None,
@@ -491,7 +498,7 @@ def main() -> None:
         # a descrição é texto que a pessoa digitou: vem com espaço duplo, quebra
         # de linha e sobra de tabulação. Colapsar aqui poupa uns 40 KB e evita
         # que o painel tenha de tratar disso a cada abertura de ficha.
-        desc = " ".join((b["descricao"] or "").split())
+        desc = sem_cpf(" ".join((b["descricao"] or "").split()))
         itens.setdefault((b["cpf"], int(b["ano"])), []).append(
             [desc, round(float(b["valor"] or 0)), CATEGORIAS.index(b["cat"])])
         n_itens += 1
