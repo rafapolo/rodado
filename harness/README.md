@@ -514,8 +514,8 @@ parquet, um `find` de 0,3 s no beelink, sem depender do catálogo nem do
 registro de promoções (que não viu as recargas do SIM, do PIB e do SINASC) — e
 o `lote.ts` confere as três coisas antes de cada rodada:
 
-- **`frescor.ts`** regera só o que saiu de tabela que mudou: schema (copiado do
-  main), catálogo, anos, valores (recalculados sob demanda), dicionários e
+- **`frescor.ts`** regera só o que saiu de tabela que mudou: schema e camada
+  semântica (gotchas, métricas, pontes e códigos, copiados do main), catálogo, anos, valores (recalculados sob demanda), dicionários e
   `persona.md`. Avisa quando o `catalog.parquet` do beelink é mais velho que a
   tabela mais nova.
 - **`gabaritos.ts`** remede o gabarito de tabela que mudou. As 55 diretas saíram

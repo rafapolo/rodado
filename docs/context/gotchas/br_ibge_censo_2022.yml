@@ -48,3 +48,46 @@ gotchas:
     severidade: erro
     verificado: "458.772 setores em cada uma das quatro, todos presentes em setor_censitario; v03196 (pessoas quilombolas) soma 1.317.569 por setor, igual à soma de agregados_municipio — medido 2026-10-11"
 
+  - id: agregados_municipio_difere_do_sidra_exato
+    resumo: "Os totais de `agregados_municipio` ficam abaixo dos do SIDRA nas contagens municipais: em 4 municípios e 6 categorias de destino do lixo (24 comparações), os agregados deram menos em todas (de -0,01% a -100%). Nova Friburgo, lixo coletado por serviço de limpeza: 63.837 contra 63.875 no SIDRA 6892; queimado 207 contra 278; enterrado 0 contra 5."
+    detalhe: >
+      Medido em Nova Friburgo (3303401), São Paulo (3550308), Porto Velho (1100015) e Porto Alegre (4314902),
+      colunas v00397 a v00402 contra a tabela 6892 do SIDRA (ano 2022, nível município). Exemplos: São Paulo,
+      coletado por serviço 3.947.893 contra 3.948.357 e queimado 493 contra 840; Porto Alegre, coletado por serviço
+      454.160 contra 454.207. A diferença é pequena nas categorias grandes e proporcionalmente enorme nas pequenas
+      (enterrado: 9 contra 81 em São Paulo). A causa não foi medida; quatro municípios não provam a regra para os 5.570.
+      Para a leitura oficial de um município (tabelas 4712, 4714, 6326, 6803 a 6806, 6892, 9515, 9543 e 9756) o SIDRA é
+      a referência; os agregados servem para o recorte fino (setor, bairro, distrito) e para cruzar com outras colunas do
+      mesmo conjunto, sabendo que categorias raras saem subestimadas. Essas 11 tabelas do SIDRA não estão no espelho (das
+      32 tabelas da origem (Base dos Dados) checadas, 21 estão em `sidra_recortes`, no nível Brasil e UF). Para baixar o nível de
+      município falta o id das classificações, que vem dos metadados do IBGE, e esses respondem só por IP brasileiro.
+    tabelas: [agregados_municipio, agregados_distrito, agregados_bairro]
+    colunas: [v00397, v00398, v00399, v00400, v00401, v00402]
+    severidade: aviso
+    verificado: "2026-11-03: SIDRA 6892 n6 ano 2022 contra agregados_municipio em 3303401, 3550308, 1100015 e 4314902"
+  - id: sexo_do_responsavel_em_agregados
+    resumo: "O sexo da pessoa responsável pelo domicílio existe, só não tem tabela com esse nome: está em agregados_municipio/bairro/distrito/subdistrito e setor_censitario, cruzado com tipo de domicílio, fonte de água, banheiro, esgoto, lixo, composição familiar e cor/raça (49 variáveis; feminino = número par, masculino = o anterior)."
+    detalhe: >
+      Chefia feminina por município sem sobreposição - (v01338+v01340+v01342+v01344+v01346) /
+      (v01337…v01346) (cor/raça × sexo, particiona os domicílios com responsável). Segunda
+      partição independente pela fonte de água, v00183…v00198. As duas dão 49,11% e 49,15% no
+      Brasil e correlação 0,9996 entre os 5.570 municípios. Procure no
+      agregados_dicionario_variaveis por 'Sexo da pessoa responsável'.
+    tabelas: [agregados_municipio, setor_censitario]
+    colunas: [v01337, v01338, v00183, v00184]
+    severidade: aviso
+    verificado: "35.317.162 domicílios chefiados por mulher de 71.921.679 com responsável identificado (v00001 = 72.438.953) — medido 2026-11-04"
+  - id: alfabetizacao_sigilo_por_raca
+    resumo: "Em alfabetizacao_grupo_idade_sexo_raca, populacao é NULL em 32% das células, 69% nas de indígenas e 71% nas de amarelos: somar ou tirar taxa por cor/raça num recorte pequeno subestima e enviesa."
+    detalhe: >
+      A tabela é uma grade completa (5.570 municípios × 5 cores/raças × 2 sexos × 7 faixas × 2
+      situações = 779.800 linhas); a célula pequena demais vem com populacao NULL em vez de faltar.
+      Soma Brasil: 162.942.014 pessoas de 15 anos ou mais, 11.403.249 não alfabetizadas (7,0%).
+      A soma por raça só é completa para branca, parda e preta (4% a 13% de células nulas);
+      indígena (824.634) e amarela (753.926) perdem uma parte grande (por dedução, nos municípios
+      pequenos), e a taxa de não alfabetizadas que sai daí (16,1% e 2,5%) é a dos municípios
+      grandes.
+    tabelas: [alfabetizacao_grupo_idade_sexo_raca]
+    colunas: [populacao, cor_raca]
+    severidade: silencioso
+    verificado: "populacao NULL em 250.085 de 779.800 linhas; por cor/raça, de 155.960 cada: Indígena 107.324, Amarela 110.135, Preta 19.495, Branca 6.737, Parda 6.394; soma 162.942.014 — medido 2026-11-12"

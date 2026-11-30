@@ -1,0 +1,48 @@
+dataset: br_ms_sinasc
+gotchas:
+  - id: ultimo_ano_incompleto
+    resumo: "Em microdados, o último ano (2026) acaba em 29/05/2026: 884.111 nascidos, e maio vem pela metade (97.570 contra 222.992 em maio de 2025). Não compare com anos fechados."
+    detalhe: >
+      A última partição é preliminar e vai crescendo a cada atualização da origem.
+      Até 2026-10-31 o espelho parava em 2023-06-05; a recarga de 2026-11-01
+      fechou 2023 e trouxe 2024, 2025 e parte de 2026. Reconfira
+      max(data_nascimento) antes de usar o último ano.
+    tabelas: [microdados]
+    colunas: [ano, data_nascimento]
+    severidade: silencioso
+    verificado: "2026-11-03: 2023 com 2.537.576 (01/01 a 31/12); 2024 com 2.389.325; 2025 com 2.456.688; 2026 com 884.111, de 2026-01-01 a 2026-05-29, 27 UFs em todos os meses; maio de 2026 com 97.570"
+  - id: tipo_robson_zero_a_esquerda
+    resumo: "Em microdados, tipo_robson vem com zero à esquerda ('01' a '09'), mas a chave do dicionario é '1' a '9': o join direto só casa os grupos 10 e 11."
+    detalhe: >
+      Junte por ltrim(tipo_robson, '0') = chave (ou CAST para inteiro dos dois
+      lados). Sem isso, 89% dos nascidos de 2024 ficam sem rótulo do grupo de
+      Robson, sem erro.
+    tabelas: [microdados, dicionario]
+    colunas: [tipo_robson]
+    severidade: silencioso
+    verificado: "2026-11-03, ano=2024: valores '01' a '11', nenhum NULL; 2.114.915 de 2.389.325 em '01'-'09'; dicionario (nome_coluna='tipo_robson') com chaves '1' a '11'"
+  - id: sigla_uf_e_residencia
+    resumo: "Em microdados, sigla_uf é a UF de residência da mãe, não a do nascimento: 1,4% nascem em outra UF."
+    detalhe: >
+      Para onde o parto aconteceu, use id_municipio_nascimento. Em 2020,
+      id_municipio_residencia está vazio em 95 linhas.
+    tabelas: [microdados]
+    colunas: [sigla_uf, id_municipio_residencia, id_municipio_nascimento]
+    severidade: silencioso
+    verificado: "2026-10-31, ano=2020: 2.691.802 linhas com sigla_uf igual às duas UFs, 38.247 só à de residência, 0 só à de nascimento"
+  - id: colunas_entram_ao_longo_da_serie
+    resumo: "Em microdados, várias colunas só valem de certo ano em diante: semana_gestacao ~2012, raca_cor_mae ~2012, escolaridade_2010_mae 2012, raca_cor 2000, data_nascimento 1997, id_anomalia 2001."
+    detalhe: >
+      Filtrar ou agrupar por essas colunas em anos anteriores devolve vazio ou uma
+      amostra enviesada, sem erro. codigo_anomalia só existe para nascidos com
+      anomalia registrada (~0,9%), então não indica cobertura.
+    tabelas: [microdados]
+    colunas: [semana_gestacao, raca_cor, raca_cor_mae, escolaridade_2010_mae, data_nascimento, id_anomalia, codigo_anomalia]
+    severidade: silencioso
+    verificado: "2026-10-31: semana_gestacao 69.479 em 2010, 1.573.425 em 2011, 2.665.931 em 2012; raca_cor 39.091 em 1996, 2.797.661 em 2000; data_nascimento 2.028.363 de 2.720.503 em 1994 e cheia em 1997; id_anomalia 658 em 2000 e 2.950.962 em 2001"
+  - id: sentinelas
+    resumo: "Em microdados, idade_mae = 99 é ignorado, sexo = '0' é ignorado e tipo_parto = '9' idem: tire antes de média ou proporção."
+    tabelas: [microdados]
+    colunas: [idade_mae, sexo, tipo_parto]
+    severidade: silencioso
+    verificado: "2026-10-31, ano=2020: idade_mae = 99 em 17 linhas; sexo '0' em 444; tipo_parto '9' em 59 e NULL em 2.163. Em 2005, sexo '0' em 3.419"

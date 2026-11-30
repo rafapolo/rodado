@@ -11,3 +11,21 @@ gotchas:
     colunas: [geracao]
     severidade: silencioso
     verificado: "2023, tipo_usina = 'EOLIELETRICA': 191 usinas, 1.455.192 linhas horárias, sum(geracao) = 9,463e15 -> 94,6 TWh após /1e8 — medido 2026-10-20"
+  - id: escala_1e8_so_em_duas_tabelas
+    resumo: "Só geracao_usina.geracao e geracao_termica_motivo_despacho (as colunas *_programada_* e *_verificada) vêm ×10^8; divida por 1e8. Em restricao_operacao_usinas_eolicas, energia_armazenada_reservatorio, energia_natural_afluente e reservatorio os valores já estão em escala própria: não divida."
+    tabelas: [geracao_usina, geracao_termica_motivo_despacho, restricao_operacao_usinas_eolicas, energia_armazenada_reservatorio, energia_natural_afluente, reservatorio]
+    colunas: [geracao, geracao_programada_total, geracao_verificada, geracao_limitada, energia_armazenada_subsistema, energia_natural_afluente_bruta]
+    severidade: silencioso
+    verificado: "2023: geracao_usina avg(geracao) 1,14e10 (114 MW depois de /1e8; máximo 1,39e12); geracao_termica_motivo_despacho avg(geracao_verificada) 4,97e9 e máximo 1,37e11 (1.366 MW depois de /1e8); restricao_operacao_usinas_eolicas avg(geracao) 66,9 e máximo 772; energia_armazenada_subsistema média 3.070; energia_natural_afluente_bruta média 477; reservatorio volume_maximo média 3.798 — medido 2026-10-28"
+  - id: restricao_eolica_para_em_2024_03
+    resumo: "restricao_operacao_usinas_eolicas vai de 2021-10-01 a 2024-03-01 e não é atualizada: para o corte de eólica de 2024 em diante use br_ons_dados_abertos.restricao_coff_eolica_tm."
+    tabelas: [restricao_operacao_usinas_eolicas]
+    colunas: [data, geracao_limitada]
+    severidade: silencioso
+    verificado: "max(data) = 2024-03-01; corte 1,29% em 2022 e 8,38% em 2023, contra 1,29% e 8,34% da tabela dados_abertos — medido 2026-11-04"
+  - id: geracao_usina_parou_em_2024_02
+    resumo: "geracao_usina acaba em 2024-02-29. A mesma série horária por usina segue até 2026-11-01 em br_ons_dados_abertos.geracao_usina_2_ho (val_geracao em MWmed, sem o fator 1e8). Para qualquer período depois de fevereiro de 2024, use aquela."
+    tabelas: [geracao_usina]
+    colunas: [data, geracao]
+    severidade: silencioso
+    verificado: "max(data) = 2024-02-29; geracao_usina_2_ho de 2000-01-01 a 2026-11-01 23:00 (87.506.438 linhas); 2023 por fonte de 1% a 2% acima de geracao_usina/1e8 (hidro 442,1 contra 437,2 TWh) — medido 2026-11-12"

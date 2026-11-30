@@ -149,18 +149,28 @@ coded_differently:
       1=feminino numérico E, em outros anos, letras M/F. Sempre decodificar
       via `{dataset}.dicionario WHERE nome_coluna='sexo'` daquela tabela
       específica antes de filtrar — nunca reusar o código de outra tabela.
-    seen_in: 12+ datasets (br_me_rais, br_me_caged, br_inep_enem, br_ms_sim,
-      br_ms_sinasc, br_ms_sinan, br_inep_saeb, br_inep_censo_escolar,
-      br_mec_prouni, br_ibge_pnad, br_ibge_pof, br_ms_vacinacao_covid19)
+      Só na saúde, em 2022 — br_ms_sih grava por extenso ('Feminino'/'Masculino'),
+      br_ms_sim e br_ms_sinasc usam 1/2 (0 = ignorado), br_ms_sia, br_ms_sinan e
+      br_ms_sisvan usam F/M; em br_ms_sinan.microdados_influenza_srag o campo é
+      nulo em todas as linhas (medido 2026-10-05).
+    seen_in: 13+ datasets (br_me_rais, br_me_caged, br_inep_enem, br_ms_sim,
+      br_ms_sinasc, br_ms_sinan, br_ms_sih, br_ms_sia, br_inep_saeb,
+      br_inep_censo_escolar, br_mec_prouni, br_ibge_pnad, br_ibge_pof,
+      br_ms_vacinacao_covid19)
   raca_cor:
-    reason: mesmo conceito, ordem do código muda por fonte — a maioria usa
-      1=branca/2=preta/3=parda/4=amarela/5=indígena, mas br_me_rais usa
+    reason: mesmo conceito, ordem do código muda por fonte — na saúde,
+      br_ms_sim, br_ms_sinasc, br_ms_sinan e br_ms_sisvan usam
+      1=branca/2=preta/3=amarela/4=parda/5=indígena, mas br_ms_sia usa
+      3=parda/4=amarela (99 = sem informação, 0 = não exigido) e br_ms_sih grava
+      por extenso ('Parda'); empilhar SIA com SIM pelo código troca parda por
+      amarela sem erro (dicionários conferidos em 2026-10-05). Fora da saúde,
+      br_me_rais usa
       1=indígena/2=branca/3=?/4=preta (ordem própria), e br_inep_saeb usa
       letras (A-F) em vez de número em alguns anos. Sempre decodificar via
       `{dataset}.dicionario WHERE nome_coluna='raca_cor'` daquela tabela.
     seen_in: 11+ datasets (br_me_rais, br_me_caged, br_ms_sim, br_ms_sinasc,
       br_inep_saeb, br_inep_censo_escolar, br_mec_prouni, br_ibge_pof,
-      br_ibge_pnad, br_ms_sisvan, br_ms_vacinacao_covid19)
+      br_ibge_pnad, br_ms_sisvan, br_ms_sia, br_ms_sih, br_ms_vacinacao_covid19)
   estado_civil:
     reason: mesmo conceito, código difere por fonte — br_ms_sim, br_inep_saeb,
       br_inep_enem e br_tse_eleicoes não concordam nem na ordem nem no número
@@ -282,6 +292,8 @@ concept_aliases:
   # sob outro nome (a ponte com a expressão de conversão está em `bridges`).
   # Município por NOME (rntrc, ciot, assentamentos) fica de fora: não é o mesmo
   # valor, só junta por strip_accents + UF.
+  br_funai_terras_indigenas.poligonos:
+    uf_sigla: sigla_uf
   br_aneel_dadosabertos.siga_empreendimentos_geracao:
     SigUFPrincipal: sigla_uf
   br_aneel_dadosabertos.empreendimento_geracao_distribuida:
@@ -308,6 +320,12 @@ concept_aliases:
     sigla_uf_arquivo: sigla_uf
   br_incra_acervo.snci_parcelas:
     sigla_uf_arquivo: sigla_uf
+  # CAT do INSS (2026-11-20): CNPJ casa com br_me_cnpj.estabelecimentos em 165 de 173 (amostra 2025);
+  # antes de 2023-11 a coluna pode trazer CEI (não é CNPJ). Município: 100% casa com o diretório.
+  br_inss_cat.comunicacao:
+    cnpj_cei_empregador: cnpj
+    id_municipio_6_empregador: id_municipio_6
+    id_municipio_6_segurado: id_municipio_6
 
 concepts:
   id_municipio:
@@ -382,7 +400,7 @@ concepts:
       \      FROM br_bd_diretorios_brasil.municipio\n             WHERE id_municipio_rf IS NOT NULL)\n\
       SELECT m.nome, m.sigla_uf, count(*) AS estabelecimentos\nFROM br_me_cnpj.estabelecimentos e\nJOIN\
       \ mun m ON e.id_municipio_rf = m.id_municipio_rf\nWHERE e.ano = 2025 AND e.mes = 9      -- one snapshot,\
-      \ see the cnpj section\n  AND e.situacao_cadastral = '02'\nGROUP BY 1, 2\nORDER BY 3 DESC\nLIMIT\
+      \ see the cnpj section\n  AND e.situacao_cadastral = '2'\nGROUP BY 1, 2\nORDER BY 3 DESC\nLIMIT\
       \ 20"
   id_municipio_bcb:
     category: municipio
@@ -393,20 +411,32 @@ concepts:
     - No table in the mirror currently keys on it; it is a crosswalk column, not a join surface.
   codigo_municipio_siafi:
     category: municipio
-    description: SIAFI municipality code (4 digits), used by the CGU social-benefit extracts (Garantia-Safra,
-      Pé-de-Meia, Seguro Defeso).
-    canonical_table: — none in the mirror
+    description: SIAFI municipality code (4 digits, text with leading zero), used by the CGU social-benefit
+      extracts (Garantia-Safra, Pé-de-Meia, Seguro Defeso, Novo Bolsa Família, Transferências). It is the **same code**
+      as the Receita Federal one, so it joins the directory through `id_municipio_rf` — no name matching.
+    canonical_table: br_bd_diretorios_brasil.municipio.id_municipio_rf
     notes:
-    - '**There is no SIAFI column in the directory.** Join those datasets by name + UF instead; the CGU
-      files carry `nome_municipio` and `uf` next to the SIAFI code.'
-    - 'Verified: `upper(strip_accents(nome_municipio))` + `uf` against the directory matches 2.642 name/UF
-      pairs of Garantia-Safra.'
-    example_sql: "-- br_cgu_garantia_safra has no view: read the parquet directly (gotcha 5),\nWITH mun\
-      \ AS (SELECT DISTINCT id_municipio, nome, sigla_uf\n             FROM br_bd_diretorios_brasil.municipio)\n\
-      -- and its valor_parcela is VARCHAR with a comma decimal separator ('135,00')\nSELECT m.id_municipio,\
-      \ m.nome,\n       sum(CAST(replace(g.valor_parcela, ',', '.') AS DOUBLE)) AS total\nFROM read_parquet('~/rodado/br_cgu_garantia_safra/garantia_safra/*.parquet')\
-      \ g\nJOIN mun m ON upper(strip_accents(g.nome_municipio)) = upper(strip_accents(m.nome))\n     \
-      \     AND g.uf = m.sigla_uf\nGROUP BY 1, 2"
+    - 'Join as an integer: `try_cast(codigo_municipio_siafi AS INTEGER) = m.id_municipio_rf`. The SIAFI
+      side carries a leading zero (`0512`) and the directory side does not, so a text join silently loses
+      about 17% of the municipalities (Garantia-Safra: 1.106 of 1.327 as text, 1.327 as integer).'
+    - 'Verified 2026-11-04 (earlier versions of this entry said there was no crosswalk; that was wrong):
+      Seguro Defeso 2024, 3.240 of 3.240 codes match, UF equal in 3.240, name equal in 3.229; Pé-de-Meia
+      (pagamento in 2025), 5.562 of 5.562 codes, UF 5.562, name 5.547; Novo Bolsa Família (mes_competencia
+      202403), 5.570 of 5.570 codes, UF 5.570, name 5.554. CGU Transferências (jun/2024), 5.569 of 5.569 codes as integer, 4.571 as text. In all three the matched total equals the
+      table total (Seguro Defeso R$ 5,89 bi, Pé-de-Meia R$ 10,63 bi, Bolsa Família R$ 13,40 bi). The
+      name mismatches are spelling (accents, apostrophes), exactly what a name + UF join would lose.'
+    - 'Garantia-Safra: 1.327 of 1.327 codes as integer (2026-10-21, see gotchas/br_cgu_garantia_safra.yml).'
+    - Filter one month (or one year) before aggregating Bolsa Família and Pé-de-Meia — hundreds of millions
+      of rows — and aggregate on `pagamento`, not on the view.
+    example_sql: |-
+      WITH mun AS (SELECT DISTINCT id_municipio_rf, id_municipio, nome, sigla_uf
+                   FROM br_bd_diretorios_brasil.municipio
+                   WHERE id_municipio_rf IS NOT NULL)
+      SELECT m.id_municipio, m.nome, sum(p.valor_parcela) AS total
+      FROM br_cgu_seguro_defeso.pagamento p
+      JOIN mun m ON try_cast(p.codigo_municipio_siafi AS INTEGER) = m.id_municipio_rf
+      WHERE p.mes_referencia LIKE '2024%'
+      GROUP BY 1, 2
   municipio:
     category: municipio
     description: Municipality *name* (not a code), under the shortest possible name. Six datasets use
@@ -541,7 +571,7 @@ concepts:
       ''[^0-9]'', '''', ''g'')`.'
     example_sql: "SELECT c.nome_municipio, c.sigla_uf, count(*) AS empresas\nFROM br_me_cnpj.estabelecimentos\
       \ e\nJOIN br_bd_diretorios_brasil.cep c ON e.cep = c.cep\nWHERE e.ano = 2025 AND e.mes = 9     \
-      \ -- one snapshot, see the cnpj section\n  AND e.situacao_cadastral = '02'\nGROUP BY 1, 2\nORDER\
+      \ -- one snapshot, see the cnpj section\n  AND e.situacao_cadastral = '2'\nGROUP BY 1, 2\nORDER\
       \ BY 3 DESC\nLIMIT 20"
   id_pais:
     category: geo
@@ -832,6 +862,28 @@ concepts:
       empresa inidônea ao texto do acórdão. Nenhuma das duas pontas tem CNPJ em comum com a outra além
       do próprio inidôneo — o texto do TCU quase nunca cita CNPJ (2 de 36.499 sumários).
     canonical_table: br_tcu_dadosabertos.dados
+  ceg:
+    category: governo
+    description: CEG, o código do empreendimento de geração de energia na ANEEL (`UHE.PH.SE.027053-9.1`).
+      Liga o cadastro de usinas da ANEEL (`CodCEG`) às usinas que o ONS despacha (`ceg`).
+    canonical_table: br_aneel_dadosabertos.siga_empreendimentos_geracao
+    notes:
+    - 'O ONS grava o último segmento com dois dígitos (`.01`) e a ANEEL com um (`.1`): tire o zero à esquerda
+      antes de juntar. Nas tabelas de restrição e geração horária do ONS o `ceg` vem como `-` para conjunto
+      de usinas e para MMGD; ali só existe `id_estado`.'
+  numero_controle_pncp:
+    category: governo
+    description: Número de controle da contratação no PNCP (`00394502000144-1-000001/2021`). Liga o espelho
+      federal de compras (MGI) ao espelho completo do PNCP.
+    canonical_table: br_mgi_pncp.contratacao
+  ticker:
+    category: empresa
+    description: Código de negociação na B3 (`PETR4`). A B3 não traz CNPJ; o elo com a empresa é o formulário
+      de referência da CVM, que lista o ticker de cada valor mobiliário da companhia.
+    canonical_table: br_cvm_cia_aberta.fca_valor_mobiliario
+    notes:
+    - 'Use `upper(trim(Codigo_Negociacao))`: há tickers em minúsculas e, em 281 de 7.025 linhas de ações e units,
+      códigos que não são ticker (`000000`, `4030`, `25585`). Ficam sem par BPAC11, CSNA3 e CMIN3.'
   sigla_partido:
     category: politica
     description: Party abbreviation. The join between electoral results, party affiliation and Câmara
@@ -840,6 +892,13 @@ concepts:
     notes:
     - Parties rename and merge (PMDB→MDB, PSDC→DC). Compare within a single election year, or map through
       `br_camara_dados_abertos.sigla_partido`.
+  sequencial_candidato:
+    category: politica
+    description: Sequencial do candidato no TSE (texto). Junta uma candidatura às redes sociais, bens,
+      receitas e despesas da mesma eleição. Não é único sozinho; a chave é (ano, sigla_uf, sequencial).
+    canonical_table: br_tse_eleicoes.candidatos
+    notes:
+    - Repete entre UFs e eleições; sempre junte com ano e sigla_uf.
   id_deputado:
     category: politica
     description: Câmara dos Deputados member ID. Joins the member to expenses, votes, committees and parliamentary
@@ -857,6 +916,39 @@ concepts:
     category: classificacao
     description: CNAE 1.0 activity code — the pre-2007 vintage, still used by older RAIS files.
     canonical_table: br_bd_diretorios_brasil.cnae_1
+  id_imovel_car:
+    category: geo
+    description: 'Código do imóvel no CAR (`UF-IBGE7-HASH32`, 43 caracteres com hífens). É a única
+      malha de imóveis rurais do espelho: o polígono está em `br_sfb_sicar.area_imovel.geometria`.'
+    canonical_table: br_sfb_sicar.area_imovel
+    notes:
+    - '`area_imovel` tem 10 fotos mensais: fixe `data_extracao` (2025-10-15: 8.195.400 linhas para
+      8.186.157 ids; o id repete em 9.243 casos).'
+    - '`br_bcb_sicor.recurso_publico_propriedade.id_car` é o mesmo código **sem os hífens** (41
+      caracteres): junte por `replace(id_imovel, ''-'', '''') = id_car`. Preenchido em 95–99% das
+      linhas desde 2019 e em 3% em 2018; antes, vazio.'
+    - Uma operação do SICOR tem em média 1,65 CARs (31% têm mais de um). Juntar por `id_car` e somar
+      R$ multiplica o valor; reparta por operação.
+    - 'Os polígonos do CAR se sobrepõem: numa amostra de 2.034 imóveis ativos, 60% sobrepõem outro
+      CAR em mais de 1% da área e 12% estão inteiros dentro de outro. Cruzamento espacial precisa
+      de "maior sobreposição vence" ou de deduplicar pelo outro lado.'
+  codigo_imovel_sncr:
+    category: geo
+    description: 'Código do imóvel no SNCR/INCRA (13 dígitos). Liga SIGEF, SNCI, CAFIR e SICOR, mas
+      não o CAR.'
+    canonical_table: br_rf_cafir.imoveis_rurais
+    notes:
+    - 'No CAFIR os nomes estão trocados: o código INCRA de 13 dígitos está em
+      `id_imovel_receita_federal`, e o NIRF/CIB de 8 dígitos em `id_imovel_incra`.'
+    - '`sigef_parcelas.codigo_imo` e `snci_parcelas.cod_imovel` são esse código (13 dígitos, 99,3%
+      das parcelas do SIGEF).'
+  nirf:
+    category: geo
+    description: 'NIRF (CIB), o número do imóvel rural na Receita Federal, 8 dígitos. Liga o CAFIR
+      ao `id_cib` do SICOR.'
+    canonical_table: br_rf_cafir.imoveis_rurais
+    notes:
+    - 'No CAFIR está em `id_imovel_incra` (nome trocado com `id_imovel_receita_federal`).'
 # `expr` é o que sai renderizado no markdown, para leitura humana.
 # `join_expr` é a mesma coisa para a máquina: {s} e {d} são os aliases das duas
 # pontas, e resolve_join substitui os dois. 35 das 54 pontes têm join_expr; as
@@ -864,6 +956,15 @@ concepts:
 # prefixo do SNIS) e continuam só descritas.
 bridges:
   municipio:
+  - table: br_mj_sinesp.municipio_mes
+    column: quantidade_vitimas (tipo_ocorrencia = 'morte_no_transito', abrangência PRF)
+    format: 'é o microdado da PRF agregado: mesmo número de mortos por município e ano que
+      `br_prf_acidentes.ocorrencia`. O SINESP atrasa no ano corrente (2026: 1.408 × 4.121)'
+    expr: s.id_municipio = p.id_municipio AND s.ano = p.ano
+    verified: '2023: 1.320 de 1.360 municípios com morte idênticos; anual 2015–2025 com diferença
+      máxima de 31 (5.596 × 5.627 em 2023) — 2026-10-15'
+    concept: id_municipio
+    join_expr: '{s}.id_municipio = {d}.id_municipio AND {s}.ano = {d}.ano'
   - table: br_ms_sipni_doses_historicas.doses_agregadas
     column: MUNIC
     format: 7-digit IBGE code. This table lives *inside* `basedosdados.duckdb`, not as parquet, so it
@@ -993,11 +1094,14 @@ bridges:
     expr: "upper(strip_accents(regexp_extract(municipio, '^(.*) \\(', 1))) = upper(strip_accents(m.nome))\n\
       \  AND regexp_extract(municipio, '\\(([A-Z]{2})\\)$', 1) = m.sigla_uf"
     verified: 11.096 of 11.142 directory rows
-  - table: br_cgu_garantia_safra / pe_de_meia / seguro_defeso
-    column: nome_municipio + uf (SIAFI code has no crosswalk)
-    format: upper-case name, unaccented
-    expr: upper(strip_accents(nome_municipio)) = upper(strip_accents(m.nome)) AND uf = m.sigla_uf
-    verified: 2.642 name/UF pairs
+  - table: br_cgu_garantia_safra / pe_de_meia / seguro_defeso / novo_bolsa_familia / transferencias
+    column: codigo_municipio_siafi (the SIAFI code is the Receita Federal code)
+    format: 4-digit text with leading zero ('0512'); the directory has it as a number
+    expr: try_cast(codigo_municipio_siafi AS INTEGER) = m.id_municipio_rf
+    verified: 'seguro_defeso 2024 3.240/3.240, pe_de_meia 2025 5.562/5.562, novo_bolsa_familia 202403
+      5.570/5.570, garantia_safra 1.327/1.327 (2026-11-04)'
+    concept: id_municipio_rf
+    join_expr: try_cast({s}.codigo_municipio_siafi AS INTEGER) = {d}.id_municipio_rf
   - table: br_comprasgov_sicaf.fornecedores
     column: nomeMunicipio + ufSigla
     format: mixed-case accented name
@@ -1179,6 +1283,15 @@ bridges:
     concept: id_municipio
     join_expr: '{s}.id_municipio = {d}.id_municipio'
   uf:
+  - table: br_senatran_estatisticas.uf_tipo
+    column: tipo_veiculo
+    description: 'mesmos números de br_senatran_frota.municipio_tipo somada por UF, mas com outro
+      rótulo de tipo ("caminhao trator" × caminhao_trator, "chassi plataforma" × chassi_plataf,
+      "trator esteira" × trator_estei, hífen × sublinhado) e sem a linha total'
+    expr: "CASE tipo_veiculo WHEN 'chassi plataforma' THEN 'chassi_plataf' WHEN 'trator esteira' THEN 'trator_estei' ELSE regexp_replace(tipo_veiculo,'[ -]','_','g') END = m.tipo_veiculo"
+    verified: '88.451 de 88.452 células ano×mês×UF×tipo idênticas, 2013–2025 (a única diferença:
+      TO, ago/2013, utilitário, 2.025 × 2.031) — 2026-10-15'
+    concept: sigla_uf
   - table: br_mj_consumidorgovbr.reclamacoes
     column: '"UF"'
     description: 2-letter code — direct join to `sigla_uf`
@@ -1324,6 +1437,12 @@ bridges:
     verified: 12.044 of 12.044 Brazil-destination rows parsed (12.944
       total rows, 900 international) — found answering tema 51, T51-2,
       2026-08-25
+  - table: br_funai_terras_indigenas.poligonos
+    column: uf_sigla
+    description: 2-letter code — UF da terra; 18 de 665 terras cruzam divisa e trazem a lista ('AM,RR'), que não casa
+    verified: 647 de 665 polígonos com uma UF só — 2026-11-17
+    concept: sigla_uf
+    join_expr: '{s}.uf_sigla = {d}.sigla_uf'
   - table: br_aneel_dadosabertos.siga_empreendimentos_geracao
     column: SigUFPrincipal
     description: 2-letter code — UF principal da usina (usina que cruza divisa tem outras UFs só em texto)
@@ -1379,6 +1498,43 @@ bridges:
     concept: sigla_uf
     join_expr: '{s}.sigla_uf_arquivo = {d}.sigla_uf'
   identity:
+  - table: br_tse_eleicoes.rede_social_candidato
+    column: sequencial_candidato
+    description: 'Sequencial do candidato (texto), com ano e sigla_uf. Em candidatos a coluna se chama
+      `sequencial`. Deduplique candidatos por (ano, sigla_uf, sequencial) antes: o mesmo
+      sequencial aparece em mais de uma linha'
+    expr: r.ano = c.ano AND r.sigla_uf = c.sigla_uf AND r.sequencial_candidato = c.sequencial
+    verified: 'casam com br_tse_eleicoes.candidatos: 2018 97,84%, 2020 99,50%, 2022 98,82%, 2024
+      99,56%, 2026 99,98% (63.240 de 63.251) — 2026-10-29'
+    concept: sequencial_candidato
+    join_expr: '{s}.ano = {d}.ano AND {s}.sigla_uf = {d}.sigla_uf AND {s}.sequencial_candidato = {d}.sequencial'
+  - table: br_mte_listasuja.empregadores / empregadores_historico
+    column: cnpj
+    description: 'CNPJ de 14 dígitos sem pontuação; `cnpj_basico` já vem separado. `cpf_cnpj` mistura
+      os dois e só `tipo_documento` separa'
+    expr: cnpj = e.cnpj
+    verified: '211 de 211 CNPJs distintos achados em br_me_cnpj.estabelecimentos; CNAE igual ao da RF
+      em 179 (185 na divisão) — 2026-10-15'
+    concept: cnpj
+    join_expr: '{s}.cnpj = {d}.cnpj'
+  - table: br_mte_listasuja.empregadores / empregadores_historico
+    column: cpf
+    description: 'CPF inteiro, 11 dígitos. Junta por igualdade com TSE (candidatos, filiação, receitas)
+      e SICOR. Contra fonte mascarada (MGI `***######**`, PGFN `XXX###.###XX`) a máscara sozinha
+      não identifica: exige nome igual'
+    expr: cpf = c.cpf
+    verified: 'exato: 46 em br_tse_eleicoes.candidatos, 113 na filiação, 124 no SICOR. Mascarado
+      contra br_mgi_compras_publicas.fornecedor: 72 só pela máscara, 6 com nome; contra
+      br_pgfn_dividaativa.divida: 312 com NOME_DEVEDOR exato — 2026-10-15'
+    concept: cpf
+    join_expr: '{s}.cpf = {d}.cpf'
+  - table: br_mgi_compras_publicas.pregao_item_oferta
+    column: cnpj_cpf_fornecedor
+    description: 'CNPJ com pontuação (`45.740.175/0001-73`); limpar antes de juntar'
+    expr: regexp_replace(cnpj_cpf_fornecedor, '[^0-9]', '', 'g') = e.cnpj
+    verified: 'casou 5 empresas da Lista Suja (34 ofertas) só depois da limpeza — 2026-10-15'
+    concept: cnpj
+    join_expr: "regexp_replace({s}.cnpj_cpf_fornecedor, '[^0-9]', '', 'g') = {d}.cnpj"
   - table: br_ms_sih.aihs_reduzidas
     column: cnpj_estabelecimento / cnpj_mantenedora
     description: 'CNPJ de 14 dígitos, mas **37.115.348 linhas (18,5%) chegam com 13** —
@@ -1398,8 +1554,8 @@ bridges:
     column: cpf_cnpj
     description: '**a coluna mistura CPF e CNPJ e só `tipo_pessoa` separa os dois.**
       Com `tipo_pessoa=''3''` são 14 dígitos de CNPJ; com `tipo_pessoa=''1''` são
-      11 dígitos de CPF alinhados à direita num campo de 14 (`00087978997120` é o
-      CPF ***.789.971-**). Juntar sem filtrar `tipo_pessoa` joga 22,8M linhas de
+      11 dígitos de CPF alinhados à direita num campo de 14 (`00012345678909` é o
+      CPF 12345678909). Juntar sem filtrar `tipo_pessoa` joga 22,8M linhas de
       pessoa física contra a base de CNPJ. Um terço das linhas de PJ traz
       `cpf_cnpj` vazio e identifica o estabelecimento só por `cnpj_mantenedora`'
     expr: CASE WHEN tipo_pessoa = '3' AND length(cpf_cnpj) = 14 THEN cpf_cnpj END = e.cnpj
@@ -1455,7 +1611,7 @@ bridges:
       for individual suppliers.
     concept: cnpj
     join_expr: '{s}.cnpj = {d}.cnpj'
-    verified: 57 of 93 br_tcu_inidoneos.empresas CNPJs found registered in SICAF,
+    verified: 57 of 93 br_tcu_inidoneos.empresas CNPJs (snapshot de 2026-08; hoje 115) found registered in SICAF,
       12 still habilitadoLicitar=true — found answering
       tasks/respostas_pendentes.md T45-1, 2026-08-25
   - table: br_bcb_penalidades.penalidades
@@ -1475,6 +1631,24 @@ bridges:
     verified: 8 of 41.106 br_cvm_fundos.fundos CNPJs have federal dívida ativa,
       R$121,6 milhões total — found answering tasks/respostas_pendentes.md
       T45-2, 2026-08-25
+  - table: br_cvm_cia_aberta.cadastro / dfp_documentos / itr_documentos
+    column: '"CNPJ_CIA"'
+    description: 'pontuado (`00.000.000/0001-91`). DFP, ITR, IPE e o cadastro chamam de `CNPJ_CIA`;
+      FRE, FCA, VLMO e CGVN chamam de `CNPJ_Companhia`. Entre tabelas da CVM, junte por `CD_CVM`
+      ou pelo CNPJ pontuado como está.'
+    concept: cnpj
+    join_expr: regexp_replace({s}."CNPJ_CIA", '[^0-9]', '', 'g') = {d}.cnpj
+    verified: 2.515 de 2.531 CNPJs distintos de `cadastro` casam com a matriz em
+      `br_me_cnpj.estabelecimentos` no retrato mais recente (2026-10-10)
+  - table: br_ans_operadoras.operadoras_ativas / operadoras_canceladas
+    column: '"CNPJ"'
+    description: 14 dígitos sem pontuação — direto. Em `penalidades` a mesma coluna vem pontuada.
+      As demais tabelas do dataset não têm CNPJ, só o registro ANS da operadora.
+    concept: cnpj
+    join_expr: '{s}."CNPJ" = {d}.cnpj'
+    verified: 1.105 linhas em ativas e 3.078 em canceladas, todas com 14 dígitos; 2.296 de
+      2.635 CNPJs de `penalidades` (depois de tirar a pontuação) casam com esse cadastro
+      (2026-10-10)
   - table: br_tcu_inidoneos.empresas / resp_contas_julgadas_irregulares
     column: '"CPF_CNPJ"'
     description: 'mixed: some rows punctuated, some bare. Normalize with `lpad(regexp_replace(x, ''[^0-9]'',
@@ -1491,7 +1665,7 @@ bridges:
     description: 'as duas tabelas de pessoa física do dataset **não** têm
       `CPF_CNPJ` — a coluna se chama `CPF`, e um join escrito com o nome do
       wildcard antigo quebra com erro de coluna inexistente. O CPF vem
-      completo e pontuado (`***.099.802-**`), sem máscara: o TCU é uma das
+      completo e pontuado (`123.456.789-09`), sem máscara: o TCU é uma das
       poucas fontes públicas que publica o CPF inteiro. Normalize com
       `regexp_replace(x, ''[^0-9]'', '''', ''g'')` para 11 dígitos.'
     concept: cpf
@@ -1509,7 +1683,7 @@ bridges:
     description: 'stored as BIGINT, leading zeros lost: `lpad(CAST(cnpj AS VARCHAR), 14, ''0'')`.'
     concept: cnpj
     join_expr: lpad(CAST({s}.cnpj AS VARCHAR), 14, '0') = {d}.cnpj
-    verified: only 1 of 84 br_tcu_inidoneos CNPJs appears as a corporate
+    verified: only 1 of 84 br_tcu_inidoneos CNPJs (snapshot de 2026-08; hoje 115) appears as a corporate
       shareholder here (C R Almeida S/A, sócia consorciada em 13 consórcios de
       obras) — found answering tasks/respostas_pendentes.md T45-4, 2026-08-25
   - table: br_cvm_administradores_carteira.pessoa_juridica
@@ -1530,7 +1704,7 @@ bridges:
       every "nan" row false-matches nothing (harmless) but wastes the scan.
     concept: cnpj
     join_expr: '{s}.id_responsavel = {d}.cnpj'
-    verified: 8 of 84 br_tcu_inidoneos CNPJs (14-digit format) are
+    verified: 8 of 84 br_tcu_inidoneos CNPJs (snapshot de 2026-08; hoje 115) (14-digit format) are
       responsável for a combined 8.535 obra registrations, 7.633 still
       `situacao = 'Ativa'` — includes C R Almeida S/A, the same company
       found in the br_brasilio_holdings entry above — found answering
@@ -1637,6 +1811,46 @@ bridges:
     verified: 554 dos 647 deputados da legislatura 57 casam um candidato de 2022 (565 pares — homônimos existem, desempate por UF via `proposicao_autor.sigla_uf_autor`) — 2026-09-27
     concept: nome_urna
     join_expr: upper(strip_accents(trim({s}.nome))) = upper(strip_accents(trim({d}.nome_urna)))
+  - table: br_ons_dados_abertos.capacidade_geracao / usina_conjunto / geracao_usina_2_ho
+    column: ceg
+    description: 'CEG das usinas do ONS contra `CodCEG` do SIGA da ANEEL, depois de tirar o zero à esquerda do último segmento (`.01` vira `.1`). Itaipu aparece com 14.000 MW no ONS e 7.000 MW na ANEEL (a parte brasileira): é a única diferença material de potência hidrelétrica'
+    expr: regexp_replace(s.ceg, '\.0*([0-9]+)$', '.\1') = a.CodCEG
+    verified: '1.946 de 1.972 CEG do ONS (98,7%) em br_aneel_dadosabertos.siga_empreendimentos_geracao; eólica 1.052/1.052 (33,62 × 33,63 GW), solar 553/553 (21,59 × 21,59), PCH 24/24, nuclear 2/2, hidrelétrica 156/156 (109,15 × 102,15 GW; 95,15 × 95,15 sem Itaipu) — 2026-11-04'
+    concept: ceg
+    join_expr: regexp_replace({s}.ceg, '\.0*([0-9]+)$', '.\1') = {d}.CodCEG
+  - table: br_mgi_compras_publicas.contratacao
+    column: numero_controle_pncp
+    description: 'igual a `br_mgi_pncp.contratacao.numeroControlePNCP`. O MGI é o subconjunto federal (SISG) em 1.001.583 linhas; o PNCP tem 4.250.794. O valor homologado vem igual nas duas e é impossível em ambas (registros de trilhões)'
+    expr: s.numero_controle_pncp = p.numeroControlePNCP
+    verified: '998.538 de 1.001.583 (99,7%) casam; valor homologado igual em 851.032 de 852.713 com valor nos dois lados (99,8%) — 2026-11-04'
+    concept: numero_controle_pncp
+    join_expr: '{s}.numero_controle_pncp = {d}.numeroControlePNCP'
+  - table: br_b3_cotacoes.cotacoes
+    column: ticker
+    description: 'ticker da B3 contra o código de negociação do formulário de referência da CVM; a ponte vale para ação à vista (BDI 02, mercado 010). O BDI 02 também traz ETF (IBOV11, R$ 133 bi em 2024), que não tem companhia'
+    expr: s.ticker = upper(trim(f.Codigo_Negociacao))
+    verified: '2024: 411 de 444 tickers (92,6%), 94,7% do volume, 309 CNPJs; 295 deles com DFP 2024 — 2026-11-04'
+    concept: ticker
+    join_expr: '{s}.ticker = upper(trim({d}.Codigo_Negociacao))'
+  - table: world_wb_mides.pagamento
+    column: documento_credor
+    description: >-
+      CNPJ/CPF do credor sem zeros à esquerda (CNPJs de 13 dígitos aparecem; CPF tem 11). Placeholders além dos três sentinelas de column_codes - um dígito (`0`, `1`…) em 6,2% das linhas de MG 2025 (686.845 de 11,0 mi). Junta com a lpad - `lpad(documento_credor,14,'0')` - mas dá igualdade só entre CNPJs; um CPF com lpad nunca casa com CNPJ.
+    expr: lpad(documento_credor, 14, '0') = e.cnpj
+    concept: cnpj
+    join_expr: lpad({s}.documento_credor, 14, '0') = {d}.cnpj
+    verified: >-
+      18 dos 115 CNPJs de br_tcu_inidoneos.empresas têm pagamento no MIDES 2018–2024 (89 municípios, R$ 194 mi); 3 dentro da janela de vigência em MG/PR 2025–26 (17 pagamentos, R$ 4,07 mi) — found answering H29, 2026-11-04
+
+  - table: br_pncp.contratos
+    column: niFornecedor
+    description: >-
+      CNPJ do fornecedor, com 14 dígitos quando tipoPessoa='PJ' (2.105.929 de 2.107.655 em 2025), mas `tipoPessoa` NÃO é confiável - 1.726 PJ têm 11 dígitos (CPF) e 642 PF têm 14. Classifique por `length(niFornecedor)`, não por tipoPessoa. Deduplicar por numeroControlePNCP antes de contar (gotcha contrato_repetido).
+    expr: lpad(niFornecedor, 14, '0') = e.cnpj
+    concept: cnpj
+    join_expr: lpad({s}.niFornecedor, 14, '0') = {d}.cnpj
+    verified: >-
+      21 dos 115 CNPJs inidôneos do TCU têm algum contrato no PNCP, 7 com contrato municipal assinado dentro da vigência da sanção (10 contratos, R$ 4,52 mi) — found answering H29, 2026-11-04
   estacao:
   - table: br_inmet_bdmep.microdados
     column: id_estacao
@@ -1654,6 +1868,51 @@ bridges:
     verified: hub — 2026-09-24
     concept: id_estacao
     join_expr: '{s}.id_estacao = {d}.id_estacao'
+  imovel:
+  - table: br_bcb_sicor.recurso_publico_propriedade
+    column: id_car
+    format: código do CAR sem os hífens (41 caracteres, `PR41209038912555E66A2493FB164644B0EEC9518`).
+      Vazio antes de 2018. Uma operação traz vários CARs (média 1,65); para somar R$ por imóvel,
+      reparta o valor da operação entre eles
+    expr: replace(c.id_imovel, '-', '') = p.id_car
+    verified: 'casa com a foto 2025-10-15 do CAR em 100,0% das linhas com id_car de 2019 a 2024
+      (99,4% em 2025, 90% em 2018); o centroide da gleba 2023/24 cai no polígono desse CAR em 2.754
+      de 3.016 glebas (91%, cota otimista: a gleba pode cair em mais de um CAR) — 2026-10-25 (chao)'
+    concept: id_imovel_car
+    join_expr: replace({d}.id_imovel, '-', '') = {s}.id_car
+  - table: br_incra_acervo.sigef_parcelas
+    column: codigo_imo
+    format: código SNCR de 13 dígitos (99,3% das parcelas). Casa com o CAFIR pela coluna de nome
+      trocado, `id_imovel_receita_federal`
+    expr: s.codigo_imo = f.id_imovel_receita_federal
+    verified: '704.130 de 997.105 códigos distintos (71%) contra a foto 2025-09-02 do CAFIR —
+      2026-10-25 (chao)'
+    concept: codigo_imovel_sncr
+    join_expr: '{s}.codigo_imo = {d}.id_imovel_receita_federal'
+  - table: br_incra_acervo.snci_parcelas
+    column: cod_imovel
+    format: código SNCR de 13 dígitos, como o `codigo_imo` do SIGEF
+    expr: s.cod_imovel = f.id_imovel_receita_federal
+    verified: '37.797 de 49.535 códigos distintos (76%) contra a foto 2025-09-02 do CAFIR —
+      2026-10-25 (chao)'
+    concept: codigo_imovel_sncr
+    join_expr: '{s}.cod_imovel = {d}.id_imovel_receita_federal'
+  - table: br_bcb_sicor.recurso_publico_propriedade
+    column: id_sncr
+    format: código SNCR de 13 dígitos
+    expr: p.id_sncr = f.id_imovel_receita_federal
+    verified: '309.912 de 445.805 distintos (70%) no CAFIR e 102.384 (23%) no SIGEF —
+      2026-10-25 (chao)'
+    concept: codigo_imovel_sncr
+    join_expr: '{s}.id_sncr = {d}.id_imovel_receita_federal'
+  - table: br_bcb_sicor.recurso_publico_propriedade
+    column: id_cib
+    format: NIRF/CIB de 8 dígitos; 694 mil linhas trazem `000000000` (9 dígitos), que é vazio.
+      No CAFIR o NIRF está na coluna de nome trocado, `id_imovel_incra`
+    expr: p.id_cib = f.id_imovel_incra
+    verified: '379.751 de 586.632 distintos (65%) no CAFIR — 2026-10-25 (chao)'
+    concept: nirf
+    join_expr: '{s}.id_cib = {d}.id_imovel_incra'
   pais:
   - table: br_me_comex_stat.municipio_exportacao / municipio_importacao / ncm_exportacao / ncm_importacao
     column: sigla_pais_iso3

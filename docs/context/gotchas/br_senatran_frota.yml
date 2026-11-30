@@ -11,10 +11,10 @@ gotchas:
     tabelas: [municipio_tipo]
     colunas: [ano, mes, quantidade]
     severidade: silencioso
-    verificado: "12 meses por ano 2013–2025, 8 em 2026; dez/2022 119,2 mi → dez/2023 119,2 mi na linha total (estoque) — medido 2026-10-15"
+    verificado: "12 meses por ano 2013–2025, 10 em 2026; dez/2022 115,1 mi → dez/2023 119,2 mi na linha total (estoque) — medido 2026-11-30"
   - id: municipio_nao_informado
     resumo: "Há linhas sem id_municipio ('MUNICIPIO NAO INFORMADO'); são residuais, mas caem fora de qualquer join municipal."
     tabelas: [municipio_tipo]
     colunas: [id_municipio, municipio]
     severidade: aviso
-    verificado: "264 a 528 linhas por ano; dez/2023, total: 2 veículos em SP — medido 2026-10-15"
+    verificado: "220 a 528 linhas por ano; dez/2023, total: 2 veículos em SP — medido 2026-11-30"

@@ -21,6 +21,11 @@
  * O que é refeito e como:
  *  - schema local (`docs/context/rodado-schema.json`): copiado do checkout
  *    principal, que o regera a cada dataset novo (skill `dataset-novo`, passo 3);
+ *  - camada semântica (gotchas, métricas, pontes, códigos): copiada do checkout
+ *    principal, só o que o harness lê e só o que está no git de lá (nunca
+ *    `privado/`). Arquivo que só existe aqui fica; YAML/JSON que não abre não
+ *    entra. Medido em 2026-11-30 nas 55 golden: 52 com as 82 gotchas, 54 com as
+ *    do main — uma rodada, dentro do ruído, sem piora;
  *  - `catalogo.json`: refeito inteiro (uma consulta) se alguma tabela entrou,
  *    saiu ou mudou — avisa se o `catalog.parquet` do beelink é mais velho que a
  *    tabela mais nova, porque aí o próprio catálogo de origem está atrasado;
@@ -34,7 +39,9 @@
  * As impressões ficam em `dados/digitais.json`. Os gabaritos têm a sua própria
  * conferência (`gabaritos.ts`), que usa `digitais()` daqui.
  */
-import { existsSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
+import { dirname } from "node:path";
+import { parse } from "yaml";
 import { ssh } from "./acerto.ts";
 
 const RAIZ = new URL("..", import.meta.url).pathname;
@@ -42,6 +49,34 @@ const ARQ = `${RAIZ}harness/dados/digitais.json`;
 const SCHEMA_LOCAL = `${RAIZ}docs/context/rodado-schema.json`;
 /** O checkout principal, onde `sync_mcp_schema.py` regera o schema. Sobrescrevível para teste. */
 const SCHEMA_MAIN = Bun.env.HARNESS_SCHEMA_MAIN ?? `${RAIZ}../../../docs/context/rodado-schema.json`;
+
+/** O checkout principal e o que se copia de lá: exatamente o que o harness lê de docs/context. */
+const MAIN = Bun.env.HARNESS_MAIN ?? `${RAIZ}../../..`;
+const CONTEXTO = ["gotchas", "metrics.yaml", "metrics.json", "bridges.yaml", "column_codes.yaml", "dicionario_coverage.json"];
+
+export interface Copia { difere: string[]; copiados: string[]; avisos: string[] }
+
+/** Só caminho versionado de docs/context, sem `privado/`, `..` nem nada fora da lista. */
+export const entraNaCopia = (f: string) =>
+  !f.split("/").includes("..") && CONTEXTO.some((c) => f === `docs/context/${c}` || (f.startsWith(`docs/context/${c}/`) && f.endsWith(".yml")));
+
+/** Copia a camada semântica de `main` para `raiz`. Não apaga nada em `raiz`. */
+export function copiaContexto(main: string, raiz: string, regera = true): Copia {
+  const r: Copia = { difere: [], copiados: [], avisos: [] };
+  const git = Bun.spawnSync(["git", "-C", main, "ls-files", "-z", "docs/context"]);
+  if (git.exitCode !== 0) { r.avisos.push(`sem o checkout principal em ${main} — docs/context não conferido`); return r; }
+  for (const f of git.stdout.toString().split("\0").filter(entraNaCopia)) {
+    const de = `${main}/${f}`, para = `${raiz}/${f}`;
+    if (!existsSync(de)) continue;
+    const novo = readFileSync(de, "utf8");
+    if (existsSync(para) && readFileSync(para, "utf8") === novo) continue;
+    r.difere.push(f);
+    try { f.endsWith(".json") ? JSON.parse(novo) : parse(novo); }
+    catch (e) { r.avisos.push(`${f} do main não abre (${String(e).split("\n")[0]!.slice(0, 80)}) — mantido o daqui`); continue; }
+    if (regera) { mkdirSync(dirname(para), { recursive: true }); writeFileSync(para, novo); r.copiados.push(f); }
+  }
+  return r;
+}
 
 export type Digitais = Record<string, string>;
 
@@ -97,6 +132,11 @@ export async function confere(regera = true): Promise<Relato> {
       if (regera) { copyFileSync(SCHEMA_MAIN, SCHEMA_LOCAL); r.feito.push("schema copiado do checkout principal"); }
     }
   } else r.avisos.push(`sem o schema do checkout principal em ${SCHEMA_MAIN} — schema local não conferido`);
+
+  const ctx = copiaContexto(MAIN, RAIZ.replace(/\/$/, ""), regera);
+  if (ctx.difere.length) r.velho.push(`docs/context: ${ctx.difere.length} arquivo(s) diferem do checkout principal`);
+  if (ctx.copiados.length) r.feito.push(`docs/context: ${ctx.copiados.length} arquivo(s) copiados do checkout principal`);
+  r.avisos.push(...ctx.avisos);
 
   const agora = await digitais();
   if (!agora) { r.avisos.push("beelink inalcançável — caches não conferidos"); return r; }

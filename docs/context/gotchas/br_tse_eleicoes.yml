@@ -3,20 +3,21 @@ gotchas:
   - id: receitas_2026_parciais
     resumo: "As receitas de 2026 são do ciclo em aberto: relatórios de 72 h e parciais, sem as prestações finais. Não compare total com 2022 como se fosse fechado."
     detalhe: >
-      Carregadas do CDN do TSE por scripts/scrap/tse_receitas_2026.py, que
-      substitui o arquivo a cada rodada. Os campos *_orig (doador originário)
-      ficam nulos, como em 2022. sequencial_receita se repete quando uma doação
-      estimável é rateada entre itens — não deduplique por ele.
+      Desde o sync de 2026-10-09 o 2026 vem do espelho da Base dos Dados (antes,
+      de scripts/scrap/tse_receitas_2026.py). Na origem (Base dos Dados), titulo_eleitoral_candidato e
+      os campos *_orig ficam nulos em 2026; quem pagou na origem está em
+      receitas_candidato_doador_originario. sequencial_receita se repete quando
+      uma doação estimável é rateada entre itens — não deduplique por ele.
     tabelas: [receitas_candidato]
-    colunas: [tipo_prestacao_contas, sequencial_receita]
+    colunas: [tipo_prestacao_contas, sequencial_receita, cpf_cnpj_doador_orig]
     severidade: silencioso
-    verificado: "ano=2026: 171.354 linhas, R$ 6,49 bi, 479 linhas 'final' — medido 2026-10-07"
+    verificado: "ano=2026: 189.666 linhas, R$ 6,73 bi, prestação até 2026-10-25, cpf_cnpj_doador_orig 0 preenchidos — medido 2026-10-25"
   - id: receitas_2026_data_futura
-    resumo: "66 receitas de 2026 têm data_receita depois da carga (até 29/11/2026). Erro do prestador, mantido como veio."
+    resumo: "Receitas de 2026 com data_receita depois da carga (30 em 2026-10-28, até 23/12/2026). Erro do prestador, mantido como veio."
     tabelas: [receitas_candidato]
     colunas: [data_receita]
     severidade: silencioso
-    verificado: "66 linhas com data_receita > 2026-10-07 na carga de 2026-10-07"
+    verificado: "30 linhas com data_receita > 2026-10-28 (máx. 2026-12-23) em 194.461 receitas de 2026, espelho da BD ressincronizado em 2026-10-28; eram 66 > 2026-10-07 na carga de 2026-10-07"
   - id: doacao_presidencial_2022_pix
     resumo: "Em 2022, a campanha de Bolsonaro tem 392 mil receitas (Pix de pessoa física) e a de Lula 533. Contar doações mede o canal, não o apoio."
     tabelas: [receitas_candidato]
@@ -49,3 +50,78 @@ gotchas:
     colunas: [id_eleicao, cargo, numero_candidato, numero_partido]
     severidade: silencioso
     verificado: "ano=2026, SP: 15.718.756 linhas = 15.718.756 chaves (município, zona, seção, cargo, número, turno); 6257 presidente / 6259 demais; aptos 34.122.892 (pres.) — medido 2026-10-15"
+  - id: doador_originario_1_n
+    resumo: "O doador originário é 1:N com a receita: uma transferência de partido se abre em centenas de pessoas físicas. Juntar com receitas_candidato por sequencial_receita e somar valor_receita da receita multiplica o dinheiro."
+    detalhe: >
+      Some valor_receita da própria tabela de doador originário (é a parte de
+      cada doador), nunca o da receita depois do join. A soma dos originários
+      bate com o valor da receita em 98% dos casos; em 116 receitas passa dele.
+      Linhas sem doador (SQ_RECEITA=-1 na fonte) foram descartadas na carga.
+      Carga de 2018 a 2026 (um arquivo por eleição); em 2026 todo doador
+      originário é pessoa física (tipo_doador_orig = 'F').
+    tabelas: [receitas_candidato_doador_originario, receitas_orgao_partidario_doador_originario, receitas_candidato]
+    colunas: [sequencial_receita, valor_receita]
+    severidade: silencioso
+    verificado: "candidatos: 285.201 linhas, 6.518 receitas, 6.518 casam com receitas_candidato 2026; soma igual em 6.398, maior em 116, menor em 4. Órgãos: 66.315 linhas, 697 receitas, 696 com soma igual — medido 2026-10-25"
+  - id: rede_social_url_crua
+    resumo: "rede_social_candidato.url vem como o candidato digitou: caixa alta em 2026, 'facebook' sem endereço, '@fulano', 'instagran'. Use plataforma para contar por rede, e lower() para comparar endereço."
+    detalhe: >
+      plataforma é classificação por padrão de texto feita na carga, não
+      validação de URL: 'outro' fica entre 3% e 15% por ano (sites próprios,
+      e-mails, texto solto). O mesmo endereço aparece em ordens diferentes no
+      mesmo candidato em ~1% das linhas. Para ligar a candidatos use ano +
+      sequencial_candidato + sigla_uf + id_eleicao (ver sequencial_nao_unico).
+    tabelas: [rede_social_candidato]
+    colunas: [url, plataforma, ordem]
+    severidade: silencioso
+    verificado: "851.922 linhas 2018-2026; 2026: 63.250, 8.473 'outro'; 2020: 317.548, 47.064 'outro'; casam com candidatos 98,5-100% por ano — medido 2026-10-25"
+  - id: orgao_partidario_2026_fundo_especial
+    resumo: "Em receitas_orgao_partidario 2026, R$ 4,95 bi dos R$ 6,12 bi são Fundo Especial recebido pelos diretórios nacionais (30 linhas). Ranking de receita por diretório mede o repasse do Tesouro, não a arrecadação."
+    tabelas: [receitas_orgao_partidario]
+    colunas: [fonte_receita, esfera_partidaria, valor_receita]
+    severidade: silencioso
+    verificado: "ano=2026: 15.735 linhas, R$ 6.119.205.440; esfera nacional + fundo especial = 30 linhas, R$ 4.951.779.737 — medido 2026-10-25"
+  - id: despesa_orgao_sequencial_repete
+    resumo: "Em despesas_contratadas_orgao_partidario, sequencial_despesa não é único: a mesma despesa se abre em uma linha por item (ex.: uma produção de vídeo em 7 linhas, uma por candidato). Some as linhas para o valor; não deduplique por sequencial_despesa."
+    detalhe: >
+      Somar as linhas bate com as despesas pagas (2018: R$ 2,58 bi contratado,
+      R$ 2,56 bi pago). A paga não traz partido nem fornecedor: junte com a
+      contratada por (ano, sequencial_despesa) — uma contratada pode ter várias
+      parcelas pagas (sequencial_parcelamento_despesa). Não existe na Base dos
+      Dados em ano nenhum; vem do CDN do TSE.
+    tabelas: [despesas_contratadas_orgao_partidario, despesas_pagas_orgao_partidario]
+    colunas: [sequencial_despesa, valor_despesa, valor_pagamento]
+    severidade: silencioso
+    verificado: "2018–2026: 1.096.000 linhas contratadas para 839.658 (ano, sequencial_despesa); 866.927 pagas, todas casam com uma contratada — medido 2026-10-25"
+  - id: aptos_mudam_entre_turnos_2026
+    resumo: "Em 2026 o número de aptos muda entre o 1º e o 2º turno em 3.726 municípios (o total nacional é igual): comparecimento de um turno para o outro tem denominador que se move."
+    detalhe: >
+      Provavelmente o voto em trânsito, pedido por turno. Ao comparar
+      comparecimento ou abstenção entre turnos num município, use os aptos do
+      próprio turno, nunca os do 1º para os dois. O 2º turno (presidente;
+      governador em AC, AM, DF, ES, RN e TO) entrou pela origem (Base dos Dados) em
+      2026-10-28 em todas as tabelas de resultado, por seção inclusive; os
+      arquivos provisórios 2026_t2_divulgacao.parquet (sistema de divulgação,
+      só município) saíram na mesma troca.
+    tabelas: [detalhes_votacao_municipio, detalhes_votacao_municipio_zona, detalhes_votacao_secao]
+    colunas: [aptos, comparecimento]
+    severidade: silencioso
+    verificado: "ano=2026, presidente, detalhes_votacao_municipio: aptos diferem entre turnos em 3.726 municípios (soma das diferenças absolutas 19.012, máximo 845), total 158.745.502 nos dois; soma das seções do 2º turno = município (Lula 64.256.232, Flávio 59.826.041, válidos 124.082.273, comparecimento 128.236.074) — medido 2026-10-28"
+  - id: local_secao_wkt_ate_2022
+    resumo: "local_secao traz a geocodificação das seções de 2008 a 2022 (sem 2024 nem 2026) e as 12 colunas de ponto são texto WKT 'POINT(lon lat)'. Para usar como geometria: ST_GeomFromText; para lat/lon: ST_Y/ST_X."
+    detalhe: >
+      Espelho da origem (Base dos Dados) (TABLE desde 2026-10-23). Cada coluna é um método de
+      geocodificação (tse_recente, escolas_inep, ibge_cnefe_*, google*, ...);
+      melhor_urbano e melhor_rural são a escolha da origem (Base dos Dados). id_municipio é o código IBGE de
+      7 dígitos (não o do TSE). Para 2024 e 2026 o ponto do local de votação está em
+      perfil_eleitorado_local_votacao (latitude/longitude do TSE).
+    tabelas: [local_secao]
+    colunas: [melhor_urbano, melhor_rural, tse_recente, ano, id_municipio]
+    severidade: silencioso
+    verificado: "3.521.777 linhas, ano 2008 a 2022 (8 anos pares), id_municipio sempre com 7 dígitos, 33.623 seções de 2022 sem melhor_urbano nem melhor_rural; valores como 'POINT(-67.0487751 -10.0730376)' — medido 2026-11-03"
+  - id: local_secao_chave_repetida
+    resumo: "Em local_secao, 1.474 chaves (ano, id_municipio, zona, secao) aparecem em mais de uma linha (1.789 excedentes, 721 idênticas); um join por seção duplica essas linhas."
+    tabelas: [local_secao]
+    colunas: [ano, id_municipio, zona, secao]
+    severidade: silencioso
+    verificado: "3.521.777 linhas, 3.519.988 chaves distintas, 721 linhas excedentes idênticas (SELECT DISTINCT *) — medido 2026-11-03, igual à origem (Base dos Dados)"

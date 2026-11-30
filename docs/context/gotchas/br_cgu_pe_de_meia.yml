@@ -13,3 +13,36 @@ gotchas:
     colunas: [cpf_responsavel, cpf_beneficiario]
     severidade: silencioso
     verificado: "cpf_responsavel 41.171.919 de 62.611.892; cpf_beneficiario 5.173.414 de 14.001.562 linhas completadas — medido 2026-10-07"
+  - id: agregue_pela_pagamento
+    resumo: "pe_de_meia é uma view (pagamento JOIN beneficiario JOIN responsavel). Soma, contagem e agrupamento sem nome/CPF/NIS vão direto na pagamento: pela view os dois joins custam ~19x mais."
+    detalhe: >
+      Desde 2026-10-22 a tabela é normalizada: beneficiario e responsavel
+      guardam NIS, CPF e nome com um id inteiro cada, e pagamento guarda o
+      mês, o incentivo e a etapa com beneficiario_id e responsavel_id no
+      lugar das seis colunas. A view pe_de_meia devolve as mesmas colunas de
+      antes, mas o DuckDB não elimina os joins mesmo quando a consulta não
+      usa a pessoa. count(DISTINCT beneficiario_id) na pagamento conta
+      trios (NIS, CPF, nome), não estudantes: o mesmo NIS pode ter mais de
+      um trio.
+    tabelas: [pe_de_meia, pagamento, beneficiario, responsavel]
+    colunas: [beneficiario_id, responsavel_id, valor_parcela]
+    severidade: aviso
+    verificado: "total por mês (26 meses, R$ 22,63 bi nos dois caminhos): 3,09 s pela view, 0,16 s na pagamento; 3.310.986 trios de beneficiário (2.892.736 NIS distintos) e 8.545.194 responsáveis para 86.125.204 pagamentos — medido 2026-10-26"
+  - id: beneficiario_sem_identificacao_concentra_pagamentos
+    resumo: "Um único beneficiario_id, sem NIS nem CPF e com nome mascarado, concentra 67,5 milhões das 86,1 milhões de parcelas (78%) e R$ 17,0 bi dos R$ 22,6 bi (75%). Não identifica um estudante (sem NIS e CPF, nome mascarado). Conte estudantes por NIS preenchido e exclua esse registro; não cite o id."
+    detalhe: >
+      Sem ele sobram 3.310.985 beneficiario_id e 2.892.735 NIS distintos
+      nas parcelas. count(DISTINCT beneficiario_id) e média por beneficiário
+      sem excluí-lo ficam sem sentido; o segundo maior beneficiario_id tem
+      27 parcelas.
+    tabelas: [pagamento, pe_de_meia, beneficiario]
+    colunas: [beneficiario_id, nis_beneficiario, valor_parcela]
+    severidade: silencioso
+    verificado: "86.125.204 parcelas e R$ 22.631.280.225: o maior beneficiario_id tem 67.484.961 parcelas (78,4%) e R$ 17.036.797.950 (75,3%), com NIS e CPF vazios e nome mascarado; o segundo maior tem 27 parcelas (R$ 5.650); 3.310.985 ids e 2.892.735 NIS sem ele — medido 2026-10-28"
+  - id: pagamento_sazonal_por_tipo
+    resumo: "Em pagamento, o valor mensal não é comparável entre meses: Conclusão e Enem saem em fevereiro (R$ 3,2 bi em 202502, 2,8 bi em 202602) e a Matrícula em março; a Frequência (tipo 02) paga R$ 0,45 a 0,81 bi por mês, exceto em fevereiro e março (R$ 26 mi e R$ 7 mi em 202502 e 202503) e em 202501 (R$ 107 mi)."
+    detalhe: "Compare o mesmo tipo (codigo_tipo_incentivo) entre meses, ou o mesmo mês entre anos. Em 202502, a Conclusão tem 3.037.316 parcelas de R$ 1.000; em 202503, a Matrícula 3.640.338 de R$ 200. 202501 tem só 542.377 linhas (R$ 0,1 bi) e não há folha em 202407 e 202601."
+    tabelas: [pagamento, pe_de_meia]
+    colunas: [mes_folha, codigo_tipo_incentivo, valor_parcela]
+    severidade: silencioso
+    verificado: "202502: Conclusão R$ 3.037 mi, Enem 90, Frequência 26, Matrícula 5; 202602: Conclusão 2.734; 202503 e 202603: Matrícula R$ 728 mi — medido 2026-11-18"
