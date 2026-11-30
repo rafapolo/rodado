@@ -1,7 +1,7 @@
 dataset: br_anvisa_medicamentos_industrializados
 gotchas:
   - id: anos_2022_a_2025_ausentes
-    resumo: "microdados vai de 2014 a 2021 e tem 2026; 2022 a 2025 não estão no espelho. Série anual que atravesse o buraco está errada."
+    resumo: "microdados vai de 2014 a 2021 (2021 com 10 meses) e tem 2026 (11 meses); 2022 a 2025 não estão no espelho. Série anual que atravesse o buraco está errada."
     tabelas: [microdados]
     colunas: [ano, quantidade_vendida]
     severidade: aviso

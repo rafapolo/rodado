@@ -15,7 +15,7 @@ gotchas:
     severidade: silencioso
     verificado: "1 data_extracao por tabela: microdados 3.259.913 linhas = 3.259.913 id_cno (2026-01-28), areas 4.531.627, cnaes 3.942.713, vinculos 431.211 (2026-09-12); contagens iguais às do mesmo retrato antes da troca — medido 2026-11-03"
   - id: id_responsavel_nan
-    resumo: "id_responsavel é NULL em toda obra de pessoa física (até out/2026 era a string 'nan'): não junte por CPF."
+    resumo: "id_responsavel é NULL em toda obra de pessoa física (na extração de 2025-07-28 era a string 'nan'): não junte por CPF."
     detalhe: >
       Só as linhas com 14 dígitos (CNPJ) servem para join; nome_responsavel
       segue preenchido nas demais. O id da gotcha ficou o mesmo para não
