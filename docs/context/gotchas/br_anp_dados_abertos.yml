@@ -57,3 +57,14 @@ gotchas:
     colunas: [cnpj_cpf]
     severidade: aviso
     verificado: "CPF presente na fonte — 2026-11-27"
+  - id: royalties_municipio_nome_muda_2024_11
+    resumo: "royalties_municipios troca o formato do nome em 2024-11: até out/2024 'marica', depois 'marica-rj'. Filtrar por um formato só perde meses; normalize tirando o sufixo -uf."
+    tabelas: [royalties_municipios]
+    colunas: [municipio]
+    severidade: silencioso
+    verificado: "Maricá 2024: 'marica' 10 meses R$ 2,26 bi + 'marica-rj' 2 meses R$ 0,47 bi — medido 2026-11-29"
+  - id: royalties_municipio_meses_incompletos
+    resumo: "De 2024-11 a 2025-04 a tabela traz ~780 municípios por mês, contra ~980 nos demais: total de 12 meses fica um pouco abaixo para os pequenos."
+    tabelas: [royalties_municipios]
+    severidade: aviso
+    verificado: "contagem de linhas por competencia — medido 2026-11-29"

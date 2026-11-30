@@ -51,9 +51,9 @@ gotchas:
     severidade: aviso
     verificado: "fonte devolve erro de coluna inexistente em nome, cod_bloco, rodada, nome_bacia, setor — 2026-11-27"
   - id: camadas_ausentes
-    resumo: "Terminais de combustíveis líquidos, sismica 2D antiga e três camadas do pré-sal não existem aqui: estavam quebradas nos dois servidores da ANP. O polígono do pré-sal está em bd_anp_poligono_presal_plsirgas e sisroc_presal_shp_geoanp."
+    resumo: "Sísmica 2D antiga e três camadas do pré-sal não existem aqui: estão quebradas nos dois servidores da ANP. O polígono do pré-sal está em bd_anp_poligono_presal_plsirgas e sisroc_presal_shp_geoanp. Os terminais de combustíveis líquidos voltaram com outro nome (bd_anp_terminaisliq, 137) e entraram em 2026-11-29, junto com os polos de processamento de gás natural (bd_anp_ppgn, 14)."
     severidade: aviso
-    verificado: "erro de servidor nas 6 camadas em WFS e WMS — 2026-11-27"
+    verificado: "erro de servidor nas 6 camadas em WFS e WMS — 2026-11-27; TERMINAISLIQ (137) e PPGN (14) baixados em 2026-11-29"
   - id: extensao_maritima
     resumo: "Camadas marítimas (setores, bacias, sísmica, batimetria) vão até a zona econômica exclusiva, de ~37°S a ~9°N: ponto fora do território não é erro de coordenada."
     severidade: aviso
