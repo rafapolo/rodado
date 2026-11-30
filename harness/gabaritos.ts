@@ -303,9 +303,12 @@ function cabecalho(saida: string): string[] {
     if (!l.startsWith("#")) break;
     if (l.startsWith("# Gerado por harness/gabaritos.ts")) continue;
     if (l.trim() === "#") break;
+    // linha de medição de um caso (`# <id> v = …`, `vazio:`, `máx(ano)`): não é cabeçalho
+    if (/^# [a-z0-9_]+ (v = |vazio: |máx\(|mín\()/.test(l)) break;
     par.push(l);
   }
-  return [gerado, ...par];
+  // o "#" sozinho fecha o cabeçalho: sem ele a próxima regeração engolia o 1º caso
+  return [gerado, ...par, "#"];
 }
 
 /** As 8 selecionadas (régua de modelo) copiam o esperado das diretas: seguem o que elas disserem agora. */

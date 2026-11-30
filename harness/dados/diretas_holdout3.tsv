@@ -7,7 +7,7 @@
 # cada número por duas vias.
 # 2026-11-30: as notas de br_ms_sinasc (id_uf_mae, mortalidade infantil) saíram dos erros de
 # MG × BA e mortalidade do AM daqui — esses dois casos deixaram de ser holdout limpo.
-# ho3_variacao_nascidos_2015_2022 v = 15.150704724787822 (sql2 15.150704724787822) — 2026-11-30
+#
 # ho3_variacao_nascidos_2015_2022 v = 15.150704724787822 (sql2 15.150704724787822) — 2026-11-30
 Qual foi a variação percentual do número de nascidos vivos no Brasil entre 2015 e 2022?	15,15~0,1
 # ho3_variacao_obitos_2015_2022 v = 22.156030612850273 (sql2 22.156030612850273) — 2026-11-30

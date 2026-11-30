@@ -2,7 +2,7 @@
 # Segundo conjunto separado, escrito DEPOIS dos ajustes do primeiro: ranking com
 # nome, taxa com duas tabelas, variação entre anos, proporção. Nenhuma nota nem
 # regra foi escrita a partir dele. Gabarito conferido no beelink em 2026-09-22.
-# ho2_estado_maior_taxa_homicidio_2019 v = Sergipe (sql2 Sergipe) — 2026-11-30
+#
 # ho2_estado_maior_taxa_homicidio_2019 v = Sergipe (sql2 Sergipe) — 2026-11-30
 Qual estado teve a maior taxa de homicídios (CID-10 X85 a Y09) por 100 mil habitantes em 2019?	Sergipe
 # ho2_nascidos_salvador_2020 v = 30149 (sql2 30149) — 2026-11-30

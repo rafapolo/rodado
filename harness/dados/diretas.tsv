@@ -3,7 +3,7 @@
 # -readonly), cada uma por duas vias quando a tabela permitiu, e contra o número
 # oficial publicado quando havia um. Formato: pergunta <TAB> esperado, onde o
 # esperado aceita alternativas (a|b), tolerância (~0,5% ou ~0,02) e texto.
-# dir_suicidio_rj_2020 v = 789 (sql2 789) — 2026-11-30
+#
 # dir_suicidio_rj_2020 v = 789 (sql2 789) — 2026-11-30
 Quantos óbitos por suicídio houve no estado do Rio de Janeiro em 2020?	789
 # dir_pib_pc_mg_2020 v = 32066.727811350633 (sql2 32066.727407784445) — 2026-11-30

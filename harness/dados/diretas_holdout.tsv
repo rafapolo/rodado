@@ -2,7 +2,7 @@
 # Conjunto separado, para medir generalização: nenhuma nota de dados/notas.json
 # foi escrita a partir destas perguntas. As de diretas.tsv ensinaram as notas, e
 # medir só nelas mediria memória. Gabarito conferido no beelink em 2026-09-22.
-# hol_covid_2021 v = 424461 (sql2 424461) — 2026-11-30
+#
 # hol_covid_2021 v = 424461 (sql2 424461) — 2026-11-30
 Quantos óbitos por COVID-19 (CID-10 B34.2 como causa básica) houve no Brasil em 2021?	424461
 # hol_maes_adolescentes_pe_2020 v = 21385 (sql2 21385) — 2026-11-30
