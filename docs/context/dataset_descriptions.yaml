@@ -323,3 +323,38 @@ world_olympedia_olympics: Olympedia — atletas e resultados olímpicos históri
 world_sofascore_competicoes_futebol: Sofascore — Campeonato Brasileiro Série A e Champions League
 world_wb_mides: World Bank/MIDES — licitações e execução orçamentária (dataset internacional de referência)
 world_wwf_hydrosheds: WWF HydroSHEDS — bacias, lagos e rios do mundo, dataset hidrográfico de referência
+br_b3_cotacoes: B3 — cotações históricas diárias do mercado à vista (COTAHIST), por papel e pregão
+br_cgu_transferencias: "Portal da Transparência (CGU) — todos os repasses da União a estados, municípios e fundos, por ação e município, 2014–2026"
+br_fnde_pnae: "FNDE — PNAE, alunos atendidos pela alimentação escolar por município, esfera e etapa, 1999–2022"
+br_fnde_pnate: FNDE — PNATE, alunos atendidos pelo transporte escolar por município e esfera
+br_funai_terras_indigenas: "Funai — terras indígenas (polígonos e pontos), com a data e o ato de cada fase da demarcação"
+br_gbif_aves_marinhas: "GBIF — ocorrências de 10 aves marinhas migratórias (pinguim-de-magalhães, pardelas, albatrozes, petréis, trinta-réis) no mar e na costa do Sudeste e Sul; avistamento, encalhe ou coleção, licença por registro"
+br_ibge_areas_risco: "IBGE + Cemaden — população em áreas de risco de desastre (2018, base Censo 2010): domicílios e moradores por área"
+br_ibge_censo_agropecuario: "IBGE SIDRA — Censo Agropecuário 2017 em formato longo, todas as tabelas, por município"
+br_ibge_lspa: IBGE SIDRA — Levantamento Sistemático da Produção Agrícola (LSPA) em formato longo
+br_ibge_pac: IBGE SIDRA — Pesquisa Anual de Comércio (PAC) em formato longo
+br_ibge_paic: IBGE SIDRA — Pesquisa Anual da Indústria da Construção (PAIC) em formato longo
+br_ibge_pas: IBGE SIDRA — Pesquisa Anual de Serviços (PAS) em formato longo
+br_ibge_pia: IBGE SIDRA — Pesquisa Industrial Anual (PIA) em formato longo
+br_icmbio_embargos: ICMBio — termos de embargo ambiental em unidades de conservação federais (polígonos)
+br_mcid_mcmv: "Ministério das Cidades — Minha Casa Minha Vida: financiamento FGTS por município e empreendimentos subsidiados"
+br_mma_bolsa_verde: "MMA — Programa Bolsa Verde, pagamentos mensais por beneficiário, 2023–2026"
+br_mma_cnuc: "MMA — Cadastro Nacional de Unidades de Conservação (CNUC), todas as fotos publicadas"
+br_mme_luz_para_todos: MME — Programa Luz para Todos, domicílios atendidos por município e recursos aplicados
+br_ms_mais_medicos: Ministério da Saúde — Mais Médicos (provimento e especialistas), consolidado e série histórica
+br_ms_pro_residencia: "Ministério da Saúde — Pró-Residência: bolsas de residência médica e em área profissional, indicadores por UF"
+br_ms_siops: "SIOPS (Ministério da Saúde) — indicadores anuais de gasto em saúde declarados por municípios, estados e DF"
+br_ms_sipni_cobertura_historica: "SI-PNI — cobertura vacinal histórica agregada, 1994–2019, por UF e município"
+br_ons_dados_abertos: "ONS — todos os conjuntos tabulares de dados abertos: carga, geração, intercâmbios, CMO, capacidade, acessos à rede e eventos"
+br_prf_infracoes: "PRF — autos de infração nas rodovias federais, 2007–2021"
+br_rf_simples_estatisticas: Receita Federal — estatísticas do Simples Nacional e do MEI (optantes por município e eventos por mês)
+br_sema_mt_embargos: SEMA-MT — áreas embargadas e desembargadas no Mato Grosso (polígonos)
+br_semas_pa_ldi: SEMAS-PA — Lista de Desmatamento Ilegal (LDI), áreas embargadas no Pará
+br_sfb_cnfp: "Serviço Florestal Brasileiro — Cadastro Nacional de Florestas Públicas (CNFP), 2025"
+br_sfb_concessoes: Serviço Florestal Brasileiro — concessões florestais federais (contratos e produção)
+br_sgb_setorizacao_risco: Serviço Geológico do Brasil — setores de risco geológico alto e muito alto (polígonos)
+br_sp_alesp: "ALESP — deputados estaduais de SP, despesas de gabinete e lotação de funcionários"
+br_sp_gov_ssp: "SSP-SP — SPDados criminais, um registro por rubrica de boletim de ocorrência, 2022–2026"
+br_susep_dados_abertos: "SUSEP — dados abertos (API Olinda): cadastro de empresas, administradores, produtos, receitas, despesas, provisões e demonstrações contábeis"
+br_tesouro_transferencias: "Tesouro Transparente — transferências constitucionais (FPM, FPE, Fundeb, royalties) a estados e municípios"
+world_noaa_etopo: "NOAA — ETOPO 2022, relevo e batimetria globais a 60 segundos de arco, recorte da América do Sul"

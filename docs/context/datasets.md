@@ -9,7 +9,7 @@ conferimos a fonte (esse registro não existe).
 o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset minúsculo.
 `0 B` = só view ou tabela nativa do `.duckdb`, sem parquet.
 
-352 datasets, 2389 tabelas.
+353 datasets, 2392 tabelas.
 
 | dataset | tabelas | tamanho | linhas | updated_at |
 |---|---:|---:|---:|---|
@@ -29,7 +29,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_anm_barragens` | 8 | 241,7 MB | 48.447 | 2026-11-27 |
 | `br_anp_combustiveis` | 1 | 29,5 MB | 2.225.643 | 2026-11-23 |
 | `br_anp_dados_abertos` | 47 | 50,3 MB | 13.911.165 | 2026-11-27 |
-| `br_anp_geo` | 207 | 311,5 MB | 419.971 | 2026-11-27 |
+| `br_anp_geo` | 209 | 311,5 MB | 420.122 | 2026-11-29 |
 | `br_anp_precos_combustiveis` | 1 | 427,9 MB | 16.887.683 | 2026-10-09 |
 | `br_anp_producao` | 8 | 51,8 MB | 2.309.989 | 2026-11-27 |
 | `br_ans_beneficiario` | 1 | 8,8 GB | 2.480.627.453 | 2026-11-23 |
@@ -109,6 +109,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_fnde_pnae` | 1 | 3,3 MB | 703.271 | 2026-11-04 |
 | `br_fnde_pnate` | 1 | 129,7 KB | 5.531 | 2026-11-04 |
 | `br_funai_terras_indigenas` | 2 | 25,8 MB | 828 | 2026-11-17 |
+| `br_gbif_aves_marinhas` | 1 | 418,7 KB | 17.772 | 2026-11-29 |
 | `br_geobr_mapas` | 25 | 262,5 MB | 984.345 | 2026-11-24 |
 | `br_ggb_relatorio_lgbtqi` | 5 | 7,0 KB | 248 | 2026-11-23 |
 | `br_ibama_autos` | 8 | 111,4 MB | 3.103.683 | 2026-11-10 |
@@ -198,7 +199,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_mf_divida_ativa` | 2 | 5,5 GB | 146.548.734 | 2026-11-03 |
 | `br_mg_belohorizonte_smfa_iptu` | 2 | 5,2 GB | 45.489.983 | 2026-11-23 |
 | `br_mgi_compras_publicas` | 21 | 8,9 GB | 100.278.894 | 2026-10-31 |
-| `br_mgi_pncp` | 4 | 773,2 MB | 5.923.861 | 2026-11-25 |
+| `br_mgi_pncp` | 4 | 773,3 MB | 5.924.272 | 2026-11-29 |
 | `br_minc_salic` | 18 | 550,3 MB | 4.370.266 | 2026-10-25 |
 | `br_mj_consumidorgovbr` | 1 | 188,8 MB | 15.392.507 | 2026-10-21 |
 | `br_mj_sinesp` | 3 | 25,0 MB | 9.097.924 | 2026-10-07 |
@@ -341,7 +342,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_transferegov` | 3 | 7,1 MB | 30.346 | 2026-10-21 |
 | `br_transferegov_siconv` | 62 | 2,8 GB | 69.060.758 | 2026-10-21 |
 | `br_trase_supply_chain` | 7 | 62,9 MB | 1.824.843 | 2026-07-18 |
-| `br_tse_eleicoes` | 32 | 13,1 GB | 1.719.634.758 | 2026-11-27 |
+| `br_tse_eleicoes` | 32 | 13,1 GB | 1.719.635.086 | 2026-11-30 |
 | `br_tse_filiacao_partidaria` | 2 | 1,1 GB | 42.201.443 | 2026-10-09 |
 | `br_ufmg_censo_demografico_1872` | 58 | 8,4 MB | 1.251.630 | 2026-10-07 |
 | `eu_sanctions` | 1 | 1,7 MB | 44.286 | 2026-11-23 |
