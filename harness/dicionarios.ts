@@ -75,7 +75,7 @@ export function legenda(tabela: string, coluna: string): string {
     `(todos em ${ds}.dicionario WHERE id_tabela='${tb}' AND nome_coluna='${coluna}')`;
 }
 
-async function atualiza() {
+export async function atualiza() {
   const cob = JSON.parse(readFileSync(COBERTURA, "utf8")) as { tables: Record<string, string[]> };
   const porDataset = new Map<string, Map<string, string[]>>();
   for (const [tabela, cols] of Object.entries(cob.tables)) {

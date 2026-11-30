@@ -362,7 +362,7 @@ export function avisaPrefill(
 const HOST = Bun.env.BEELINK_HOST ?? "beelink";
 const LOG = Bun.env.HARNESS_SRV_LOG ?? "/tmp/srv.log";
 
-async function ssh(cmd: string): Promise<string | undefined> {
+export async function ssh(cmd: string): Promise<string | undefined> {
   try {
     const p = Bun.spawn(["ssh", HOST, cmd], { stdout: "pipe", stderr: "ignore" });
     const t = await new Response(p.stdout).text();

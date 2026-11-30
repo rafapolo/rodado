@@ -37,10 +37,12 @@ export function textoFaixa(id: string): string {
   return f ? `  anos disponíveis: ${f.min}–${f.max}` : "";
 }
 
-export async function atualiza(): Promise<number> {
+/** `so`: refaz só estas tabelas e mantém o resto do cache (frescor.ts). */
+export async function atualiza(so?: string[]): Promise<number> {
   const alvos = catalogo()
     .map((e) => `${e.dataset}.${e.tabela}`)
-    .filter((id) => (colunasDe(id) ?? []).some((c) => c.name.toLowerCase() === "ano"));
+    .filter((id) => (colunasDe(id) ?? []).some((c) => c.name.toLowerCase() === "ano"))
+    .filter((id) => !so || so.includes(id));
 
   const antes = carrega();
   const out: Record<string, Faixa> = {};
@@ -79,7 +81,7 @@ export async function atualiza(): Promise<number> {
   // Mantém as que seguem no catálogo.
   const noCatalogo = new Set(catalogo().map((e) => `${e.dataset}.${e.tabela}`));
   for (const [id, f] of Object.entries(antes)) {
-    if (!out[id] && !alvos.includes(id) && noCatalogo.has(id)) out[id] = f;
+    if (!out[id] && (so ? true : !alvos.includes(id)) && noCatalogo.has(id)) out[id] = f;
   }
   writeFileSync(CACHE, JSON.stringify(out));
   _f = out;
@@ -96,6 +98,13 @@ const OUTRAS: [string, (c: string) => string][] = [
   ["ano_referencia", (c) => c], ["ano_competencia", (c) => c], ["ano_emissao", (c) => c],
   ["ano_mes", (c) => `CAST(substr(CAST(${c} AS VARCHAR), 1, 4) AS INTEGER)`],
 ];
+
+/** Tira do cache as faixas destas tabelas, para `atualizaOutras` refazê-las. */
+export function esquece(ids: string[]): void {
+  const f = carrega();
+  for (const id of ids) delete f[id];
+  writeFileSync(CACHE, JSON.stringify(f));
+}
 
 export async function atualizaOutras(): Promise<number> {
   const f = carrega();

@@ -72,3 +72,14 @@ export async function garanteValores(tabela: string, cols: { name: string; type:
 }
 
 function salva() { writeFileSync(CACHE, JSON.stringify(cache())); }
+
+/** Tira estas tabelas do cache: a próxima descrição recalcula os valores (frescor.ts). */
+export function esqueceValores(ids: string[]): number {
+  let n = 0;
+  for (const id of ids) if (cache()[id.toLowerCase()]) { delete cache()[id.toLowerCase()]; n++; }
+  if (n) salva();
+  return n;
+}
+
+/** As tabelas que têm valores guardados. */
+export function tabelasComValores(): string[] { return Object.keys(cache()); }
