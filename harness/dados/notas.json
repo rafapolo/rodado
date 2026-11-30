@@ -184,5 +184,12 @@
   },
   "br_senado_ceaps.despesas": {
     "data": "data digitada pelo gabinete: 108 linhas fora de 2007–2026 (max = 5201-05-08). Para série use ano e mes"
+  },
+  "br_ms_sinasc.microdados": {
+    "*": "uma linha por nascido vivo; só nascimentos — óbito, inclusive o infantil, está em br_ms_sim.microdados. Mortalidade infantil = óbitos com idade < 1 do SIM ÷ nascidos daqui × 1000, os dois pela UF de residência (substr(id_municipio_residencia,1,2)): Pará 2021 = 2.013 ÷ 137.128 × 1000 = 14,68",
+    "id_uf_mae": "UF onde a MÃE NASCEU (naturalidade), não onde mora. Mãe residente = substr(id_municipio_residencia,1,2) = código da UF ('35' = SP): SP 2019 dá 583.183 por residência contra 494.937 por id_uf_mae"
+  },
+  "br_inpe_prodes_acumulado.desmatamento": {
+    "*": "polígonos anuais do PRODES; na Amazônia só existem desde 2008 e o desmatado antes fica numa máscara única, então somar area_km até um ano NÃO dá o estoque (Amazônia até 2021: 103.504 km² dos polígonos contra 755.198 oficiais). Área desmatada acumulada até um ano = SUM(desmatado) de br_inpe_prodes.municipio_bioma naquele ano, filtrando o bioma"
   }
 }
