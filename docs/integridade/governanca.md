@@ -42,7 +42,10 @@ flowchart LR
 2. **Recoleta**: o que está atrasado é baixado de novo **da fonte original**, deduplicado e
    conferido contra a cópia atual (contagem, colunas, tipos). Se a fonte encolheu (perdeu
    colunas, meses, linhas), a troca é recusada e investigada: o espelho pode ser o único lugar
-   que ainda tem aquele dado.
+   que ainda tem aquele dado. Toda troca passa também por uma checagem coluna a coluna: é
+   recusada se um CPF completo vira mascarado, se uma coluna esvazia, zera ou some, ou se um ano,
+   mês ou UF deixa de vir. Liberar uma dessas perdas é decisão por coluna, registrada em
+   `_rodado_promocoes`.
 3. **Antes de trocar**, as linhas antigas que não existem na versão nova vão para o histórico
    (`_rodado_mudancas`). Linha igual não é guardada de novo.
 4. **Publicação**: a versão nova entra e ganha uma linha em `_rodado_promocoes` com o hash.
