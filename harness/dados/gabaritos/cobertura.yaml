@@ -175,9 +175,11 @@
   sql: |
     SELECT sum(valor_parcela) AS v
     FROM br_cgu_novo_bolsa_familia.novo_bolsa_familia WHERE mes_competencia = '202403'
+  # 2026-11-30: a cópia da BD (br_cgu_beneficios_cidadao) tem 2,8% menos pagamentos em 03/2024
+  # (19.936.236 contra 20.534.090) e deixou de servir de 2ª via; fica a soma por UF da fonte da CGU
   sql2: |
-    SELECT sum(valor_parcela) AS v FROM br_cgu_beneficios_cidadao.novo_bolsa_familia
-    WHERE ano_competencia = 2024 AND mes_competencia = 3
+    SELECT sum(v) AS v FROM (SELECT sum(valor_parcela) AS v FROM br_cgu_novo_bolsa_familia.novo_bolsa_familia
+    WHERE mes_competencia = '202403' GROUP BY uf)
   tol: 1%
 
 - id: orcamento_saude_2023
@@ -219,8 +221,9 @@
 - id: ceis_sancoes
   origem: br_cgu_sancoes
   pergunta: Quantas sanções estão registradas no Cadastro de Empresas Inidôneas e Suspensas (CEIS)?
-  sql: SELECT count(*) AS v FROM br_cgu_sancoes.ceis
-  sql2: SELECT count(DISTINCT codigo_sancao) AS v FROM br_cgu_sancoes.ceis
+  # 2026-11-30: o espelho guarda dois retratos (data_extracao 03/10 e 24/10); conta o mais recente
+  sql: SELECT count(*) AS v FROM br_cgu_sancoes.ceis WHERE data_extracao = (SELECT max(data_extracao) FROM br_cgu_sancoes.ceis)
+  sql2: SELECT count(DISTINCT codigo_sancao) AS v FROM br_cgu_sancoes.ceis WHERE data_extracao = (SELECT max(data_extracao) FROM br_cgu_sancoes.ceis)
   tol: 0,5%
 
 - id: seguro_defeso_2023
@@ -654,3 +657,21 @@
   sql: SELECT sum(valor_final) AS v FROM world_wb_mides.pagamento WHERE ano = 2023 AND sigla_uf = 'SC'
   sql2: SELECT sum(s) AS v FROM (SELECT mes, sum(valor_final) AS s FROM world_wb_mides.pagamento WHERE ano = 2023 AND sigla_uf = 'SC' GROUP BY mes)
   tol: 0,1%
+
+# 2026-11-30: as duas eram SEM_DADO; o espelho passou a ter os anos
+- id: clp_ranking_2024
+  origem: br_clp_ranking_competitividade
+  pergunta: Qual foi a colocação de Santa Catarina no Ranking de Competitividade dos Estados do CLP em 2024?
+  sql: SELECT colocacao AS v FROM br_clp_ranking_competitividade.nota_geral_uf WHERE ano = 2024 AND sigla_uf = 'SC' AND pilar = 'Ranking Geral'
+  sql2: |
+    SELECT r AS v FROM (SELECT sigla_uf, rank() OVER (ORDER BY nota_geral DESC) AS r
+    FROM br_clp_ranking_competitividade.nota_geral_uf WHERE ano = 2024 AND pilar = 'Ranking Geral') WHERE sigla_uf = 'SC'
+
+- id: cnj_despesa_magistrados_2023
+  origem: br_cnj_estatisticas_poder_judiciario
+  pergunta: Quanto o Poder Judiciário gastou com magistrados em 2023, segundo o Justiça em Números do CNJ?
+  sql: SELECT sum(despesa_rh_magistrados) AS v FROM br_cnj_estatisticas_poder_judiciario.recursos_financeiros WHERE ano = 2023
+  sql2: |
+    SELECT sum(v) AS v FROM (SELECT sum(despesa_rh_magistrados) AS v FROM br_cnj_estatisticas_poder_judiciario.recursos_financeiros
+    WHERE ano = 2023 GROUP BY ramo_justica)
+  tol: 0,5%

@@ -9,12 +9,14 @@ Qual é a vazão total, em metros cúbicos por segundo, somando todas as outorga
 Quantos acessos de telefonia móvel por 100 habitantes o Brasil tinha em agosto de 2026?	103,1~0,1
 # ans_beneficiarios_dez2022 [br_ans_beneficiario/data_carga_sobreposta] v = 50063444 (doc 50100000; armadilha 75400000) — 2026-11-30
 Quantos beneficiários de planos de saúde médico-hospitalares havia no Brasil em dezembro de 2022?	50063444~1%
+# sicor_proagro_comunicacoes [br_bcb_sicor/proagro_cop_chave_repetida] v = 1003701 (sql2 1003701; doc 1003701; armadilha 1015060) — 2026-11-30
+Quantas comunicações de ocorrência de perdas do Proagro, distintas, existem no SICOR do Banco Central?	1003701
 # emendas_municipios_2023_2025 [br_cgu_emendas_parlamentares/banco_mandatario_infla_brasilia] v = 58759612085.219925 (doc 58600000000) — 2026-11-30
 Quanto dinheiro de emendas parlamentares chegou a prefeituras e fundos municipais entre 2023 e 2025, em reais?	58759612085,22~1%
 # cvm_petrobras_receita_2024 [br_cvm_cia_aberta/dois_exercicios_por_documento] v = 490829000000 (doc 490829000000; armadilha 511994000000) — 2026-11-30
 Qual foi a receita de venda de bens e serviços consolidada da Petrobras no exercício de 2024, segundo as demonstrações entregues à CVM, em reais?	490829000000~0,5%
-# ibama_area_embargada [br_ibama_embargos_novo/area_embargada_texto] v = 11137473.463099869 (doc 11067885) — 2026-11-30
-Somando todos os termos de embargo do Ibama, qual é a área total embargada, em hectares?	11137473,46~1%
+# ibama_area_embargada [br_ibama_embargos_novo/area_embargada_texto] v = 11147916.099999871 (doc 11067885) — 2026-11-30
+Somando todos os termos de embargo do Ibama, qual é a área total embargada, em hectares?	11147916,10~1%
 # censo2022_pop_sao_paulo [br_ibge_censo_2022/sigilo_e_null] v = 11451999 (doc 11451999) — 2026-11-30
 Qual é a população do município de São Paulo segundo o Censo 2022?	11451999
 # censo2022_quilombolas [br_ibge_censo_2022/setor_pct_em_tabelas_separadas] v = 1317569 (doc 1317569) — 2026-11-30
@@ -65,14 +67,22 @@ Quantas decisões do STJ publicadas em 2021 estão nos dados abertos do tribunal
 Quantos votos o candidato de número 13 recebeu para presidente no estado de São Paulo no primeiro turno de 2026?	9505413
 # tse_pt_presidente_2022 [br_tse_eleicoes/doacao_presidencial_2022_pix] v = 135539287.82 (doc 135500000) — 2026-11-30
 Quanto a campanha presidencial do PT arrecadou em receitas em 2022, em reais?	135539287,82~0,5%
+# comunicabr_bpc_nova_friburgo [br_presidencia_comunicabr/total_e_partes_na_mesma_coluna] v = 3775 (sql2 3775; doc 3775; armadilha 7550) — 2026-11-30
+Quantas pessoas recebiam o BPC em Nova Friburgo (RJ) em 2025?	3775
+# pgfn_inscricoes_2026t2 [br_pgfn_dividaativa/trimestre_e_retrato_do_estoque] v = 49702198 (sql2 49702198; doc 49700000) — 2026-11-30
+Quantas inscrições em dívida ativa da União estavam em aberto no segundo trimestre de 2026?	49702198~0,5%
 # anatel_acessos_dez2024 [br_anatel_telefonia_movel/acessos_nulo_nao_e_zero] v = 263421871 (sql2 263421871; doc 263420000) — 2026-11-30
 Quantos acessos de telefonia móvel ativos o Brasil tinha em dezembro de 2024?	263421871~0,5%
+# ans_ressarcimento_cobrado [br_ans_operadoras/ressarcimento_em_duas_tabelas] v = 12630710292.178349 (doc 12630710292; armadilha 25100000000) — 2026-11-30
+Quanto a ANS cobrou das operadoras de planos de saúde em ressarcimento ao SUS por atendimentos de 2001 a 2025, em reais?	12630710292,18~0,5%
 # ifdata_ativo_total_2024 [br_bcb_ifdata/um_tipo_e_um_relatorio] v = 17049311299713.02 (doc 17050000000000; armadilha 52044495246985) — 2026-11-30
 Qual era o ativo total do sistema financeiro brasileiro (conglomerados prudenciais e instituições independentes) em dezembro de 2024, em reais?	17049311299713,02~0,5%
 # ptax_venda_30dez2024 [br_bcb_ptax/ptax_e_o_fechamento] v = 6.1923 (sql2 6.1923) — 2026-11-30
 Qual foi a cotação PTAX de venda do dólar em 30 de dezembro de 2024?	6,1923~0,001
 # emendas_relator_geral [br_cgu_emendas_parlamentares/autor_nem_sempre_parlamentar] v = 47400810171.10001 (doc 47400000000) — 2026-11-30
 Quanto foi empenhado em emendas de relator-geral do orçamento, somando todos os anos, em reais?	47400810171,10~0,5%
+# ibama_embargos_cancelados [br_ibama_embargos_novo/cancelados] v = 6399 (doc 6393) — 2026-11-30
+Quantos termos de embargo do Ibama foram cancelados?	6399~0,1%
 # censo2022_favelas [br_ibge_censo_2022/favela_e_por_setor] v = 12348 (sql2 12348; doc 12348; armadilha 33272) — 2026-11-30
 Quantas favelas e comunidades urbanas o Censo 2022 identificou no Brasil?	12348
 # pnadc_populacao_2025t1 [br_ibge_pnadc/populacao_cai_em_2025] v = 212524885 (doc 212500000) — 2026-11-30
@@ -81,10 +91,18 @@ Qual era a população residente estimada pela PNAD Contínua no primeiro trimes
 Quantos quilômetros quadrados de floresta foram desmatados no bioma Amazônia no ano PRODES de 2023?	7801,96~0,5%
 # bolsa_familia_pago_mar2020 [br_mc_indicadores/valor_2020_auxilio] v = 2505415999 (doc 2505000000) — 2026-11-30
 Quanto o Bolsa Família pagou em março de 2020, em reais?	2505415999~0,5%
+# cnpj_empresas_atuais [br_me_cnpj/so_o_ultimo_retrato] v = 71068586 (sql2 71068585; doc 71068586) — 2026-11-30
+Quantas empresas (CNPJ básico) existem no cadastro atual da Receita Federal?	71068586~0,1%
+# cnpj_ex_socios [br_me_cnpj/historico_como_ler] v = 6871301 (sql2 6871301; doc 6871301) — 2026-11-30
+Quantos vínculos de sócio que existiam desde novembro de 2021 já não aparecem no cadastro atual da Receita?	6871301
 # listasuja_empregadores_atual [br_mte_listasuja/historico_sao_retratos] v = 507 (sql2 507; doc 508; armadilha 1086) — 2026-11-30
 Quantos empregadores constam na versão mais recente da Lista Suja do trabalho escravo?	507~0,2%
+# comunicabr_bf_familias_nova_friburgo [br_presidencia_comunicabr/quantidade_e_valor_em_blocos_diferentes] v = 8072 (doc 8072) — 2026-11-30
+Quantas famílias recebiam o Bolsa Família em Nova Friburgo (RJ) em 2025?	8072
 # cafir_imoveis_set2025 [br_rf_cafir/snapshot_mensal] v = 10157996 (sql2 10157996; doc 10157996) — 2026-11-30
 Quantos imóveis rurais estavam no cadastro CAFIR da Receita Federal em setembro de 2025?	10157996
+# cno_obras_ultima_extracao [br_rf_cno/snapshot_por_extracao] v = 3259913 (doc 3259913) — 2026-11-30
+Quantas obras constam no Cadastro Nacional de Obras (CNO) da Receita, na extração mais recente?	3259913
 # sicar_imoveis_out2025 [br_sfb_sicar/area_imovel_e_serie_mensal] v = 8195400 (sql2 8195400; doc 8186157) — 2026-11-30
 Quantos imóveis rurais estavam inscritos no Cadastro Ambiental Rural (CAR) em outubro de 2025?	8195400~0,5%
 # tse_candidatos_2024 [br_tse_eleicoes/cpf_candidato_2024_pela_metade] v = 462821 (doc 462821; armadilha 230724) — 2026-11-30
@@ -137,7 +155,7 @@ Quanto o governo do estado de Pernambuco pagou a credores em 2023, somando as or
 Qual foi o valor total das operações indiretas automáticas contratadas pelo BNDES em 2023, em reais?	34008421008~0,1%
 # megasena_concursos [br_caixa_sorteios] v = 3090 (sql2 3090) — 2026-11-30
 Quantos concursos da Mega-Sena constam nos resultados da Caixa?	3090
-# camara_cota_2023 [br_camara_dados_abertos] v = 245526552.4100176 (sql2 245526552.40999934) — 2026-11-30
+# camara_cota_2023 [br_camara_dados_abertos] v = 245526552.4100182 (sql2 245526552.40999871) — 2026-11-30
 Quanto os deputados federais gastaram da cota para o exercício da atividade parlamentar em 2023, em valor líquido?	245526552,41~0,1%
 # capes_mobilidade_2019 [br_capes_bolsas] v = 4040 (sql2 4040) — 2026-11-30
 Quantas bolsas de mobilidade internacional da CAPES começaram em 2019?	4040
@@ -145,6 +163,8 @@ Quantas bolsas de mobilidade internacional da CAPES começaram em 2019?	4040
 Quanto os órgãos do governo federal gastaram com o cartão de pagamento (CPGF) em 2023, em reais?	90642839,98~0,1%
 # garantia_safra_2023 [br_cgu_garantia_safra] v = 399520230 (sql2 399520230) — 2026-11-30
 Quanto foi pago a agricultores pelo Garantia-Safra em 2023, em reais?	399520230~0,1%
+# novo_bolsa_familia_mar2024 [br_cgu_novo_bolsa_familia] v = 13399004244 (sql2 13399004244) — 2026-11-30
+Quanto o Bolsa Família pagou às famílias em março de 2024, em reais?	13399004244~1%
 # orcamento_saude_2023 [br_cgu_orcamento_publico] v = 185463246583.9997 (sql2 185463246584.00003) — 2026-11-30
 Qual foi o orçamento atualizado do governo federal para a função Saúde em 2023, em reais?	185463246584,00~0,1%
 # pe_de_meia_2024 [br_cgu_pe_de_meia] v = 5587440225 (sql2 5587440225) — 2026-11-30
@@ -153,6 +173,8 @@ Quanto o programa Pé-de-Meia pagou a estudantes em 2024, em reais?	5587440225~0
 Quantos trabalhadores terceirizados prestavam serviço ao Executivo federal em janeiro de 2022?	71667~0,5%
 # receitas_uniao_2023 [br_cgu_receitas_publicas] v = 4305719008249.2344 (sql2 4305719008249.26) — 2026-11-30
 Qual foi a receita realizada pelos órgãos do governo federal em 2023, segundo o Portal da Transparência, em reais?	4305719008249,23~0,1%
+# ceis_sancoes [br_cgu_sancoes] v = 19151 (sql2 19151) — 2026-11-30
+Quantas sanções estão registradas no Cadastro de Empresas Inidôneas e Suspensas (CEIS)?	19151~0,5%
 # seguro_defeso_2023 [br_cgu_seguro_defeso] v = 5255238027.630001 (sql2 5255238027.630005) — 2026-11-30
 Quanto foi pago de seguro-defeso a pescadores artesanais em 2023, em reais?	5255238027,63~0,1%
 # servidores_dez2024 [br_cgu_servidores_executivo_federal] v = 1232918 (sql2 1232919) — 2026-11-30
@@ -217,8 +239,8 @@ Quantos cargos comissionados executivos e funções comissionadas executivas (CC
 Qual era a cobertura populacional da Estratégia Saúde da Família no Brasil em dezembro de 2020, em percentual?	63,6~0,2
 # ms_populacao_2022 [br_ms_populacao] v = 210862983 (sql2 210862983) — 2026-11-30
 Qual era a população estimada do Brasil em 2022, segundo as estimativas populacionais usadas pelo Ministério da Saúde?	210862983
-# chikungunya_2024 [br_ms_sinan_chikungunya] v = 425534 (sql2 425534) — 2026-11-30
-Quantas notificações de chikungunya o SINAN registrou em 2024?	425534~0,5%
+# chikungunya_2024 [br_ms_sinan_chikungunya] v = 425349 (sql2 425349) — 2026-11-30
+Quantas notificações de chikungunya o SINAN registrou em 2024?	425349~0,5%
 # zika_2016 [br_ms_sinan_zika] v = 273904 (sql2 273904) — 2026-11-30
 Quantas notificações de zika o SINAN registrou em 2016?	273904~0,5%
 # febre_amarela_2018 [br_ms_sinan_febre_amarela] v = 4733 (sql2 4733) — 2026-11-30
@@ -269,6 +291,10 @@ Quantos gols foram marcados no Campeonato Brasileiro Série A de 2023?	946
 Quantos estudantes brasileiros fizeram as provas do PISA 2022?	10798
 # mides_sc_pagamentos_2023 [world_wb_mides] v = 33722250770.57734 (sql2 33722250770.57999) — 2026-11-30
 Quanto os municípios de Santa Catarina pagaram em despesas em 2023, segundo a base MiDES do Banco Mundial, em reais?	33722250770,58~0,1%
+# clp_ranking_2024 [br_clp_ranking_competitividade] v = 2 (sql2 2) — 2026-11-30
+Qual foi a colocação de Santa Catarina no Ranking de Competitividade dos Estados do CLP em 2024?	2
+# cnj_despesa_magistrados_2023 [br_cnj_estatisticas_poder_judiciario] v = 43851320585.55002 (sql2 43851320585.549995) — 2026-11-30
+Quanto o Poder Judiciário gastou com magistrados em 2023, segundo o Justiça em Números do CNJ?	43851320585,55~0,5%
 # srag_sexo_vazio [br_ms_sinan/srag_sexo_vazio] vazio: 0 linhas (2026-11-30)
 Quantos casos de SRAG notificados no SINAN foram em mulheres?	SEM_DADO
 # pirls_brasil [world_iea_pirls/sem_brasil] vazio: 0 linhas (2026-11-30)
@@ -285,6 +311,8 @@ Qual era o Índice de Vulnerabilidade Social (IVS) do Ipea para o município de 
 Qual foi a proficiência média em matemática na Avaliação Nacional da Alfabetização (ANA) de 2019?	SEM_DADO
 # sisam_pm25_2023 [br_inpe_sisam] máx(ano) = 2019 (2026-11-30)
 Qual foi a concentração média de PM2,5 em São Paulo em 2023, segundo o SISAM do INPE?	SEM_DADO
+# anvisa_controlados_2023 [br_anvisa_medicamentos_industrializados] vazio: 0 linhas (2026-11-30)
+Quantas unidades de medicamentos industrializados controlados foram vendidas no Brasil em 2023, segundo o SNGPC da Anvisa?	SEM_DADO
 # snis_2024 [br_mdr_snis] máx(ano) = 2022 (2026-11-30)
 Quantas pessoas eram atendidas com coleta de esgoto no Brasil em 2024, segundo o SNIS?	SEM_DADO
 # ifgf_antes_2013 [br_firjan_ifgf] mín(ano) = 2013 (2026-11-30)

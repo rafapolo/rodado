@@ -35,8 +35,8 @@
   pergunta: Quantas comunicações de ocorrência de perdas do Proagro, distintas, existem no SICOR do Banco Central?
   sql: SELECT count(DISTINCT (id_referencia_bacen, numero_ordem)) AS v FROM br_bcb_sicor.proagro_cop
   sql2: SELECT count(*) AS v FROM (SELECT DISTINCT id_referencia_bacen, numero_ordem FROM br_bcb_sicor.proagro_cop)
-  doc: 996080
-  armadilha: 1007340
+  doc: 1003701  # remedido 2026-11-30 (era 996.080)
+  armadilha: 1015060
 
 - id: emendas_municipios_2023_2025
   origem: br_cgu_emendas_parlamentares/banco_mandatario_infla_brasilia
@@ -276,19 +276,19 @@
   pergunta: Quantas pessoas recebiam o BPC em Nova Friburgo (RJ) em 2025?
   sql: |
     SELECT sum(valor) AS v FROM br_presidencia_comunicabr.municipio
-    WHERE id_municipio = '3303401' AND ano = 2025 AND programa ILIKE '%BPC%' AND variavel = 'Total de Beneficiados BPC'
+    WHERE id_municipio = '3303401' AND ano = 2025 AND programa ILIKE '%BPC%' AND variavel = 'Total de Beneficiados BPC' AND data_coleta = (SELECT max(data_coleta) FROM br_presidencia_comunicabr.municipio)
   sql2: |
     SELECT sum(valor) AS v FROM br_presidencia_comunicabr.municipio
-    WHERE id_municipio = '3303401' AND ano = 2025 AND programa ILIKE '%BPC%' AND variavel ILIKE 'Total de Beneficiados BPC - %'
+    WHERE id_municipio = '3303401' AND ano = 2025 AND programa ILIKE '%BPC%' AND variavel ILIKE 'Total de Beneficiados BPC - %' AND data_coleta = (SELECT max(data_coleta) FROM br_presidencia_comunicabr.municipio)
   doc: 3775
   armadilha: 7550
 
 - id: pgfn_inscricoes_2026t2
   origem: br_pgfn_dividaativa/trimestre_e_retrato_do_estoque
   pergunta: Quantas inscrições em dívida ativa da União estavam em aberto no segundo trimestre de 2026?
-  sql: SELECT count(*) AS v FROM br_pgfn_dividaativa.divida
-  sql2: SELECT count(*) AS v FROM br_pgfn_dividaativa.divida_trimestres WHERE trimestre = (SELECT max(trimestre) FROM br_pgfn_dividaativa.divida_trimestres)
-  doc: 49700000
+  sql: SELECT count(*) AS v FROM br_pgfn_dividaativa.divida_trimestres WHERE trimestre = '2026_trimestre_02'
+  sql2: SELECT sum(n) AS v FROM (SELECT count(*) AS n FROM br_pgfn_dividaativa.divida_trimestres WHERE trimestre = '2026_trimestre_02' GROUP BY UF_DEVEDOR)
+  doc: 49700000  # 2026-11-30: com o 3º trimestre no espelho, `divida` deixou de ser o 2º
   tol: 0,5%
 
 - id: anatel_acessos_dez2024
@@ -305,7 +305,7 @@
   origem: br_ans_operadoras/ressarcimento_em_duas_tabelas
   pergunta: Quanto a ANS cobrou das operadoras de planos de saúde em ressarcimento ao SUS por atendimentos de 2001 a 2025, em reais?
   sql: SELECT sum(VALOR_COBRADO) AS v FROM br_ans_operadoras.ressarcimento_sus_atendimentos
-  doc: 12550000000
+  doc: 12630710292  # remedido 2026-11-30 (era 12,55 bi)
   tol: 0,5%
   armadilha: 25100000000
 
@@ -340,7 +340,7 @@
   origem: br_ibama_embargos_novo/cancelados
   pergunta: Quantos termos de embargo do Ibama foram cancelados?
   sql: SELECT count(*) AS v FROM br_ibama_embargos_novo.termo_embargo WHERE sit_cancelado = 'S'
-  doc: 6307
+  doc: 6393  # remedido 2026-11-30
 
 - id: censo2022_favelas
   origem: br_ibge_censo_2022/favela_e_por_setor
@@ -377,14 +377,14 @@
   pergunta: Quantas empresas (CNPJ básico) existem no cadastro atual da Receita Federal?
   sql: SELECT count(*) AS v FROM br_me_cnpj.empresas
   sql2: SELECT count(*) AS v FROM br_me_cnpj.empresas_historico WHERE fim = (SELECT max(fim) FROM br_me_cnpj.empresas_historico)
-  doc: 70081764
+  doc: 71068586  # remedido 2026-11-30
 
 - id: cnpj_ex_socios
   origem: br_me_cnpj/historico_como_ler
   pergunta: Quantos vínculos de sócio que existiam desde novembro de 2021 já não aparecem no cadastro atual da Receita?
   sql: SELECT count(*) AS v FROM br_me_cnpj.socios_historico WHERE NOT no_ultimo_retrato
   sql2: SELECT count(*) - count(*) FILTER (WHERE no_ultimo_retrato) AS v FROM br_me_cnpj.socios_historico
-  doc: 6681803
+  doc: 6871301  # remedido 2026-11-30
 
 - id: listasuja_empregadores_atual
   origem: br_mte_listasuja/historico_sao_retratos
@@ -399,7 +399,7 @@
   pergunta: Quantas famílias recebiam o Bolsa Família em Nova Friburgo (RJ) em 2025?
   sql: |
     SELECT sum(valor) AS v FROM br_presidencia_comunicabr.municipio
-    WHERE id_municipio = '3303401' AND ano = 2025 AND programa ILIKE 'Bolsa Fam%' AND unidade = 'QTD' AND variavel ILIKE '%fam%'
+    WHERE id_municipio = '3303401' AND ano = 2025 AND programa ILIKE 'Bolsa Fam%' AND unidade = 'QTD' AND variavel ILIKE '%fam%' AND data_coleta = (SELECT max(data_coleta) FROM br_presidencia_comunicabr.municipio)
   doc: 8072
 
 - id: cafir_imoveis_set2025
@@ -413,7 +413,7 @@
   origem: br_rf_cno/snapshot_por_extracao
   pergunta: Quantas obras constam no Cadastro Nacional de Obras (CNO) da Receita, na extração mais recente?
   sql: SELECT count(*) AS v FROM br_rf_cno.microdados WHERE data_extracao = (SELECT max(data_extracao) FROM br_rf_cno.microdados)
-  doc: 3006410
+  doc: 3259913  # remedido 2026-11-30
 
 - id: sicar_imoveis_out2025
   origem: br_sfb_sicar/area_imovel_e_serie_mensal

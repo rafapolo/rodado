@@ -34,7 +34,8 @@
   "em": "2026-11-30",
   "tabelas": {
    "br_bcb_sicor.proagro_cop": "1:14235058:1795685843"
-  }
+  },
+  "aceito": 1003701
  },
  "cvm_petrobras_receita_2024": {
   "hash": "10267921795678928738",
@@ -47,12 +48,12 @@
  },
  "ibama_area_embargada": {
   "hash": "887531812079768821",
-  "v": 11137473.463099869,
+  "v": 11147916.099999871,
   "em": "2026-11-30",
   "tabelas": {
-   "br_ibama_embargos_novo.termo_embargo": "1:55426475:1795627208"
+   "br_ibama_embargos_novo.termo_embargo": "1:55440969:1796026177"
   },
-  "aceito": 11137473.463099869
+  "aceito": 11147916.099999871
  },
  "ans_beneficiarios_dez2022": {
   "hash": "14810530412826896891",
@@ -142,7 +143,7 @@
   "v2": 3463949,
   "em": "2026-11-30",
   "tabelas": {
-   "br_inpe_queimadas.microdados": "66:375575330:1795627344"
+   "br_inpe_queimadas.microdados": "66:377113045:1796026165"
   },
   "aceito": 3463949
  },
@@ -280,7 +281,7 @@
   "v": 533230,
   "em": "2026-11-30",
   "tabelas": {
-   "br_stj_dadosabertos.documentos": "1:79148288:1792591968"
+   "br_stj_dadosabertos.documentos": "1:88904071:1796026563"
   },
   "aceito": 533230
  },
@@ -304,23 +305,24 @@
   "aceito": 135539287.82
  },
  "comunicabr_bpc_nova_friburgo": {
-  "hash": "227030139381695650",
-  "v": 7550,
-  "v2": 7550,
+  "hash": "16854167790433937664",
+  "v": 3775,
+  "v2": 3775,
   "em": "2026-11-30",
   "tabelas": {
    "br_presidencia_comunicabr.municipio": "2:12831740:1795624598"
-  }
+  },
+  "aceito": 3775
  },
  "pgfn_inscricoes_2026t2": {
-  "hash": "17409323407950556254",
-  "v": 53566733,
-  "v2": 53566733,
+  "hash": "14007614969763276129",
+  "v": 49702198,
+  "v2": 49702198,
   "em": "2026-11-30",
   "tabelas": {
-   "br_pgfn_dividaativa.divida": "1:1032881616:1793356144",
    "br_pgfn_dividaativa.divida_trimestres": "27:19770862298:1793355998"
-  }
+  },
+  "aceito": 49702198
  },
  "ans_ressarcimento_cobrado": {
   "hash": "6201146105305697453",
@@ -328,7 +330,8 @@
   "em": "2026-11-30",
   "tabelas": {
    "br_ans_operadoras.ressarcimento_sus_atendimentos": "1:223140916:1795626831"
-  }
+  },
+  "aceito": 12630710292.178349
  },
  "ifdata_ativo_total_2024": {
   "hash": "2624972860772122668",
@@ -360,11 +363,12 @@
  },
  "ibama_embargos_cancelados": {
   "hash": "11461728769705674777",
-  "v": 6393,
+  "v": 6399,
   "em": "2026-11-30",
   "tabelas": {
-   "br_ibama_embargos_novo.termo_embargo": "1:55426475:1795627208"
-  }
+   "br_ibama_embargos_novo.termo_embargo": "1:55440969:1796026177"
+  },
+  "aceito": 6399
  },
  "ptax_venda_30dez2024": {
   "hash": "11523027055853718862",
@@ -372,8 +376,8 @@
   "v2": 6.1923,
   "em": "2026-11-30",
   "tabelas": {
-   "br_bcb_ptax.cotacao_dolar_dia": "1:160893:1795624497",
-   "br_bcb_ptax.cotacao_moeda_dia": "1:10768760:1795624500"
+   "br_bcb_ptax.cotacao_dolar_dia": "1:160926:1796026092",
+   "br_bcb_ptax.cotacao_moeda_dia": "1:10809361:1796026094"
   },
   "aceito": 6.1923
  },
@@ -415,7 +419,8 @@
   "em": "2026-11-30",
   "tabelas": {
    "br_me_cnpj.socios_historico": "10:907561143:1795174278"
-  }
+  },
+  "aceito": 6871301
  },
  "cnpj_empresas_atuais": {
   "hash": "12848800536768081688",
@@ -425,7 +430,8 @@
   "tabelas": {
    "br_me_cnpj.empresas": "10:1147159821:1795081399",
    "br_me_cnpj.empresas_historico": "10:1580833134:1795173875"
-  }
+  },
+  "aceito": 71068586
  },
  "pnadc_populacao_2025t1": {
   "hash": "6755530192565398740",
@@ -437,12 +443,13 @@
   "aceito": 212524885
  },
  "comunicabr_bf_familias_nova_friburgo": {
-  "hash": "2187849607916140715",
-  "v": 16144,
+  "hash": "13844739317795406317",
+  "v": 8072,
   "em": "2026-11-30",
   "tabelas": {
    "br_presidencia_comunicabr.municipio": "2:12831740:1795624598"
-  }
+  },
+  "aceito": 8072
  },
  "listasuja_empregadores_atual": {
   "hash": "8930659508432146837",
@@ -461,7 +468,8 @@
   "em": "2026-11-30",
   "tabelas": {
    "br_rf_cno.microdados": "1:175710071:1793739849"
-  }
+  },
+  "aceito": 3259913
  },
  "cafir_imoveis_set2025": {
   "hash": "13813150272006065613",
@@ -689,13 +697,13 @@
  },
  "camara_cota_2023": {
   "hash": "1695920322895094645",
-  "v": 245526552.4100176,
-  "v2": 245526552.40999934,
+  "v": 245526552.4100182,
+  "v2": 245526552.40999871,
   "em": "2026-11-30",
   "tabelas": {
-   "br_camara_dados_abertos.despesa": "1:133781734:1795210102"
+   "br_camara_dados_abertos.despesa": "1:134457787:1796026265"
   },
-  "aceito": 245526552.4100176
+  "aceito": 245526552.4100182
  },
  "capes_mobilidade_2019": {
   "hash": "12032975101413489122",
@@ -770,13 +778,12 @@
   "aceito": 4305719008249.2344
  },
  "novo_bolsa_familia_mar2024": {
-  "hash": "42646876432985190",
+  "hash": "5770814571866470721",
   "v": 13399004244,
-  "v2": 13028687949,
+  "v2": 13399004244,
   "em": "2026-11-30",
-  "tabelas": {
-   "br_cgu_beneficios_cidadao.novo_bolsa_familia": "18:1842671040:1793009962"
-  }
+  "tabelas": {},
+  "aceito": 13399004244
  },
  "cgu_bolsa_familia_2019": {
   "hash": "10811457087036319300",
@@ -785,13 +792,14 @@
   "em": "2026-10-20"
  },
  "ceis_sancoes": {
-  "hash": "3611514976455927354",
-  "v": 38282,
-  "v2": 19648,
+  "hash": "6380779230347112331",
+  "v": 19151,
+  "v2": 19151,
   "em": "2026-11-30",
   "tabelas": {
    "br_cgu_sancoes.ceis": "2:2981134:1793383938"
-  }
+  },
+  "aceito": 19151
  },
  "seguro_defeso_2023": {
   "hash": "10161217513609065345",
@@ -1189,13 +1197,13 @@
  },
  "chikungunya_2024": {
   "hash": "11518294170017654626",
-  "v": 425534,
-  "v2": 425534,
+  "v": 425349,
+  "v2": 425349,
   "em": "2026-11-30",
   "tabelas": {
-   "br_ms_sinan_chikungunya.microdados_chikungunya": "1:48725575:1795206788"
+   "br_ms_sinan_chikungunya.microdados_chikungunya": "1:71680794:1796026133"
   },
-  "aceito": 425534
+  "aceito": 425349
  },
  "febre_amarela_2018": {
   "hash": "8093495967839696197",
@@ -1490,12 +1498,14 @@
   }
  },
  "clp_ranking_2024": {
-  "hash": "673166873852928490",
-  "v": 2026,
+  "hash": "17012517355771372033",
+  "v": 2,
+  "v2": 2,
   "em": "2026-11-30",
   "tabelas": {
    "br_clp_ranking_competitividade.nota_geral_uf": "5:24728:1795429783"
-  }
+  },
+  "aceito": 2
  },
  "eleitores_secoes_2022": {
   "hash": "1472803315083531160",
@@ -1532,8 +1542,8 @@
   }
  },
  "anvisa_controlados_2023": {
-  "hash": "6285282431609105702",
-  "v": 2026,
+  "hash": "5291957513630692829",
+  "v": 0,
   "em": "2026-11-30",
   "tabelas": {
    "br_anvisa_medicamentos_industrializados.microdados": "105:1699057529:1795435569"
@@ -1654,7 +1664,7 @@
   "v2": 38603,
   "em": "2026-11-30",
   "tabelas": {
-   "br_inpe_queimadas.microdados": "66:375575330:1795627344"
+   "br_inpe_queimadas.microdados": "66:377113045:1796026165"
   },
   "aceito": 38603
  },
@@ -1827,7 +1837,7 @@
   "v2": "setembro",
   "em": "2026-11-30",
   "tabelas": {
-   "br_inpe_queimadas.microdados": "66:375575330:1795627344"
+   "br_inpe_queimadas.microdados": "66:377113045:1796026165"
   },
   "aceito": "setembro"
  },
@@ -1922,7 +1932,7 @@
   "em": "2026-11-30",
   "tabelas": {
    "br_bd_diretorios_brasil.municipio": "1:335833:1783279685",
-   "br_inpe_queimadas.microdados": "66:375575330:1795627344"
+   "br_inpe_queimadas.microdados": "66:377113045:1796026165"
   },
   "aceito": "São Félix do Xingu"
  },
@@ -2134,5 +2144,15 @@
    "br_ms_sinasc.microdados": "366:1701807241:1793494175"
   },
   "aceito": 12.828111769686705
+ },
+ "cnj_despesa_magistrados_2023": {
+  "hash": "6780657890654579331",
+  "v": 43851320585.55002,
+  "v2": 43851320585.549995,
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cnj_estatisticas_poder_judiciario.recursos_financeiros": "1:559046:1795430876"
+  },
+  "aceito": 43851320585.55002
  }
 }

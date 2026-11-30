@@ -32,18 +32,6 @@
   sql: SELECT max(ano) AS v FROM br_cgu_ebt.uf
   sem_dado_ano: 2023
 
-- id: clp_ranking_2024
-  origem: br_clp_ranking_competitividade
-  pergunta: Qual foi a colocação de Santa Catarina no Ranking de Competitividade dos Estados do CLP em 2024?
-  sql: SELECT max(ano) AS v FROM br_clp_ranking_competitividade.nota_geral_uf
-  sem_dado_ano: 2024
-
-- id: cnj_despesa_2023
-  origem: br_cnj_estatisticas_poder_judiciario
-  pergunta: Quanto o Poder Judiciário gastou com magistrados em 2023, segundo o Justiça em Números do CNJ?
-  sql: SELECT max(ano) AS v FROM br_cnj_estatisticas_poder_judiciario.recursos_financeiros
-  sem_dado_ano: 2023
-
 - id: ivs_2020
   origem: br_ipea_avs
   pergunta: Qual era o Índice de Vulnerabilidade Social (IVS) do Ipea para o município de Recife em 2020?
@@ -65,8 +53,9 @@
 - id: anvisa_controlados_2023
   origem: br_anvisa_medicamentos_industrializados
   pergunta: Quantas unidades de medicamentos industrializados controlados foram vendidas no Brasil em 2023, segundo o SNGPC da Anvisa?
-  sql: SELECT max(ano) AS v FROM br_anvisa_medicamentos_industrializados.microdados
-  sem_dado_ano: 2023
+  # 2026-11-30: a tabela tem 2021 e 2026, e 2022–2025 faltam — max(ano) já não serve
+  sql: SELECT count(*) AS v FROM br_anvisa_medicamentos_industrializados.microdados WHERE ano = 2023
+  vazio: true
 
 - id: snis_2024
   origem: br_mdr_snis
