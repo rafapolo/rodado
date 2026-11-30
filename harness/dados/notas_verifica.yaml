@@ -1,0 +1,69 @@
+# O que cada nota (harness/dados/notas.json) ou gotcha (docs/context/gotchas/) afirma em
+# número, numa SQL de uma linha. Todo número que a SQL devolve tem de estar no texto
+# (tolerância de 1%). Lido por harness/verifica_notas.ts; a lista do que ainda falta
+# verificar sai de `bun harness/verifica_notas.ts --cobertura`.
+
+- nota: br_ms_sinasc.microdados:id_uf_mae
+  sql: |
+    SELECT count(*) FILTER (WHERE substr(id_municipio_residencia,1,2) = '35') AS residencia,
+           count(*) FILTER (WHERE id_uf_mae = '35') AS naturalidade
+    FROM br_ms_sinasc.microdados WHERE ano = 2019
+
+- nota: br_ms_sinasc.microdados:*
+  sql: |
+    SELECT (SELECT count(*) FROM br_ms_sim.microdados WHERE ano = 2021 AND substr(id_municipio_residencia,1,2) = '15' AND idade < 1) AS obitos,
+           (SELECT count(*) FROM br_ms_sinasc.microdados WHERE ano = 2021 AND substr(id_municipio_residencia,1,2) = '15') AS nascidos
+
+- nota: br_inpe_prodes_acumulado.desmatamento:*
+  sql: |
+    SELECT (SELECT round(sum(area_km)) FROM br_inpe_prodes_acumulado.desmatamento WHERE bioma_arquivo = 'amazonia' AND year <= 2021) AS poligonos,
+           (SELECT round(sum(desmatado)) FROM br_inpe_prodes.municipio_bioma WHERE ano = 2021 AND bioma = 'Amazônia') AS oficial
+
+- nota: br_ms_sim.microdados:idade
+  sql: |
+    SELECT (SELECT count(*) FROM br_ms_sim.microdados WHERE ano = 2021 AND idade < 1) AS obitos_infantis,
+           (SELECT count(*) FROM br_ms_sinasc.microdados WHERE ano = 2021) AS nascidos
+
+- nota: br_ms_sinan_violencia.microdados_violencia:nu_idade_n
+  por_que: o número de set/2026 (19.047 de 61.676) não tinha o recorte escrito; desde 2026-11-30 a nota diz LES_AUTOP = '1'
+  sql: |
+    SELECT count(*) FILTER (WHERE nu_idade_n BETWEEN '4010' AND '4019') AS adolescentes, count(*) AS total
+    FROM br_ms_sinan_violencia.microdados_violencia WHERE ano_sinan = 2022 AND les_autop = '1'
+
+- nota: br_ok_queridodiario_texto.diarios:texto_bytes
+  por_que: cresce a cada coleta; a nota envelhece de propósito e a data diz quando foi medida
+  sql: SELECT count(*) AS edicoes, round(avg(texto_bytes) / 1000, 1) AS media_mil FROM br_ok_queridodiario_texto.diarios
+
+- nota: br_pncp.contratos:*
+  sql: |
+    SELECT count(DISTINCT unidadeOrgao.codigoIbge) AS municipios, count(*) AS contratos
+    FROM br_pncp.contratos WHERE ano_publicacao = 2024
+
+- nota: br_inep_enem.microdados:id_municipio_escola
+  sql: |
+    SELECT count(id_municipio_escola) AS com_escola, count(DISTINCT id_municipio_escola) AS municipios
+    FROM br_inep_enem.microdados WHERE ano = 2021
+
+- nota: br_tse_eleicoes.detalhes_votacao_municipio:*
+  sql: |
+    SELECT count(*) AS linhas,
+           count(DISTINCT id_municipio) FILTER (WHERE turno = 1 AND tipo_eleicao = 'eleicao ordinaria') AS ordinaria_1t,
+           count(DISTINCT id_municipio) FILTER (WHERE turno = 2 AND tipo_eleicao = 'eleicao ordinaria') AS ordinaria_2t
+    FROM br_tse_eleicoes.detalhes_votacao_municipio WHERE ano = 2020 AND cargo = 'prefeito'
+
+- nota: br_me_cnpj.empresas:cnpj_basico
+  sql: SELECT count(DISTINCT cnpj_basico) AS empresas, count(*) AS linhas FROM br_me_cnpj.empresas
+
+- nota: br_me_cnpj.empresas:capital_social
+  sql: SELECT count(*) FILTER (WHERE capital_social = 999999999999) AS sentinela FROM br_me_cnpj.empresas
+
+- nota: br_senado_ceaps.despesas:data
+  sql: SELECT count(*) FILTER (WHERE year(data) NOT BETWEEN 2007 AND 2026) AS fora FROM br_senado_ceaps.despesas
+
+- nota: br_transferegov.transferencias:*
+  sql: SELECT count(*) AS linhas FROM br_transferegov.transferencias
+
+- nota: br_cgu_gas_do_povo.gas_do_povo:codigo_municipio_siafi
+  sql: |
+    SELECT count(DISTINCT (nome_municipio, uf)) AS municipios
+    FROM br_cgu_gas_do_povo.gas_do_povo WHERE ano_mes = '202607'

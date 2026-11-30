@@ -81,7 +81,7 @@
   "br_ms_sinan_violencia.microdados_violencia": {
     "id_municip": "município de NOTIFICAÇÃO, 6 dígitos (VARCHAR) — igualar com id_municipio de 7 dá 0 linhas; converta por br_bd_diretorios_brasil.municipio.id_municipio_6",
     "id_mn_resi": "município de RESIDÊNCIA da vítima, 6 dígitos (VARCHAR) — converta por br_bd_diretorios_brasil.municipio.id_municipio_6 antes de juntar com tabela de 7 dígitos",
-    "nu_idade_n": "idade CODIFICADA (VARCHAR): 1º dígito é a unidade (1 hora, 2 dia, 3 mês, 4 ano), o resto a quantidade — '4015' = 15 anos. Adolescentes 10–19: NU_IDADE_N BETWEEN '4010' AND '4019' (2022: 19.047 das 61.676 lesões autoprovocadas)",
+    "nu_idade_n": "idade CODIFICADA (VARCHAR): 1º dígito é a unidade (1 hora, 2 dia, 3 mês, 4 ano), o resto a quantidade — '4015' = 15 anos. Adolescentes 10–19: NU_IDADE_N BETWEEN '4010' AND '4019' (2022, LES_AUTOP = '1': 43.776 das 140.156 lesões autoprovocadas)",
     "nu_ano": "VAZIO ('') em 100% de 2020 — WHERE NU_ANO='2020' dá zero linha e CAST(NU_ANO AS INT) falha. Filtre ano por ano_sinan (BIGINT, certo em todos os anos)",
     "les_autop": "lesão autoprovocada: '1' sim, '2' não, '8' não se aplica, '9' ignorado, '' vazio (VARCHAR)"
   },
@@ -99,7 +99,7 @@
   },
   "br_ok_queridodiario_texto.diarios": {
     "territory_id": "BIGINT aqui (VARCHAR na br_ok_queridodiario.diarios): CAST(territory_id AS VARCHAR) = id_municipio",
-    "texto_bytes": "tamanho do texto da edição em bytes — 231.897 edições, média 60,6 mil"
+    "texto_bytes": "tamanho do texto da edição em bytes — 320.422 edições, média 61,1 mil (2026-11-30)"
   },
   "br_pncp.contratos": {
     "*": "município do órgão contratante em unidadeOrgao.codigoIbge (id_municipio de 7 dígitos, VARCHAR; 3.550 municípios em 2024) — orgaoEntidade não tem código de município. Fornecedor = niFornecedor; partição ano_publicacao · as colunas codigoIbge, municipioNome, ufSigla, cnpj, razaoSocial, id, nome da lista são CAMPOS de struct (unidadeOrgao, orgaoEntidade, tipoContrato, categoriaProcesso): c.unidadeOrgao.codigoIbge — 662.847 de 662.847 contratos de 2024 preenchidos (2026-09-27)",
@@ -155,7 +155,7 @@
     "ivs": "o Índice de Vulnerabilidade Social (0 a 1, maior = mais vulnerável); ivs_infraestrutura_urbana, ivs_capital_humano e ivs_renda_trabalho são as três dimensões dele. proporcao_vulnerabilidade_socioeconomica é outro indicador (% de pessoas), não o IVS"
   },
   "br_tse_eleicoes.detalhes_votacao_municipio": {
-    "*": "uma linha por município e turno (prefeito 2020: 5.661 linhas, 5.568 municípios no 1º turno, 66 no 2º): comparecimento, votos válidos, brancos e nulos do MUNICÍPIO — não tem voto de candidato. Margem entre 1º e 2º colocados sai de resultados_candidato_municipio.votos (turno = 1)"
+    "*": "uma linha por município e turno (prefeito 2020: 5.727 linhas — 5.567 municípios na eleição ordinária do 1º turno e 57 no 2º, o resto são eleições suplementares até 2023: filtre tipo_eleicao = 'eleicao ordinaria'): comparecimento, votos válidos, brancos e nulos do MUNICÍPIO — não tem voto de candidato. Margem entre 1º e 2º colocados sai de resultados_candidato_municipio.votos (turno = 1)"
   },
   "br_tse_filiacao_partidaria.microdados": {
     "*": "FILIADOS a partido (17,2M), não candidatos nem eleitos. Sobrenome/dinastia entre ELEITOS: br_tse_eleicoes.resultados_candidato (resultado eleito) JOIN br_tse_eleicoes.candidatos ON ano, sigla_uf e sequencial = sequencial_candidato, pelo nome — vereadores eleitos 2020: 58.143, todos com nome, 5.565 municípios (2026-09-27)"

@@ -26,6 +26,7 @@ import { comandoPi, SESSOES } from "./pi.ts";
 import { carregaCasos, N_INALCANCAVEL } from "./casos.ts";
 import { confere as confereFrescor, textoRelato } from "./frescor.ts";
 import { remede } from "./gabaritos.ts";
+import { verifica as verificaNotas } from "./verifica_notas.ts";
 import { coeficientes, julgaR } from "./rejulga.ts";
 
 /**
@@ -320,6 +321,10 @@ if (import.meta.main) {
     for (const t of g.trocas) console.log(`régua: MUDOU — ${t} (placar desta pergunta não é comparável com rodadas anteriores)`);
     const fora = g.recusados.filter((x) => !x.includes("não medido"));
     if (fora.length) console.log(`régua: ${fora.length} caso(s) fora até alguém olhar — bun harness/gabaritos.ts`);
+    // e as notas: só avisa — nota é conhecimento, quem reescreve é gente
+    const n = await verificaNotas();
+    for (const x of n.velhas) console.log(`notas: VELHA — ${x}`);
+    for (const x of n.erros) console.log(`notas: ERRO na verificação — ${x}`);
   }
   console.log("conferindo o boot do servidor…");
   if (!await confereBoot()) {

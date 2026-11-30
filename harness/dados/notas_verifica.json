@@ -1,0 +1,184 @@
+{
+ "nota:br_ms_sinasc.microdados:id_uf_mae": {
+  "hash": "670062058543434095",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sinasc.microdados": "366:1701807241:1793494175"
+  },
+  "ok": true,
+  "valores": [
+   583183,
+   494937
+  ],
+  "falta": []
+ },
+ "nota:br_ms_sinasc.microdados:*": {
+  "hash": "2891379326557964733",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sim.microdados": "146:1200910473:1793383457",
+   "br_ms_sinasc.microdados": "366:1701807241:1793494175"
+  },
+  "ok": true,
+  "valores": [
+   2013,
+   137128
+  ],
+  "falta": []
+ },
+ "nota:br_inpe_prodes_acumulado.desmatamento:*": {
+  "hash": "17684921637578365474",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_inpe_prodes.municipio_bioma": "1:883112:1783289822",
+   "br_inpe_prodes_acumulado.desmatamento": "7:386648131:1788533053"
+  },
+  "ok": true,
+  "valores": [
+   103504,
+   755198
+  ],
+  "falta": []
+ },
+ "nota:br_ms_sim.microdados:idade": {
+  "hash": "16305852738639896713",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sim.microdados": "146:1200910473:1793383457",
+   "br_ms_sinasc.microdados": "366:1701807241:1793494175"
+  },
+  "ok": true,
+  "valores": [
+   31682,
+   2677097
+  ],
+  "falta": []
+ },
+ "nota:br_ms_sinan_violencia.microdados_violencia:nu_idade_n": {
+  "hash": "7455990945273114987",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ms_sinan_violencia.microdados_violencia": "1:166013077:1793471831"
+  },
+  "ok": true,
+  "valores": [
+   43776,
+   140156
+  ],
+  "falta": []
+ },
+ "nota:br_ok_queridodiario_texto.diarios:texto_bytes": {
+  "hash": "7871737038976934266",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_ok_queridodiario_texto.diarios": "989:3317869093:1792591462"
+  },
+  "ok": true,
+  "valores": [
+   320422,
+   61.1
+  ],
+  "falta": []
+ },
+ "nota:br_pncp.contratos:*": {
+  "hash": "10090947101589564164",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_pncp.contratos": "9:468542135:1795685813"
+  },
+  "ok": true,
+  "valores": [
+   3550,
+   662847
+  ],
+  "falta": []
+ },
+ "nota:br_inep_enem.microdados:id_municipio_escola": {
+  "hash": "2202033863198106969",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_inep_enem.microdados": "845:6279735851:1783288985"
+  },
+  "ok": true,
+  "valores": [
+   813806,
+   5538
+  ],
+  "falta": []
+ },
+ "nota:br_tse_eleicoes.detalhes_votacao_municipio:*": {
+  "hash": "9387441588569036423",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_tse_eleicoes.detalhes_votacao_municipio": "1:19262272:1793191600"
+  },
+  "ok": true,
+  "valores": [
+   5727,
+   5567,
+   57
+  ],
+  "falta": []
+ },
+ "nota:br_me_cnpj.empresas:cnpj_basico": {
+  "hash": "6472405224485957208",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_me_cnpj.empresas": "10:1147159821:1795081399"
+  },
+  "ok": true,
+  "valores": [
+   71068585,
+   71068586
+  ],
+  "falta": []
+ },
+ "nota:br_me_cnpj.empresas:capital_social": {
+  "hash": "6046738782118404664",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_me_cnpj.empresas": "10:1147159821:1795081399"
+  },
+  "ok": true,
+  "valores": [
+   124
+  ],
+  "falta": []
+ },
+ "nota:br_senado_ceaps.despesas:data": {
+  "hash": "12090387698703870121",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_senado_ceaps.despesas": "1:10313868:1793356495"
+  },
+  "ok": true,
+  "valores": [
+   108
+  ],
+  "falta": []
+ },
+ "nota:br_transferegov.transferencias:*": {
+  "hash": "18070572162327947153",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_transferegov.transferencias": "1:66445:1792591970"
+  },
+  "ok": true,
+  "valores": [
+   4248
+  ],
+  "falta": []
+ },
+ "nota:br_cgu_gas_do_povo.gas_do_povo:codigo_municipio_siafi": {
+  "hash": "8464636437203542276",
+  "em": "2026-11-30",
+  "tabelas": {
+   "br_cgu_gas_do_povo.gas_do_povo": "10:436413002:1793471789"
+  },
+  "ok": true,
+  "valores": [
+   5553
+  ],
+  "falta": []
+ }
+}
