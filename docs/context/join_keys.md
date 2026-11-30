@@ -313,7 +313,14 @@ SIAFI municipality code (4 digits, text with leading zero), used by the CGU soci
 - Filter one month (or one year) before aggregating Bolsa Família and Pé-de-Meia — hundreds of millions of rows — and aggregate on `pagamento`, not on the view.
 
 ```sql
-WITH mun AS (SELECT DISTINCT id_municipio_rf, id_municipio, nome, sigla_uf       FROM br_bd_diretorios_brasil.municipio WHERE id_municipio_rf IS NOT NULL) SELECT m.id_municipio, m.nome, sum(p.valor_parcela) AS total FROM br_cgu_seguro_defeso.pagamento       p JOIN mun m ON try_cast(p.codigo_municipio_siafi AS INTEGER) = m.id_municipio_rf WHERE p.mes_referencia       LIKE '2024%' GROUP BY 1, 2
+WITH mun AS (SELECT DISTINCT id_municipio_rf, id_municipio, nome, sigla_uf
+             FROM br_bd_diretorios_brasil.municipio
+             WHERE id_municipio_rf IS NOT NULL)
+SELECT m.id_municipio, m.nome, sum(p.valor_parcela) AS total
+FROM br_cgu_seguro_defeso.pagamento p
+JOIN mun m ON try_cast(p.codigo_municipio_siafi AS INTEGER) = m.id_municipio_rf
+WHERE p.mes_referencia LIKE '2024%'
+GROUP BY 1, 2
 ```
 
 ### `id_municipio_6` — 7 tables
