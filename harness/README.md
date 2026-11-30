@@ -496,6 +496,50 @@ O que fica:
 São 10 casos com uma rodada cada. As remedições da B19 mostram oscilação grande
 de um caso para outro, então o +3 é sinal, não medida fina.
 
+## Frescor — cache, régua e notas seguem o espelho (2026-11-30)
+
+Uma noite de 4 passadas das 55 diretas (Gemma puro, para medir se valia treinar
+um LoRA) deu 6 perguntas que nunca acertavam. Nenhuma era hábito do modelo:
+
+| causa | casos | o que estava velho |
+|---|---|---|
+| cache do harness | 2 | `anos.json` sem regerar desde 27/09 (149 tabelas atrás): "o PIB municipal só vai até 2021" |
+| régua | 1 | o SIM 2022 definitivo levou os óbitos 2015→2022 de +19,21% a +22,16% — o modelo estava certo |
+| conhecimento | 3 | `id_uf_mae` é naturalidade; óbito infantil procurado no SINASC; polígonos do PRODES somados como estoque |
+
+Na mesma conferência, o schema local tinha 261 datasets contra 353 do main.
+Tudo que copia o espelho envelhece calado. Agora cada cópia guarda a
+**impressão digital** das tabelas de onde saiu — arquivos, bytes e mtime dos
+parquet, um `find` de 0,3 s no beelink, sem depender do catálogo nem do
+registro de promoções (que não viu as recargas do SIM, do PIB e do SINASC) — e
+o `lote.ts` confere as três coisas antes de cada rodada:
+
+- **`frescor.ts`** regera só o que saiu de tabela que mudou: schema (copiado do
+  main), catálogo, anos, valores (recalculados sob demanda), dicionários e
+  `persona.md`. Avisa quando o `catalog.parquet` do beelink é mais velho que a
+  tabela mais nova.
+- **`gabaritos.ts`** remede o gabarito de tabela que mudou. As 55 diretas saíram
+  dos TSVs escritos à mão para `dados/diretas/*.yaml`, com `sql` e `sql2`, e
+  geram os mesmos TSVs. Vias concordam no número novo: o gabarito muda, a troca
+  vai para `dados/gabaritos/mudancas.jsonl` e a rodada avisa que aquele placar
+  não é comparável. Discordam: o caso sai até alguém olhar — atualizar com uma
+  via só faria a régua aprender o bug de um sync.
+- **`verifica_notas.ts`** roda, para cada nota ou gotcha com número, uma SQL
+  cujo resultado tem de estar no texto. Não reescreve nada: nota é conhecimento.
+  Na primeira passada, 3 de 14 estavam velhas (Querido Diário cresceu 38%, o TSE
+  ganhou eleições suplementares até 2023, o recorte do SINAN não estava escrito).
+  `--cobertura` lista as que ainda não têm SQL.
+- **`nunca.ts`** monta o rascunho da próxima nota: para cada pergunta que nunca
+  acerta, a última consulta do modelo ao lado da SQL do gabarito e as tabelas
+  que o gabarito usa e o modelo nunca abriu.
+
+A skill `dataset-novo` chama os três depois de cada dataset, para os caches
+commitados não envelhecerem entre uma rodada e outra.
+
+Uma nota lida não bastou no PRODES: o modelo leu "somar os polígonos NÃO dá o
+estoque" e somou. Virou alerta no resultado (`alertasDeSanidade`), junto com
+`id_uf_mae` e óbito procurado no SINASC — a mesma lição de "Remedições da B19".
+
 ## Módulos
 
 | Arquivo | Papel |
