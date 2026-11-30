@@ -12,7 +12,7 @@ gotchas:
     tabelas: [microdados_governo_federal, microdados_defesa_civil]
     colunas: [cpf_portador]
     severidade: silencioso
-    verificado: "governo federal 1.089.902 de 1.351.203; defesa civil 111.706 de 125.493 linhas completadas — medido 2026-10-07"
+    verificado: "com CPF completo: governo federal 1.253.303 de 1.546.945; defesa civil 117.990 de 132.622 linhas com CPF — medido 2026-11-30"
   - id: linhas_repetidas_e_sigilo
     resumo: "microdados_governo_federal tem linhas totalmente repetidas (1,80 mi linhas, 1,55 mi distintas) e 346.581 transações sigilosas (R$ 440 mi) sem portador nem data. Somar por linha dá R$ 917 mi; com select distinct * R$ 629 mi. Tire as sigilosas (transacao <> 'Informações protegidas por sigilo') antes de qualquer análise por pessoa, favorecido ou data."
     detalhe: >

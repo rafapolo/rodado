@@ -12,7 +12,7 @@ gotchas:
     tabelas: [pe_de_meia]
     colunas: [cpf_responsavel, cpf_beneficiario]
     severidade: silencioso
-    verificado: "cpf_responsavel 41.171.919 de 62.611.892; cpf_beneficiario 5.173.414 de 14.001.562 linhas completadas — medido 2026-10-07"
+    verificado: "com CPF completo, na view: cpf_responsavel 54.972.538 de 84.118.706; cpf_beneficiario 6.578.509 de 18.640.243 linhas com CPF; nas tabelas de pessoa: 6.259.490 responsáveis e 1.429.798 beneficiários — medido 2026-11-30"
   - id: agregue_pela_pagamento
     resumo: "pe_de_meia é uma view (pagamento JOIN beneficiario JOIN responsavel). Soma, contagem e agrupamento sem nome/CPF/NIS vão direto na pagamento: pela view os dois joins custam ~19x mais."
     detalhe: >

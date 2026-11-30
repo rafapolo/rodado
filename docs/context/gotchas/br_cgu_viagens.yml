@@ -12,4 +12,4 @@ gotchas:
     tabelas: [viagem]
     colunas: [cpf_viajante]
     severidade: silencioso
-    verificado: "7.110.185 de 8.498.650 linhas completadas — medido 2026-10-07"
+    verificado: "com CPF completo: 7.177.546 de 8.578.000 linhas com CPF — medido 2026-11-30"

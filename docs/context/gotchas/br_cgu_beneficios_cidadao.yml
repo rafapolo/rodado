@@ -12,7 +12,7 @@ gotchas:
     tabelas: [auxilio_emergencial, bpc]
     colunas: [cpf_responsavel, cpf_beneficiario, cpf_representante]
     severidade: silencioso
-    verificado: "cpf_responsavel 105.881.828 de 160.840.838; cpf_beneficiario 2.344.315 dos 37.981.027 que setembro deixou; bpc.cpf_representante 208.707.374 de 346.357.411 linhas completadas — medido 2026-10-07"
+    verificado: "com CPF completo: auxilio_emergencial.cpf_responsavel 105.881.828 de 160.840.838 e cpf_beneficiario 455.500.183 de 491.136.014 linhas; bpc.cpf_representante 264.332.642 de 435.784.111 linhas com CPF — medido 2026-11-30"
   - id: ordenada_pela_chave
     resumo: "Cada arquivo destas tabelas está ordenado pela chave da pessoa: nis_favorecido em novo_bolsa_familia, bolsa_familia_pagamento, bpc e auxilio_brasil; cpf_beneficiario em auxilio_emergencial. Filtre pela coluna crua (= ou IN): o min/max dos row groups pula quase tudo. Função em volta da coluna (regexp_replace, lpad, LIKE '%...') lê a tabela inteira."
     tabelas: [novo_bolsa_familia, bolsa_familia_pagamento, bpc, auxilio_brasil, auxilio_emergencial]

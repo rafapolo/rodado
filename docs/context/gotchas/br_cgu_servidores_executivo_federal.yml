@@ -12,7 +12,7 @@ gotchas:
     tabelas: [cadastro_pensionistas]
     colunas: [cpf_instituidor_pensao, cpf_representante_legal]
     severidade: silencioso
-    verificado: "instituidor 16.473.155 de 24.628.365; representante 1.271.733 de 1.702.995 linhas completadas — medido 2026-10-07"
+    verificado: "com CPF completo em cadastro_pensionistas: instituidor 21.364.079 de 31.840.454; representante 1.559.585 de 2.084.515 linhas com CPF — medido 2026-11-30"
   - id: ordenada_pela_chave
     resumo: "cadastro_servidores, cadastro_aposentados, cadastro_pensionistas e remuneracao estão ordenadas por cpf: filtre pela coluna crua (= ou IN) e o min/max dos row groups pula quase tudo. Função em volta da coluna (regexp_replace, LIKE '%...') lê a tabela inteira."
     tabelas: [cadastro_servidores, cadastro_aposentados, cadastro_pensionistas, remuneracao]
