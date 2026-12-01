@@ -9,7 +9,7 @@ conferimos a fonte (esse registro não existe).
 o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset minúsculo.
 `0 B` = só view ou tabela nativa do `.duckdb`, sem parquet.
 
-354 datasets, 2402 tabelas.
+356 datasets, 2406 tabelas.
 
 | dataset | tabelas | tamanho | linhas | updated_at |
 |---|---:|---:|---:|---|
@@ -177,6 +177,8 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_ipea_acesso_oportunidades` | 1 | 18,4 MB | 336.427 | 2026-07-09 |
 | `br_ipea_atlasviolencia` | 2 | 23,8 KB | 3.006 | 2026-08-27 |
 | `br_ipea_avs` | 1 | 37,1 MB | 319.681 | 2026-07-06 |
+| `br_mapa_psr` | 2 | 77,7 MB | 1.712.422 | 2026-12-01 |
+| `br_mapa_zarc` | 2 | 29,7 MB | 9.612.819 | 2026-12-01 |
 | `br_mapbiomas_estatisticas` | 7 | 42,0 MB | 4.393.055 | 2026-10-07 |
 | `br_mc_indicadores` | 1 | 9,9 MB | 1.118.855 | 2026-07-09 |
 | `br_mcid_mcmv` | 2 | 8,3 MB | 821.795 | 2026-11-04 |

@@ -2,7 +2,7 @@
 
 **Gerado por `scripts/gera_catalog_md.py`, a partir de `_rodado_metadata/catalog.parquet` — não editar à mão.** Descrições vêm de `docs/context/dataset_descriptions.yaml`; a coluna Dado até vem de `docs/context/dataset_freshness.yaml` (curado, só ~6 datasets por enquanto — vazio não significa "sem gap", significa "não conferido ainda"). Editar os YAML e regenerar (`build_metadata_catalog.py` → `gera_catalog_md.py`), nunca este arquivo.
 
-**355 datasets, 2.403 tabelas, 37.091.982.330 linhas.** 14 com data de frescor conferida (de 355).
+**357 datasets, 2.407 tabelas, 37.103.307.571 linhas.** 16 com data de frescor conferida (de 357).
 
 | Dataset | Descrição | Tabelas | Linhas | Dado até | Fonte |
 |---|---|---:|---:|---|---|
@@ -171,6 +171,8 @@
 | `br_ipea_acesso_oportunidades` | IPEA — grade H3 das 20 maiores cidades, 2019: população por renda e raça e contagem de escolas e unidades de saúde por hexágono (sem os indicadores de tempo de acesso) | 1 | 336.427 | — | Base dos Dados |
 | `br_ipea_atlasviolencia` | IPEA — Atlas da Violência, indicadores de homicídio e letalidade | 2 | 3.006 | — | Atlas da Violência (IPEA) |
 | `br_ipea_avs` | IPEA — Atlas da Vulnerabilidade Social | 1 | 319.681 | — | Base dos Dados |
+| `br_mapa_psr` | MAPA — PSR, apólices de seguro rural subvencionadas (SISSER) por município, cultura e ano, 2006–2025: área, valor segurado, prêmio, subvenção e indenização | 2 | 1.712.422 | 2025-08-21 | MAPA — PSR, apólices subvencionadas do SISSER, 2006 a 2025 |
+| `br_mapa_zarc` | MAPA — ZARC, tábua de risco do zoneamento agrícola de risco climático por safra, cultura, município, solo, ciclo e decêndio de plantio, 2016/17–2026/27 e perenes | 2 | 9.612.819 | 2026-07-01 | MAPA — ZARC, tábua de risco do zoneamento agrícola de risco climático (safras 2016/2017 a 2026/2027, perenes, olerícolas e sem safra) |
 | `br_mapbiomas_estatisticas` | MapBiomas — estatísticas de cobertura e transição de uso do solo | 7 | 4.393.055 | — | MapBiomas — cobertura por município, coleção 11 |
 | `br_mc_indicadores` | Ministério da Cidadania — Bolsa Família e CadÚnico por município e mês (famílias, pessoas, valor pago), 2004 a set/2020 | 1 | 1.118.855 | — | Base dos Dados |
 | `br_mcid_mcmv` | Ministério das Cidades — Minha Casa Minha Vida: financiamento FGTS por município e empreendimentos subsidiados | 2 | 821.795 | — | Ministério das Cidades — Minha Casa Minha Vida (financiamento FGTS por município e empreendimentos subsidiados) |
@@ -178,8 +180,8 @@
 | `br_mds_cadunico` | CadÚnico (MDS) — indicadores municipais mensais do Cadastro Único e Bolsa Família | 2 | 350.069.349 | — | CadÚnico — indicadores municipais (VIS DATA 3, MDS/SAGI) |
 | `br_me_caged` | Ministério do Trabalho — CAGED, movimentação de empregos formais (admissões/demissões) | 6 | 770.758.064 | — | Base dos Dados |
 | `br_me_clima_organizacional` | Ministério da Economia — pesquisa de clima organizacional no serviço público | 1 | 16.436 | — | Base dos Dados |
-| `br_me_cno` | Cadastro Nacional de Obras (CNO) — obras e vínculos de trabalhadores da construção | 3 | 1.020.894 | — | Sem procedência registrada |
-| `br_me_cnpj` | Receita Federal — cadastro completo de empresas, estabelecimentos, sócios e Simples Nacional | 8 | 540.938.835 | 2026-11-01 | Sem procedência registrada |
+| `br_me_cno` | Cadastro Nacional de Obras (CNO) — obras e vínculos de trabalhadores da construção | 3 | 1.020.894 | — | Base dos Dados |
+| `br_me_cnpj` | Receita Federal — cadastro completo de empresas, estabelecimentos, sócios e Simples Nacional | 8 | 540.938.835 | 2026-11-01 | Base dos Dados |
 | `br_me_comex_stat` | Comex Stat — exportação e importação por município e NCM | 5 | 137.615.726 | — | Base dos Dados |
 | `br_me_estoque_divida_publica` | Tesouro Nacional — estoque da dívida pública federal | 1 | 166.082 | — | Tesouro Nacional — estoque da Dívida Pública Federal por título, mensal (2017-09 a 2026-09) |
 | `br_me_exportadoras_importadoras` | dicionário de empresas exportadoras e importadoras | 1 | 3 | — | Base dos Dados |
@@ -223,52 +225,52 @@
 | `br_ms_sih` | SIH/SUS — Autorizações de Internação Hospitalar (AIH) | 3 | 2.848.310.544 | 2026-07-31 | Base dos Dados |
 | `br_ms_sim` | SIM — Sistema de Informações sobre Mortalidade | 6 | 107.245.069 | — | Base dos Dados |
 | `br_ms_sinan` | SINAN — notificação compulsória de dengue e influenza/SRAG | 3 | 37.179.100 | — | Base dos Dados |
-| `br_ms_sinan_acidente_trabalho_grave` | SINAN — notificação compulsória de acidente de trabalho grave (microdados do FTP do DataSUS) | 1 | 3.739.881 | — | Sem procedência registrada |
-| `br_ms_sinan_acidente_trabalho_material_biologico` | SINAN — notificação compulsória de acidente de trabalho com material biológico (microdados do FTP do DataSUS) | 1 | 1.142.363 | — | Sem procedência registrada |
-| `br_ms_sinan_animais_peconhentos` | SINAN — notificação compulsória de acidentes por animais peçonhentos (microdados do FTP do DataSUS) | 1 | 4.441.546 | — | Sem procedência registrada |
-| `br_ms_sinan_atendimento_antirrabico` | SINAN — notificação compulsória de atendimento antirrábico humano (microdados do FTP do DataSUS) | 1 | 12.776.652 | — | Sem procedência registrada |
-| `br_ms_sinan_botulismo` | SINAN — notificação compulsória de botulismo (microdados do FTP do DataSUS) | 1 | 618 | — | Sem procedência registrada |
-| `br_ms_sinan_chagas` | SINAN — notificação compulsória de doença de Chagas aguda (microdados do FTP do DataSUS) | 1 | 87.636 | — | Sem procedência registrada |
+| `br_ms_sinan_acidente_trabalho_grave` | SINAN — notificação compulsória de acidente de trabalho grave (microdados do FTP do DataSUS) | 1 | 3.739.881 | — | Base dos Dados |
+| `br_ms_sinan_acidente_trabalho_material_biologico` | SINAN — notificação compulsória de acidente de trabalho com material biológico (microdados do FTP do DataSUS) | 1 | 1.142.363 | — | Base dos Dados |
+| `br_ms_sinan_animais_peconhentos` | SINAN — notificação compulsória de acidentes por animais peçonhentos (microdados do FTP do DataSUS) | 1 | 4.441.546 | — | Base dos Dados |
+| `br_ms_sinan_atendimento_antirrabico` | SINAN — notificação compulsória de atendimento antirrábico humano (microdados do FTP do DataSUS) | 1 | 12.776.652 | — | Base dos Dados |
+| `br_ms_sinan_botulismo` | SINAN — notificação compulsória de botulismo (microdados do FTP do DataSUS) | 1 | 618 | — | Base dos Dados |
+| `br_ms_sinan_chagas` | SINAN — notificação compulsória de doença de Chagas aguda (microdados do FTP do DataSUS) | 1 | 87.636 | — | Base dos Dados |
 | `br_ms_sinan_chikungunya` | SINAN — notificação compulsória de chikungunya | 1 | 2.518.955 | — | SINAN Chikungunya |
-| `br_ms_sinan_colera` | SINAN — notificação compulsória de cólera (microdados do FTP do DataSUS) | 1 | 3 | — | Sem procedência registrada |
-| `br_ms_sinan_coqueluche` | SINAN — notificação compulsória de coqueluche (microdados do FTP do DataSUS) | 1 | 170.216 | — | Sem procedência registrada |
-| `br_ms_sinan_dermatoses_ocupacionais` | SINAN — notificação compulsória de dermatoses ocupacionais (microdados do FTP do DataSUS) | 1 | 12.948 | — | Sem procedência registrada |
-| `br_ms_sinan_difteria` | SINAN — notificação compulsória de difteria (microdados do FTP do DataSUS) | 1 | 1.154 | — | Sem procedência registrada |
-| `br_ms_sinan_doenca_creutzfeldt_jakob` | SINAN — notificação compulsória de doença de Creutzfeldt-Jakob (microdados do FTP do DataSUS) | 1 | 2.055 | — | Sem procedência registrada |
-| `br_ms_sinan_esporotricose` | SINAN — notificação compulsória de esporotricose (microdados do FTP do DataSUS) | 1 | 32.492 | — | Sem procedência registrada |
+| `br_ms_sinan_colera` | SINAN — notificação compulsória de cólera (microdados do FTP do DataSUS) | 1 | 3 | — | Base dos Dados |
+| `br_ms_sinan_coqueluche` | SINAN — notificação compulsória de coqueluche (microdados do FTP do DataSUS) | 1 | 170.216 | — | Base dos Dados |
+| `br_ms_sinan_dermatoses_ocupacionais` | SINAN — notificação compulsória de dermatoses ocupacionais (microdados do FTP do DataSUS) | 1 | 12.948 | — | Base dos Dados |
+| `br_ms_sinan_difteria` | SINAN — notificação compulsória de difteria (microdados do FTP do DataSUS) | 1 | 1.154 | — | Base dos Dados |
+| `br_ms_sinan_doenca_creutzfeldt_jakob` | SINAN — notificação compulsória de doença de Creutzfeldt-Jakob (microdados do FTP do DataSUS) | 1 | 2.055 | — | Base dos Dados |
+| `br_ms_sinan_esporotricose` | SINAN — notificação compulsória de esporotricose (microdados do FTP do DataSUS) | 1 | 32.492 | — | Base dos Dados |
 | `br_ms_sinan_esquistossomose` | SINAN — notificação compulsória de esquistossomose | 1 | 169.721 | — | SINAN Esquistossomose |
 | `br_ms_sinan_febre_amarela` | SINAN — notificação compulsória de febre amarela | 1 | 82.844 | — | SINAN Febre Amarela |
-| `br_ms_sinan_febre_maculosa` | SINAN — notificação compulsória de febre maculosa (microdados do FTP do DataSUS) | 1 | 82.844 | — | Sem procedência registrada |
-| `br_ms_sinan_febre_tifoide` | SINAN — notificação compulsória de febre tifoide (microdados do FTP do DataSUS) | 1 | 9.502 | — | Sem procedência registrada |
-| `br_ms_sinan_hanseniase` | SINAN — notificação compulsória de hanseníase (microdados do FTP do DataSUS) | 1 | 1.033.470 | — | Sem procedência registrada |
-| `br_ms_sinan_hantavirose` | SINAN — notificação compulsória de hantavirose (microdados do FTP do DataSUS) | 1 | 24.594 | — | Sem procedência registrada |
-| `br_ms_sinan_hepatites` | SINAN — notificação compulsória de hepatites virais (microdados do FTP do DataSUS) | 1 | 664.654 | — | Sem procedência registrada |
-| `br_ms_sinan_intoxicacao_exogena` | SINAN — notificação compulsória de intoxicação exógena (microdados do FTP do DataSUS) | 1 | 2.714.557 | — | Sem procedência registrada |
-| `br_ms_sinan_leishmaniose_tegumentar` | SINAN — notificação compulsória de leishmaniose tegumentar americana (microdados do FTP do DataSUS) | 1 | 554.324 | — | Sem procedência registrada |
-| `br_ms_sinan_leishmaniose_visceral` | SINAN — notificação compulsória de leishmaniose visceral (microdados do FTP do DataSUS) | 1 | 207.099 | — | Sem procedência registrada |
-| `br_ms_sinan_leptospirose` | SINAN — notificação compulsória de leptospirose (microdados do FTP do DataSUS) | 1 | 431.596 | — | Sem procedência registrada |
-| `br_ms_sinan_ler_dort` | SINAN — notificação compulsória de LER/DORT relacionada ao trabalho (microdados do FTP do DataSUS) | 1 | 164.832 | — | Sem procedência registrada |
+| `br_ms_sinan_febre_maculosa` | SINAN — notificação compulsória de febre maculosa (microdados do FTP do DataSUS) | 1 | 82.844 | — | Base dos Dados |
+| `br_ms_sinan_febre_tifoide` | SINAN — notificação compulsória de febre tifoide (microdados do FTP do DataSUS) | 1 | 9.502 | — | Base dos Dados |
+| `br_ms_sinan_hanseniase` | SINAN — notificação compulsória de hanseníase (microdados do FTP do DataSUS) | 1 | 1.033.470 | — | Base dos Dados |
+| `br_ms_sinan_hantavirose` | SINAN — notificação compulsória de hantavirose (microdados do FTP do DataSUS) | 1 | 24.594 | — | Base dos Dados |
+| `br_ms_sinan_hepatites` | SINAN — notificação compulsória de hepatites virais (microdados do FTP do DataSUS) | 1 | 664.654 | — | Base dos Dados |
+| `br_ms_sinan_intoxicacao_exogena` | SINAN — notificação compulsória de intoxicação exógena (microdados do FTP do DataSUS) | 1 | 2.714.557 | — | Base dos Dados |
+| `br_ms_sinan_leishmaniose_tegumentar` | SINAN — notificação compulsória de leishmaniose tegumentar americana (microdados do FTP do DataSUS) | 1 | 554.324 | — | Base dos Dados |
+| `br_ms_sinan_leishmaniose_visceral` | SINAN — notificação compulsória de leishmaniose visceral (microdados do FTP do DataSUS) | 1 | 207.099 | — | Base dos Dados |
+| `br_ms_sinan_leptospirose` | SINAN — notificação compulsória de leptospirose (microdados do FTP do DataSUS) | 1 | 431.596 | — | Base dos Dados |
+| `br_ms_sinan_ler_dort` | SINAN — notificação compulsória de LER/DORT relacionada ao trabalho (microdados do FTP do DataSUS) | 1 | 164.832 | — | Base dos Dados |
 | `br_ms_sinan_malaria` | SINAN — notificação compulsória de malária fora da Amazônia Legal | 1 | 71.159 | — | SINAN Malária (notificação fora da Amazônia Legal) |
-| `br_ms_sinan_meningite` | SINAN — notificação compulsória de meningite (microdados do FTP do DataSUS) | 1 | 529.165 | — | Sem procedência registrada |
-| `br_ms_sinan_notificacao_negativa_trabalho` | SINAN — notificação compulsória de notificação negativa de agravos do trabalho (microdados do FTP do DataSUS) | 1 | 37.521 | — | Sem procedência registrada |
-| `br_ms_sinan_pair_trabalho` | SINAN — notificação compulsória de perda auditiva induzida por ruído (PAIR) no trabalho (microdados do FTP do DataSUS) | 1 | 11.611 | — | Sem procedência registrada |
-| `br_ms_sinan_paralisia_flacida_aguda` | SINAN — notificação compulsória de paralisia flácida aguda (microdados do FTP do DataSUS) | 1 | 10.396 | — | Sem procedência registrada |
-| `br_ms_sinan_peste` | SINAN — notificação compulsória de peste (microdados do FTP do DataSUS) | 1 | 158 | — | Sem procedência registrada |
-| `br_ms_sinan_pneumoconioses` | SINAN — notificação compulsória de pneumoconioses (microdados do FTP do DataSUS) | 1 | 7.191 | — | Sem procedência registrada |
-| `br_ms_sinan_raiva_humana` | SINAN — notificação compulsória de raiva humana (microdados do FTP do DataSUS) | 1 | 1.725 | — | Sem procedência registrada |
-| `br_ms_sinan_rotavirus` | SINAN — notificação compulsória de rotavírus (microdados do FTP do DataSUS) | 1 | 22.257 | — | Sem procedência registrada |
-| `br_ms_sinan_sifilis_adquirida` | SINAN — notificação compulsória de sífilis adquirida (microdados do FTP do DataSUS) | 1 | 1.902.301 | — | Sem procedência registrada |
-| `br_ms_sinan_sifilis_congenita` | SINAN — notificação compulsória de sífilis congênita (microdados do FTP do DataSUS) | 1 | 334.314 | — | Sem procedência registrada |
-| `br_ms_sinan_sifilis_gestante` | SINAN — notificação compulsória de sífilis em gestante (microdados do FTP do DataSUS) | 1 | 804.888 | — | Sem procedência registrada |
-| `br_ms_sinan_surto_dta` | SINAN — notificação compulsória de surtos de doenças transmitidas por alimentos (microdados do FTP do DataSUS) | 1 | 15.033 | — | Sem procedência registrada |
-| `br_ms_sinan_tetano_acidental` | SINAN — notificação compulsória de tétano acidental (microdados do FTP do DataSUS) | 1 | 11.659 | — | Sem procedência registrada |
-| `br_ms_sinan_tetano_neonatal` | SINAN — notificação compulsória de tétano neonatal (microdados do FTP do DataSUS) | 1 | 52 | — | Sem procedência registrada |
-| `br_ms_sinan_toxoplasmose_congenita` | SINAN — notificação compulsória de toxoplasmose congênita (microdados do FTP do DataSUS) | 1 | 36.254 | — | Sem procedência registrada |
-| `br_ms_sinan_toxoplasmose_gestacional` | SINAN — notificação compulsória de toxoplasmose gestacional (microdados do FTP do DataSUS) | 1 | 87.469 | — | Sem procedência registrada |
-| `br_ms_sinan_tracoma` | SINAN — notificação compulsória de tracoma (microdados do FTP do DataSUS) | 1 | 181.508 | — | Sem procedência registrada |
-| `br_ms_sinan_transtornos_mentais_trabalho` | SINAN — notificação compulsória de transtornos mentais relacionados ao trabalho (microdados do FTP do DataSUS) | 1 | 38.183 | — | Sem procedência registrada |
-| `br_ms_sinan_tuberculose` | SINAN — notificação compulsória de tuberculose (microdados do FTP do DataSUS) | 1 | 2.301.397 | — | Sem procedência registrada |
-| `br_ms_sinan_varicela` | SINAN — notificação compulsória de varicela (microdados do FTP do DataSUS) | 1 | 1.502.834 | — | Sem procedência registrada |
+| `br_ms_sinan_meningite` | SINAN — notificação compulsória de meningite (microdados do FTP do DataSUS) | 1 | 529.165 | — | Base dos Dados |
+| `br_ms_sinan_notificacao_negativa_trabalho` | SINAN — notificação compulsória de notificação negativa de agravos do trabalho (microdados do FTP do DataSUS) | 1 | 37.521 | — | Base dos Dados |
+| `br_ms_sinan_pair_trabalho` | SINAN — notificação compulsória de perda auditiva induzida por ruído (PAIR) no trabalho (microdados do FTP do DataSUS) | 1 | 11.611 | — | Base dos Dados |
+| `br_ms_sinan_paralisia_flacida_aguda` | SINAN — notificação compulsória de paralisia flácida aguda (microdados do FTP do DataSUS) | 1 | 10.396 | — | Base dos Dados |
+| `br_ms_sinan_peste` | SINAN — notificação compulsória de peste (microdados do FTP do DataSUS) | 1 | 158 | — | Base dos Dados |
+| `br_ms_sinan_pneumoconioses` | SINAN — notificação compulsória de pneumoconioses (microdados do FTP do DataSUS) | 1 | 7.191 | — | Base dos Dados |
+| `br_ms_sinan_raiva_humana` | SINAN — notificação compulsória de raiva humana (microdados do FTP do DataSUS) | 1 | 1.725 | — | Base dos Dados |
+| `br_ms_sinan_rotavirus` | SINAN — notificação compulsória de rotavírus (microdados do FTP do DataSUS) | 1 | 22.257 | — | Base dos Dados |
+| `br_ms_sinan_sifilis_adquirida` | SINAN — notificação compulsória de sífilis adquirida (microdados do FTP do DataSUS) | 1 | 1.902.301 | — | Base dos Dados |
+| `br_ms_sinan_sifilis_congenita` | SINAN — notificação compulsória de sífilis congênita (microdados do FTP do DataSUS) | 1 | 334.314 | — | Base dos Dados |
+| `br_ms_sinan_sifilis_gestante` | SINAN — notificação compulsória de sífilis em gestante (microdados do FTP do DataSUS) | 1 | 804.888 | — | Base dos Dados |
+| `br_ms_sinan_surto_dta` | SINAN — notificação compulsória de surtos de doenças transmitidas por alimentos (microdados do FTP do DataSUS) | 1 | 15.033 | — | Base dos Dados |
+| `br_ms_sinan_tetano_acidental` | SINAN — notificação compulsória de tétano acidental (microdados do FTP do DataSUS) | 1 | 11.659 | — | Base dos Dados |
+| `br_ms_sinan_tetano_neonatal` | SINAN — notificação compulsória de tétano neonatal (microdados do FTP do DataSUS) | 1 | 52 | — | Base dos Dados |
+| `br_ms_sinan_toxoplasmose_congenita` | SINAN — notificação compulsória de toxoplasmose congênita (microdados do FTP do DataSUS) | 1 | 36.254 | — | Base dos Dados |
+| `br_ms_sinan_toxoplasmose_gestacional` | SINAN — notificação compulsória de toxoplasmose gestacional (microdados do FTP do DataSUS) | 1 | 87.469 | — | Base dos Dados |
+| `br_ms_sinan_tracoma` | SINAN — notificação compulsória de tracoma (microdados do FTP do DataSUS) | 1 | 181.508 | — | Base dos Dados |
+| `br_ms_sinan_transtornos_mentais_trabalho` | SINAN — notificação compulsória de transtornos mentais relacionados ao trabalho (microdados do FTP do DataSUS) | 1 | 38.183 | — | Base dos Dados |
+| `br_ms_sinan_tuberculose` | SINAN — notificação compulsória de tuberculose (microdados do FTP do DataSUS) | 1 | 2.301.397 | — | Base dos Dados |
+| `br_ms_sinan_varicela` | SINAN — notificação compulsória de varicela (microdados do FTP do DataSUS) | 1 | 1.502.834 | — | Base dos Dados |
 | `br_ms_sinan_violencia` | SINAN — notificação compulsória de violência doméstica, sexual e outras | 1 | 5.384.473 | — | SINAN Violência (violência doméstica, sexual e/ou outras) |
 | `br_ms_sinan_zika` | SINAN — notificação compulsória de zika | 1 | 608.320 | — | SINAN Zika |
 | `br_ms_sinasc` | SINASC — Sistema de Informações sobre Nascidos Vivos | 2 | 93.344.585 | — | Base dos Dados |
@@ -293,12 +295,12 @@
 | `br_prf_infracoes` | PRF — autos de infração nas rodovias federais, 2007–2021 | 1 | 63.217.947 | — | PRF — infrações (autos) em rodovias federais |
 | `br_rf_arrecadacao` | Receita Federal — arrecadação tributária federal | 5 | 535.465 | — | Base dos Dados |
 | `br_rf_cafir` | Receita Federal — Cadastro de Imóveis Rurais (CAFIR) | 2 | 179.992.711 | — | Base dos Dados |
-| `br_rf_cno` | Receita Federal — Cadastro Nacional de Obras | 9 | 39.403.764 | — | Sem procedência registrada |
+| `br_rf_cno` | Receita Federal — Cadastro Nacional de Obras | 9 | 39.403.764 | — | Base dos Dados |
 | `br_rf_dirpf` | Receita Federal — fundos habilitados e repasses via destinação de IRPF (FDCA/FDI) | 2 | 35.356 | — | Receita Federal — DIRPF repasses FDCA/FDI (valores) |
 | `br_rf_simples_estatisticas` | Receita Federal — estatísticas do Simples Nacional e do MEI (optantes por município e eventos por mês) | 2 | 4.287.160 | — | Receita Federal — Estatísticas do Simples Nacional (Sinac/SIMEI) |
 | `br_rj_isp_estatisticas_seguranca` | ISP-RJ — estatísticas de segurança pública do estado do Rio de Janeiro | 14 | 168.346 | — | Base dos Dados |
 | `br_rodado_eleicoes` | Rodado — ponte entre seção eleitoral (TSE, 2022 e 2026) e setor censitário do Censo 2022 | 5 | 2.207.335 | — | IBGE CNEFE 2022 × TSE locais de votação 2026 — coordenada estimada para os locais que o TSE não georreferenciou |
-| `br_rodado_indicadores_municipais` | Rodado — os indicadores do painel municipal em formato longo: 987 indicadores em 19 seções (segurança, saúde, educação, benefícios…) para os 5.571 municípios, uma linha por município × indicador × ano/mês/dimensão | 1 | 12.382.056 | — | Sem procedência registrada |
+| `br_rodado_indicadores_municipais` | Rodado — os indicadores do painel municipal em formato longo: 987 indicadores em 19 seções (segurança, saúde, educação, benefícios…) para os 5.571 municípios, uma linha por município × indicador × ano/mês/dimensão | 1 | 12.382.056 | — | Base dos Dados |
 | `br_saude_bps` | Boletim de Pessoal da Saúde — dados de profissionais de saúde | 1 | 376.508 | — | BPS |
 | `br_saude_farmaciapopular` | Farmácia Popular — estabelecimentos credenciados | 3 | 522.807 | — | Farmácia Popular — pessoas atendidas por município (MGDI, Ministério da Saúde) |
 | `br_sedec_desastres` | SEDEC/Defesa Civil — reconhecimentos vigentes de situação de emergência ou calamidade | 2 | 68.097 | — | Base dos Dados — reconhecimentos de emergência/calamidade realizados (Sedec), 2013-2026 |
@@ -336,7 +338,7 @@
 | `br_tesouro_transferencias` | Tesouro Transparente — transferências constitucionais (FPM, FPE, Fundeb, royalties) a estados e municípios | 2 | 25.346.631 | — | Tesouro Transparente — transferências constitucionais (FPM, FPE, Fundeb, royalties…) para municípios e estados |
 | `br_transferegov` | TransfereGov — planos de ação, programas e transferências (API normalizada) | 3 | 30.346 | — | TransfereGov |
 | `br_transferegov_siconv` | TransfereGov/SICONV — convênios, contratos de repasse e execução física/financeira completa | 62 | 69.060.758 | — | Transferegov/SICONV completo |
-| `br_trase_supply_chain` | Trase — cadeia de suprimentos de soja e carne bovina, do frigorífico/esmagadora à origem | 7 | 1.824.843 | — | Sem procedência registrada |
+| `br_trase_supply_chain` | Trase — cadeia de suprimentos de soja e carne bovina, do frigorífico/esmagadora à origem | 7 | 1.824.843 | — | Base dos Dados |
 | `br_tse_eleicoes` | TSE — eleições 2026 (candidatos, votação, resultados, bens, receitas) | 32 | 1.719.635.732 | 2026-10-25 | Base dos Dados |
 | `br_tse_filiacao_partidaria` | TSE — filiação partidária | 2 | 42.201.443 | — | Base dos Dados |
 | `br_ufmg_censo_demografico_1872` | Recenseamento Geral do Império do Brasil de 1872 (UFMG) por província, município e paróquia, nos dados originais e corrigidos | 58 | 1.251.630 | — | Base dos Dados |
