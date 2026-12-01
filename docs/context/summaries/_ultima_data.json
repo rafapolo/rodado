@@ -1271,6 +1271,51 @@
 "grao": "dia",
 "ultima_data": "2026-10-05"
 },
+"br_conab_mercado.ceasa_comercializacao_mes": {
+"coluna": "ano, mes",
+"grao": "mes",
+"ultima_data": "2026-10"
+},
+"br_conab_mercado.ceasa_preco_dia": {
+"coluna": "data",
+"grao": "dia",
+"ultima_data": "2026-11-04"
+},
+"br_conab_mercado.custo_producao": {
+"coluna": "ano, mes",
+"grao": "mes",
+"ultima_data": "2026-03"
+},
+"br_conab_mercado.preco_municipio_mes": {
+"coluna": "ano, mes",
+"grao": "mes",
+"ultima_data": "2026-10"
+},
+"br_conab_mercado.preco_municipio_semana": {
+"coluna": "data_inicio",
+"grao": "dia",
+"ultima_data": "2026-11-23"
+},
+"br_conab_mercado.preco_regiao_imediata_mes": {
+"coluna": "ano, mes",
+"grao": "mes",
+"ultima_data": "2026-10"
+},
+"br_conab_mercado.preco_regiao_imediata_semana": {
+"coluna": "data_inicio",
+"grao": "dia",
+"ultima_data": "2026-11-23"
+},
+"br_conab_mercado.preco_uf_mes": {
+"coluna": "ano, mes",
+"grao": "mes",
+"ultima_data": "2026-10"
+},
+"br_conab_mercado.preco_uf_semana": {
+"coluna": "data_inicio",
+"grao": "dia",
+"ultima_data": "2026-11-23"
+},
 "br_cvm_administradores_carteira.pessoa_fisica": {
 "coluna": "data_registro",
 "grao": "dia",
@@ -2398,6 +2443,12 @@
 "ultima_data": "2017"
 },
 "br_ibge_censo_agropecuario.sidra_municipio": {
+"coluna": "periodo",
+"grao": "ano",
+"por": "sonda",
+"ultima_data": "2017"
+},
+"br_ibge_censo_agropecuario.sidra_municipio_produto": {
 "coluna": "periodo",
 "grao": "ano",
 "por": "sonda",

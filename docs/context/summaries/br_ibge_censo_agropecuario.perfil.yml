@@ -1,5 +1,5 @@
 dataset: br_ibge_censo_agropecuario
-gerado_em: '2026-10-27'
+gerado_em: '2026-12-01'
 gerado_por: scripts/gera_perfil.py — não edite à mão
 tabelas:
   sidra:
@@ -9,7 +9,7 @@ tabelas:
       id_tabela:
         tipo: BIGINT
         nulos_pct: 0
-        distintos_aprox: 323
+        distintos_aprox: 307
         min: '6754'
         max: '9296'
         media: 8558.3851
@@ -34,8 +34,8 @@ tabelas:
         - [Unidade da Federação, 1397528]
         - [Município, 372736]
         - [Brasil, 49704]
-      id_localidade: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 398, min: '1', max: '53'}
-      localidade: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 471, min: Abaiara (CE), max: Água Boa (MT)}
+      id_localidade: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 433, min: '1', max: '53'}
+      localidade: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 401, min: Abaiara (CE), max: Água Boa (MT)}
       periodo:
         tipo: VARCHAR
         nulos_pct: 0
@@ -47,12 +47,12 @@ tabelas:
       id_variavel:
         tipo: BIGINT
         nulos_pct: 0
-        distintos_aprox: 184
+        distintos_aprox: 175
         min: '2'
         max: '10113'
         media: 4138.5336
         quartis: [184, 2069, 9574]
-      variavel: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 165, min: Búfalas ordenhadas nos estabelecimentos agropecuários, max: Área irrigada
+      variavel: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 168, min: Búfalas ordenhadas nos estabelecimentos agropecuários, max: Área irrigada
           dos estabelecimentos agropecuários}
       unidade:
         tipo: VARCHAR
@@ -74,7 +74,7 @@ tabelas:
       valor:
         tipo: DOUBLE
         nulos_pct: 12.53
-        distintos_aprox: 39521
+        distintos_aprox: 38857
         min: '0.0'
         max: '59780232666.0'
         media: 751113.721
@@ -93,7 +93,7 @@ tabelas:
       classificacao_1:
         tipo: VARCHAR
         nulos_pct: 0
-        distintos_aprox: 9
+        distintos_aprox: 8
         min: Cor ou raça do produtor
         max: Tipologia
         top:
@@ -108,12 +108,12 @@ tabelas:
       id_categoria_1:
         tipo: BIGINT
         nulos_pct: 0
-        distintos_aprox: 59
+        distintos_aprox: 60
         min: '45916'
         max: '118477'
         media: 53786.8243
         quartis: [46427, 57439, 58742]
-      categoria_1: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 61, min: Agricultura familiar - Pronaf B, max: Total}
+      categoria_1: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 51, min: Agricultura familiar - Pronaf B, max: Total}
       classificacao_2:
         tipo: VARCHAR
         nulos_pct: 0
@@ -134,16 +134,16 @@ tabelas:
       id_categoria_2:
         tipo: BIGINT
         nulos_pct: 0
-        distintos_aprox: 340
+        distintos_aprox: 327
         min: '4'
         max: '118615'
         media: 80914.666
         quartis: [46182, 111520, 113244]
-      categoria_2: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 272, min: Acácia mangium, max: Óleos vegetais}
+      categoria_2: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 290, min: Acácia mangium, max: Óleos vegetais}
       classificacao_3:
         tipo: VARCHAR
         nulos_pct: 0
-        distintos_aprox: 29
+        distintos_aprox: 24
         min: Classe de idade do produtor
         max: Tipo de prática agrícola
         top:
@@ -160,16 +160,16 @@ tabelas:
       id_categoria_3:
         tipo: BIGINT
         nulos_pct: 0
-        distintos_aprox: 231
+        distintos_aprox: 221
         min: '4783'
         max: '119016'
         media: 79435.6141
         quartis: [45941, 111519, 112634]
-      categoria_3: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 139, min: Acesso à internet - não, max: Total}
+      categoria_3: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 151, min: Acesso à internet - não, max: Total}
       classificacao_4:
         tipo: VARCHAR
         nulos_pct: 27.7
-        distintos_aprox: 13
+        distintos_aprox: 12
         min: Classe de idade do produtor
         max: Sexo do produtor
         top:
@@ -186,17 +186,17 @@ tabelas:
       id_categoria_4:
         tipo: BIGINT
         nulos_pct: 27.7
-        distintos_aprox: 120
+        distintos_aprox: 136
         min: '4783'
         max: '119016'
         media: 88314.4246
         quartis: [46506, 111525, 112792]
-      categoria_4: {tipo: VARCHAR, nulos_pct: 27.7, distintos_aprox: 118, min: Alfabetização de jovens e adultos - AJA, max: Técnico de ensino
+      categoria_4: {tipo: VARCHAR, nulos_pct: 27.7, distintos_aprox: 116, min: Alfabetização de jovens e adultos - AJA, max: Técnico de ensino
           médio ou do 2º grau}
       classificacao_5:
         tipo: VARCHAR
         nulos_pct: 78.73
-        distintos_aprox: 7
+        distintos_aprox: 9
         min: Classe de idade da pessoa que dirige o estabelecimento
         max: Renda obtida com as atividades desenvolvidas no estabelecimento
         top:
@@ -213,16 +213,16 @@ tabelas:
       id_categoria_5:
         tipo: BIGINT
         nulos_pct: 78.73
-        distintos_aprox: 60
+        distintos_aprox: 71
         min: '3011'
         max: '114349'
         media: 78179.9529
         quartis: [46497, 111500, 111550]
-      categoria_5: {tipo: VARCHAR, nulos_pct: 78.73, distintos_aprox: 59, min: 100 e mais pessoas, max: Total}
+      categoria_5: {tipo: VARCHAR, nulos_pct: 78.73, distintos_aprox: 65, min: 100 e mais pessoas, max: Total}
       classificacao_6:
         tipo: VARCHAR
         nulos_pct: 98.54
-        distintos_aprox: 1
+        distintos_aprox: 2
         min: Associação do produtor à cooperativa e/ou à entidade de classe
         max: Residência da pessoa que dirige o estabelecimento
         top:
@@ -232,7 +232,7 @@ tabelas:
       id_categoria_6:
         tipo: BIGINT
         nulos_pct: 98.54
-        distintos_aprox: 11
+        distintos_aprox: 10
         min: '41141'
         max: '114543'
         media: 71688.6313
@@ -251,7 +251,7 @@ tabelas:
       categoria_6:
         tipo: VARCHAR
         nulos_pct: 98.54
-        distintos_aprox: 10
+        distintos_aprox: 9
         min: Associação de moradores
         max: É associado
         top:
@@ -296,7 +296,7 @@ tabelas:
       id_tabela:
         tipo: BIGINT
         nulos_pct: 0
-        distintos_aprox: 9
+        distintos_aprox: 8
         min: '6753'
         max: '6962'
         media: 6836.0377
@@ -326,8 +326,8 @@ tabelas:
         max: Município
         top:
         - [Município, 590526]
-      id_localidade: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 6859}
-      localidade: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 4689}
+      id_localidade: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 5577, min: '1100015', max: '5300108'}
+      localidade: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 5452, min: Abadia de Goiás (GO), max: Óleo (SP)}
       periodo:
         tipo: VARCHAR
         nulos_pct: 0
@@ -339,7 +339,7 @@ tabelas:
       id_variavel:
         tipo: BIGINT
         nulos_pct: 0
-        distintos_aprox: 7
+        distintos_aprox: 9
         min: '183'
         max: '10099'
         media: 1025.9623
@@ -383,11 +383,11 @@ tabelas:
       valor:
         tipo: DOUBLE
         nulos_pct: 5.1
-        distintos_aprox: 32806
+        distintos_aprox: 32343
         min: '0.0'
         max: '4810916.0'
         media: 5890.3317
-        quartis: [1.2478, 98.5137, 771.1995]
+        quartis: [1.1694, 99.2704, 770.0443]
       simbolo:
         tipo: VARCHAR
         nulos_pct: 94.9
@@ -410,7 +410,7 @@ tabelas:
       id_categoria_1:
         tipo: BIGINT
         nulos_pct: 0
-        distintos_aprox: 11
+        distintos_aprox: 12
         min: '46302'
         max: '46534'
         media: 46324.5849
@@ -429,7 +429,7 @@ tabelas:
       categoria_1:
         tipo: VARCHAR
         nulos_pct: 0
-        distintos_aprox: 12
+        distintos_aprox: 11
         min: Agricultura familiar - Pronaf B
         max: Total
         top:
@@ -446,7 +446,7 @@ tabelas:
       classificacao_2:
         tipo: VARCHAR
         nulos_pct: 0
-        distintos_aprox: 9
+        distintos_aprox: 8
         min: Agente financeiro responsável pelo financiamento
         max: Uso de calcário e/ou outros corretivos do pH do solo
         top:
@@ -461,7 +461,7 @@ tabelas:
       id_categoria_2:
         tipo: BIGINT
         nulos_pct: 0
-        distintos_aprox: 21
+        distintos_aprox: 19
         min: '6794'
         max: '118477'
         media: 88108.7453
@@ -480,7 +480,7 @@ tabelas:
       categoria_2:
         tipo: VARCHAR
         nulos_pct: 0
-        distintos_aprox: 13
+        distintos_aprox: 12
         min: Bancos
         max: Utilizou
         top:
@@ -513,7 +513,7 @@ tabelas:
         min: '4783'
         max: '114543'
         media: 50137.566
-        quartis: [42307, 46502, 46571]
+        quartis: [42305, 46502, 46571]
         top:
         - ['46502', 222840]
         - ['41141', 66852]
@@ -528,7 +528,7 @@ tabelas:
       categoria_3:
         tipo: VARCHAR
         nulos_pct: 0
-        distintos_aprox: 18
+        distintos_aprox: 17
         min: Arrendatário(a)
         max: É associado
         top:
@@ -697,6 +697,331 @@ tabelas:
         - [associacao, 38997]
         - [irrigacao, 22284]
         - [agrotoxico, 11142]
+  sidra_municipio_produto:
+    linhas: 11258991
+    fonte_do_perfil: amostra de 17.764%. ~2.000.000 linhas
+    colunas:
+      id_tabela:
+        tipo: BIGINT
+        nulos_pct: 0
+        distintos_aprox: 9
+        min: '6935'
+        max: '6961'
+        media: 6955.1856
+        quartis: [6954, 6956, 6956]
+        top:
+        - ['6956', 861697]
+        - ['6954', 316755]
+        - ['6959', 308313]
+        - ['6950', 251487]
+        - ['6961', 162686]
+        - ['6948', 62375]
+        - ['6938', 24258]
+        - ['6952', 23724]
+        - ['6935', 10081]
+      id_nivel:
+        tipo: VARCHAR
+        nulos_pct: 0
+        distintos_aprox: 1
+        min: '6'
+        max: '6'
+        top:
+        - ['6', 2021376]
+      nivel:
+        tipo: VARCHAR
+        nulos_pct: 0
+        distintos_aprox: 1
+        min: Município
+        max: Município
+        top:
+        - [Município, 2021376]
+      id_localidade: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 5577, min: '1100015', max: '5300108'}
+      localidade: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 5452, min: Abadia de Goiás (GO), max: Óleo (SP)}
+      periodo:
+        tipo: VARCHAR
+        nulos_pct: 0
+        distintos_aprox: 1
+        min: '2017'
+        max: '2017'
+        top:
+        - ['2017', 2021376]
+      id_variavel:
+        tipo: BIGINT
+        nulos_pct: 0
+        distintos_aprox: 48
+        min: '142'
+        max: '10098'
+        media: 8908.985
+        quartis: [10071, 10080, 10087]
+        top:
+        - ['10075', 82626]
+        - ['9504', 79361]
+        - ['10080', 78780]
+        - ['10078', 77824]
+        - ['10082', 77824]
+        - ['10081', 76868]
+        - ['10079', 75776]
+        - ['10091', 69632]
+        - ['2312', 68436]
+        - ['10087', 68182]
+      variavel:
+        tipo: VARCHAR
+        nulos_pct: 0
+        distintos_aprox: 49
+        min: Número de estabelecimentos agropecuários com 50 pés e mais existentes da lavoura permanente
+        max: Área total existente na data de referência nas lavouras permanentes nos estabelecimentos agropecuários com 50 pés e mais…
+        top:
+        - [Quantidade vendida das lavouras permanentes nos estabelecimentos agropecuários com 50 pés e mais existentes, 82626]
+        - [Número de estabelecimentos agropecuários com 50 pés e mais existentes da lavoura permanente, 79361]
+        - [Número de pés existentes nos estabelecimentos agropecuários com 50 pés e mais existentes da lavoura permanente, 78780]
+        - [Número de pés existentes nos estabelecimentos agropecuários com menos de 50 pés existentes da lavoura permanente, 77824]
+        - [Área colhida nas lavouras permanentes nos estabelecimentos agropecuários com 50 pés e mais existentes, 77824]
+        - [Número de estabelecimentos agropecuários com menos de 50 pés existentes da lavoura permanente, 76868]
+        - [Área total existente na data de referência nas lavouras permanentes nos estabelecimentos agropecuários com 50 pés e mais existentes,
+          75776]
+        - [Quantidade vendida de produtos da horticultura, 69632]
+        - [Número de estabelecimentos agropecuários com horticultura, 68436]
+        - [Valor da produção das lavouras temporárias, 68182]
+      unidade:
+        tipo: VARCHAR
+        nulos_pct: 0
+        distintos_aprox: 9
+        min: Hectares
+        max: Unidades
+        top:
+        - [Mil Reais, 641849]
+        - [Toneladas, 494946]
+        - [Unidades, 403682]
+        - [Mil unidades, 241261]
+        - [Hectares, 197721]
+        - [Mil metros cúbicos, 14955]
+        - [Não se aplica, 10051]
+        - [Mil litros, 9955]
+        - [Mil frutos, 6956]
+      valor:
+        tipo: DOUBLE
+        nulos_pct: 21.06
+        distintos_aprox: 11313
+        min: '0.0'
+        max: '2845919.0'
+        media: 261.1971
+        quartis: [0, 0, 0]
+      simbolo:
+        tipo: VARCHAR
+        nulos_pct: 78.94
+        distintos_aprox: 3
+        min: ..
+        max: X
+        top:
+        - [null, 1595677]
+        - [X, 235248]
+        - ['...', 180400]
+        - [.., 10051]
+      classificacao_1:
+        tipo: VARCHAR
+        nulos_pct: 0
+        distintos_aprox: 1
+        min: Tipologia
+        max: Tipologia
+        top:
+        - [Tipologia, 2021376]
+      id_categoria_1:
+        tipo: BIGINT
+        nulos_pct: 0
+        distintos_aprox: 1
+        min: '46302'
+        max: '46302'
+        media: 46302
+        quartis: [46302, 46302, 46302]
+        top:
+        - ['46302', 2021376]
+      categoria_1:
+        tipo: VARCHAR
+        nulos_pct: 0
+        distintos_aprox: 1
+        min: Total
+        max: Total
+        top:
+        - [Total, 2021376]
+      classificacao_2:
+        tipo: VARCHAR
+        nulos_pct: 0
+        distintos_aprox: 9
+        min: Condição do produtor em relação às terras
+        max: Produtos da silvicultura
+        top:
+        - [Produtos da lavoura permanente, 861697]
+        - [Produtos da horticultura, 316755]
+        - [Produtos da lavoura temporária, 308313]
+        - [Produtos da extração vegetal, 251487]
+        - [Produtos da agroindústria rural, 162686]
+        - [Produtos da silvicultura, 62375]
+        - [Espécie criada na aquicultura, 24258]
+        - [Produtos da floricultura, 23724]
+        - [Condição do produtor em relação às terras, 10081]
+      id_categoria_2:
+        tipo: BIGINT
+        nulos_pct: 0
+        distintos_aprox: 306
+        min: '4844'
+        max: '116080'
+        media: 45134.5083
+        quartis: [4963, 5050, 111643]
+      categoria_2: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 276, min: Abacate, max: Óleos vegetais}
+      classificacao_3:
+        tipo: VARCHAR
+        nulos_pct: 0
+        distintos_aprox: 3
+        min: Condição do produtor em relação às terras
+        max: Grupos de área total
+        top:
+        - [Grupos de área total, 1987037]
+        - [Condição do produtor em relação às terras, 24258]
+        - [Grupos de atividade econômica, 10081]
+      id_categoria_3:
+        tipo: BIGINT
+        nulos_pct: 0
+        distintos_aprox: 3
+        min: '46502'
+        max: '113601'
+        media: 109339.4922
+        quartis: [110085, 110085, 110085]
+        top:
+        - ['110085', 1987037]
+        - ['46502', 24258]
+        - ['113601', 10081]
+      categoria_3:
+        tipo: VARCHAR
+        nulos_pct: 0
+        distintos_aprox: 1
+        min: Total
+        max: Total
+        top:
+        - [Total, 2021376]
+      classificacao_4:
+        tipo: VARCHAR
+        nulos_pct: 98.3
+        distintos_aprox: 2
+        min: Grupos de atividade econômica
+        max: Grupos de área total
+        top:
+        - [null, 1987037]
+        - [Grupos de atividade econômica, 24258]
+        - [Grupos de área total, 10081]
+      id_categoria_4:
+        tipo: BIGINT
+        nulos_pct: 98.3
+        distintos_aprox: 2
+        min: '110085'
+        max: '113601'
+        media: 112568.7977
+        quartis: [110085, 113601, 113601]
+        top:
+        - [null, 1987037]
+        - ['113601', 24258]
+        - ['110085', 10081]
+      categoria_4:
+        tipo: VARCHAR
+        nulos_pct: 98.3
+        distintos_aprox: 1
+        min: Total
+        max: Total
+        top:
+        - [null, 1987037]
+        - [Total, 34339]
+      classificacao_5:
+        tipo: VARCHAR
+        nulos_pct: 98.8
+        distintos_aprox: 1
+        min: Grupos de área total
+        max: Grupos de área total
+        top:
+        - [null, 1997118]
+        - [Grupos de área total, 24258]
+      id_categoria_5:
+        tipo: BIGINT
+        nulos_pct: 98.8
+        distintos_aprox: 1
+        min: '110085'
+        max: '110085'
+        media: 110085
+        quartis: [110085, 110085, 110085]
+        top:
+        - [null, 1997118]
+        - ['110085', 24258]
+      categoria_5:
+        tipo: VARCHAR
+        nulos_pct: 98.8
+        distintos_aprox: 1
+        min: Total
+        max: Total
+        top:
+        - [null, 1997118]
+        - [Total, 24258]
+      classificacao_6:
+        tipo: VARCHAR
+        nulos_pct: 100
+        distintos_aprox: 0
+        min: null
+        max: null
+        top:
+        - [null, 2021376]
+      id_categoria_6:
+        tipo: BIGINT
+        nulos_pct: 100
+        distintos_aprox: 0
+        min: null
+        max: null
+        top:
+        - [null, 2021376]
+      categoria_6:
+        tipo: VARCHAR
+        nulos_pct: 100
+        distintos_aprox: 0
+        min: null
+        max: null
+        top:
+        - [null, 2021376]
+      classificacao_7:
+        tipo: VARCHAR
+        nulos_pct: 100
+        distintos_aprox: 0
+        min: null
+        max: null
+        top:
+        - [null, 2021376]
+      id_categoria_7:
+        tipo: BIGINT
+        nulos_pct: 100
+        distintos_aprox: 0
+        min: null
+        max: null
+        top:
+        - [null, 2021376]
+      categoria_7:
+        tipo: VARCHAR
+        nulos_pct: 100
+        distintos_aprox: 0
+        min: null
+        max: null
+        top:
+        - [null, 2021376]
+      recorte:
+        tipo: VARCHAR
+        nulos_pct: 0
+        distintos_aprox: 9
+        min: agroindustria_rural
+        max: silvicultura
+        top:
+        - [lavoura_permanente, 861697]
+        - [horticultura, 316755]
+        - [lavoura_temporaria, 308313]
+        - [extracao_vegetal, 251487]
+        - [agroindustria_rural, 162686]
+        - [silvicultura, 62375]
+        - [aquicultura, 24258]
+        - [floricultura, 23724]
+        - [apicultura, 10081]
   sidra_tabelas:
     linhas: 736
     fonte_do_perfil: tabela inteira
@@ -704,16 +1029,14 @@ tabelas:
       id_tabela:
         tipo: BIGINT
         nulos_pct: 0
-        distintos_aprox: 844
+        distintos_aprox: 726
         min: '6753'
         max: '9296'
         media: 8578.8818
         quartis: [8600, 8872, 9112]
-      tabela: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 808, min: 'Número de estabelecimentos agropecuários com apicultura e Venda de produtos,
-          Total de caixas de abelha e Quantidade de mel e cera de abelha, geleia real, própolis e pólen vendidos, por cor ou raça do produtor,
-          condição do produtor em relação às terras, grupos de atividade econômica e grupos de área total', max: 'Produção, Venda, Colheita, Área
-          plantada e Efetivos das plantações da lavoura permanente nos estabelecimentos agropecuários, por produtos da lavoura permanente, origem
-          da orientação técnica recebida e grupos de área total'}
+      tabela: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 744, min: 'Número de estabelecimentos agropecuários com apicultura e Venda de produtos,
+          Total de caixas de abelha e Quantidade de m…', max: 'Produção, Venda, Colheita, Área plantada e Efetivos das plantações da lavoura permanente
+          nos estabelecimentos agropecuár…'}
       pesquisa:
         tipo: VARCHAR
         nulos_pct: 0
@@ -725,7 +1048,7 @@ tabelas:
       assunto:
         tipo: VARCHAR
         nulos_pct: 0
-        distintos_aprox: 14
+        distintos_aprox: 13
         min: Agroindústria rural
         max: Silvicultura
         top:
@@ -800,44 +1123,15 @@ tabelas:
         top:
         - ['true', 498]
         - ['false', 238]
-      variaveis:
-        tipo: VARCHAR
-        nulos_pct: 0
-        distintos_aprox: 49
-        min: Número de estabelecimentos agropecuários (Unidades)
-        max: Número de estabelecimentos agropecuários que venderam produtos da aquicultura (Unidades) | Quantidade vendida de produtos da aquicultura
-          (Vide categorias da classificação 'Espécie criada na aquicultura') | Valor da venda de produtos da aquicultura (Mil Reais)
-        top:
-        - [Número de estabelecimentos agropecuários (Unidades), 132]
-        - [Número de estabelecimentos agropecuários (Unidades) | Área dos estabelecimentos agropecuários (Hectares), 61]
-        - [Número de estabelecimentos agropecuários dirigidos pelo produtor (Unidades), 27]
-        - ['Número de estabelecimentos agropecuários com galinhas, galos, frangas, frangos e pintos (Unidades) | Número de cabeças de galinhas,
-            galos, frangas, frangos e pintos nos estabelecimentos agropecuários (Mil cabeças) | Número de estabelecimentos agropecuários que venderam
-            galinhas, galos, frangas, frangos e pintos (Unidades) | Número de cabeças de galinhas, galos, frangas, frangos e pintos vendidas nos
-            estabelecimentos agropecuários (Mil cabeças) | Valor da venda de cabeças de galinhas, galos, frangas, frangos e pintos nos estabelecimentos
-            agropecuários (Mil Reais) | Número de estabelecimentos agropecuários que produziram ovos de galinhas (Unidades) | Quantidade produzida
-            de ovos de galinhas (Mil dúzias) | Quantidade vendida de ovos de galinhas (Mil dúzias) | Valor da produção dos ovos de galinhas (Mil
-            Reais) | Valor da venda dos ovos de galinhas (Mil Reais)', 18]
-        - [Número de estabelecimentos agropecuários com lavoura temporária (Unidades) | Quantidade produzida nas lavouras temporárias (Vide categorias
-            da classificação 'Produtos da lavoura temporária') | Quantidade vendida das lavouras temporárias (Vide categorias da classificação
-            'Produtos da lavoura temporária') | Valor da produção das lavouras temporárias (Mil Reais) | Valor da venda das lavouras temporárias
-            (Mil Reais) | Área colhida nas lavouras temporárias (Hectares), 18]
-        - [Número de estabelecimentos agropecuários com tratores (Unidades) | Número de tratores existentes nos estabelecimentos agropecuários
-            (Unidades), 18]
-        - [Número de estabelecimentos agropecuários com unidades armazenadoras (Unidades) | Número de unidades armazenadoras nos estabelecimentos
-            agropecuários (Unidades) | Capacidade das unidades armazenadoras  (Toneladas), 18]
-        - [Número de estabelecimentos agropecuários com uso de irrigação (Unidades) | Área irrigada dos estabelecimentos agropecuários (Hectares),
-          18]
-        - [Número de estabelecimentos agropecuários com área (Unidades) | Área dos estabelecimentos agropecuários (Hectares), 17]
-        - [Número de estabelecimentos agropecuários dirigidos por casais (Unidades), 16]
-      classificacoes: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 530, min: Cor ou raça do produtor (7) | Classes de dias de utilização da
-          mão-de-obra com intermediação de empreiteiro (7) | Condição do produtor em relação às terras (8) | Grupos de atividade econômica (10)
-          | Grupos de área total (20), max: Tipologia (8) | Veículos existentes no estabelecimento agropecuário (6) | Sexo do produtor (4) | Classe
-          de idade do produtor (9)}
+      variaveis: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 55, min: Número de estabelecimentos agropecuários (Unidades), max: Número de estabelecimentos
+          agropecuários que venderam produtos da aquicultura (Unidades) | Quantidade vendida de produto…}
+      classificacoes: {tipo: VARCHAR, nulos_pct: 0, distintos_aprox: 625, min: Cor ou raça do produtor (7) | Classes de dias de utilização da
+          mão-de-obra com intermediação de empreiteiro (7) | Condiç…, max: Tipologia (8) | Veículos existentes no estabelecimento agropecuário
+          (6) | Sexo do produtor (4) | Classe de idade do prod…}
       celulas_uf:
         tipo: BIGINT
         nulos_pct: 0
-        distintos_aprox: 196
+        distintos_aprox: 199
         min: '42336'
         max: '78848000'
         media: 2471797.5815
@@ -845,7 +1139,7 @@ tabelas:
       celulas_municipio:
         tipo: BIGINT
         nulos_pct: 0
-        distintos_aprox: 231
+        distintos_aprox: 188
         min: '0'
         max: '15685120000'
         media: 357743958.6277
@@ -875,12 +1169,12 @@ tabelas:
       linhas:
         tipo: BIGINT
         nulos_pct: 0
-        distintos_aprox: 139
+        distintos_aprox: 114
         min: '0'
         max: '9675072'
         media: 287393.3641
         quartis: [0, 123061, 386092]
-      fora: {tipo: VARCHAR, nulos_pct: 60.73, distintos_aprox: 88, min: '1,021,440 células em UF (teto 1,000,000)', max: '9,870,336 células em
+      fora: {tipo: VARCHAR, nulos_pct: 60.73, distintos_aprox: 85, min: '1,021,440 células em UF (teto 1,000,000)', max: '9,870,336 células em
           UF (teto 1,000,000)'}
       no_espelho:
         tipo: BOOLEAN

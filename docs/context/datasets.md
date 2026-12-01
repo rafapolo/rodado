@@ -9,7 +9,7 @@ conferimos a fonte (esse registro não existe).
 o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset minúsculo.
 `0 B` = só view ou tabela nativa do `.duckdb`, sem parquet.
 
-353 datasets, 2392 tabelas.
+354 datasets, 2402 tabelas.
 
 | dataset | tabelas | tamanho | linhas | updated_at |
 |---|---:|---:|---:|---|
@@ -94,6 +94,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_cnpq_bolsas` | 2 | 90,7 MB | 2.839.807 | 2026-07-05 |
 | `br_comprasgov_catmatcatser` | 2 | 14,2 MB | 252.825 | 2026-10-21 |
 | `br_comprasgov_sicaf` | 1 | 24,2 MB | 962.016 | 2026-11-30 |
+| `br_conab_mercado` | 9 | 19,9 MB | 3.751.036 | 2026-12-01 |
 | `br_cvm_administradores_carteira` | 3 | 449,6 KB | 16.476 | 2026-10-30 |
 | `br_cvm_cia_aberta` | 118 | 303,0 MB | 71.294.089 | 2026-11-25 |
 | `br_cvm_fundos` | 39 | 4,2 GB | 440.462.913 | 2026-11-30 |
@@ -122,7 +123,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_ibge_censo2022_raca` | 2 | 2,0 MB | 1.415.034 | 2026-07-18 |
 | `br_ibge_censo2022_religiao` | 15 | 8,3 MB | 6.451.488 | 2026-07-18 |
 | `br_ibge_censo_2022` | 47 | 4,6 GB | 171.441.122 | 2026-10-11 |
-| `br_ibge_censo_agropecuario` | 3 | 136,9 MB | 212.112.778 | 2026-10-26 |
+| `br_ibge_censo_agropecuario` | 4 | 159,5 MB | 223.371.769 | 2026-12-01 |
 | `br_ibge_censo_demografico` | 38 | 5,3 GB | 181.895.148 | 2026-10-09 |
 | `br_ibge_cnefe` | 1 | 3,1 GB | 111.102.875 | 2026-10-21 |
 | `br_ibge_estadic` | 42 | 670,0 KB | 7.670 | 2026-11-20 |
@@ -342,7 +343,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_transferegov` | 3 | 7,1 MB | 30.346 | 2026-10-21 |
 | `br_transferegov_siconv` | 62 | 2,8 GB | 69.060.758 | 2026-10-21 |
 | `br_trase_supply_chain` | 7 | 62,9 MB | 1.824.843 | 2026-07-18 |
-| `br_tse_eleicoes` | 32 | 13,1 GB | 1.719.635.086 | 2026-11-30 |
+| `br_tse_eleicoes` | 32 | 13,1 GB | 1.719.635.732 | 2026-12-01 |
 | `br_tse_filiacao_partidaria` | 2 | 1,1 GB | 42.201.443 | 2026-10-09 |
 | `br_ufmg_censo_demografico_1872` | 58 | 8,4 MB | 1.251.630 | 2026-10-07 |
 | `eu_sanctions` | 1 | 1,7 MB | 44.286 | 2026-11-23 |
