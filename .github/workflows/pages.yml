@@ -33,8 +33,11 @@ on:
   # /plataformas/electra vem de rafapolo/electra: os dados já estão
   # versionados lá (dados/ + index.html); aqui só roda o build (minifica para
   # dist/), pelo mesmo repository_dispatch.
+  #
+  # /plataformas/chao vem de rafapolo/chao, do mesmo jeito: os dados estão
+  # versionados lá (site/dados/), e aqui só roda o build (site/ → dist/).
   repository_dispatch:
-    types: [tse-bens-updated, rios-updated, brasilumen-updated, eleicoes-updated, datative-updated, electra-updated]
+    types: [tse-bens-updated, rios-updated, brasilumen-updated, eleicoes-updated, datative-updated, electra-updated, chao-updated]
 
 permissions:
   contents: read
@@ -200,6 +203,25 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/pages/plataformas/electra"
           cp -r dist/. "$GITHUB_WORKSPACE/pages/plataformas/electra/"
           rm -rf "$GITHUB_WORKSPACE/_electra"
+      - name: Checkout chao
+        uses: actions/checkout@v7
+        with:
+          repository: rafapolo/chao
+          ref: ${{ github.event.action == 'chao-updated' && github.event.client_payload.sha || '' }}
+          path: _chao
+      # Caminhos relativos (dados/, sw.js com escopo ./), então o dist/ funciona
+      # sob /plataformas/chao/ como no github.io. O playwright do package.json é
+      # só da suíte de testes: o build não precisa dos navegadores.
+      - name: Monta chao
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+        run: |
+          cd _chao
+          bun install --frozen-lockfile
+          bun run build
+          mkdir -p "$GITHUB_WORKSPACE/pages/plataformas/chao"
+          cp -r dist/. "$GITHUB_WORKSPACE/pages/plataformas/chao/"
+          rm -rf "$GITHUB_WORKSPACE/_chao"
       # Plataformas montadas acima sem cartão de compartilhamento ganham um,
       # do plataformas.json (título, dek, img/og-<slug>.png). Página que já
       # tem og:title fica como veio. O sitemap.xml já lista estas URLs
