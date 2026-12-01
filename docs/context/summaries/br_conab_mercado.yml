@@ -3,6 +3,7 @@
 dataset: br_conab_mercado
 tabelas:
   preco_uf_mes:
+    ultima_data: "2026-10"  # dado mais recente, gerado por scripts/gera_ultima_data.py
     grao: "uma UF × mês × produto/classificação × nível de comercialização"
     chave: "nenhuma exata: produto × classificacao_produto × id_produto × lugar × período × nivel_comercializacao repete em poucas linhas com valor diferente na fonte"
     tempo: {natureza: serie_mensal, coluna: "ano, mes", cobertura: "2025-02 a 2026-10"}
@@ -17,6 +18,7 @@ tabelas:
     rascunho: [use_para, nao_use_para]
     verificado: "40.361 linhas; 662 repetem (id_produto, UF, mês, nível), 46 idênticas — medido 2026-12-01"
   preco_uf_semana:
+    ultima_data: "2026-11-23"  # dado mais recente, gerado por scripts/gera_ultima_data.py
     grao: "uma UF × semana × produto/classificação × nível"
     chave: "nenhuma exata: produto × classificacao_produto × id_produto × lugar × período × nivel_comercializacao repete em poucas linhas com valor diferente na fonte"
     tempo: {natureza: serie_semanal, coluna: data_inicio, cobertura: "2023-07 a 2024-07 e 2025-02 a 2026-11"}
@@ -31,6 +33,7 @@ tabelas:
     rascunho: [use_para, nao_use_para]
     verificado: "261.548 linhas, data_fim até 2026-11-27 — medido 2026-12-01"
   preco_municipio_mes:
+    ultima_data: "2026-10"  # dado mais recente, gerado por scripts/gera_ultima_data.py
     grao: "um município de praça × mês × produto/classificação × nível"
     chave: "nenhuma exata: produto × classificacao_produto × id_produto × lugar × período × nivel_comercializacao repete em poucas linhas com valor diferente na fonte"
     tempo: {natureza: serie_mensal, coluna: "ano, mes", cobertura: "2023-07 a 2024-07 e 2024-12 a 2026-10"}
@@ -45,6 +48,7 @@ tabelas:
     rascunho: [use_para, nao_use_para]
     verificado: "118.319 linhas, 117.712 chaves (id_produto, município, mês, nível); todos os códigos casam com o diretório — medido 2026-12-01"
   preco_municipio_semana:
+    ultima_data: "2026-11-23"  # dado mais recente, gerado por scripts/gera_ultima_data.py
     grao: "um município de praça × semana × produto/classificação × nível"
     chave: "nenhuma exata: produto × classificacao_produto × id_produto × lugar × período × nivel_comercializacao repete em poucas linhas com valor diferente na fonte"
     tempo: {natureza: serie_semanal, coluna: data_inicio, cobertura: "2023-07 a 2024-07 e 2025-01 a 2026-11"}
@@ -59,6 +63,7 @@ tabelas:
     rascunho: [use_para, nao_use_para]
     verificado: "529.466 linhas, 164 idênticas; preco_kg nulo em 61.055 (60.998 de insumo) — medido 2026-12-01"
   preco_regiao_imediata_mes:
+    ultima_data: "2026-10"  # dado mais recente, gerado por scripts/gera_ultima_data.py
     grao: "uma região imediata × mês × produto/classificação × nível"
     chave: "nenhuma exata: produto × classificacao_produto × id_produto × lugar × período × nivel_comercializacao repete em poucas linhas com valor diferente na fonte"
     tempo: {natureza: serie_mensal, coluna: "ano, mes", cobertura: "2026-01 a 2026-10"}
@@ -74,6 +79,7 @@ tabelas:
     rascunho: [use_para, nao_use_para]
     verificado: "11.068 linhas, 381 regiões, 78 produtos, 27 UFs; todos os códigos casam com o diretório — medido 2026-12-01"
   preco_regiao_imediata_semana:
+    ultima_data: "2026-11-23"  # dado mais recente, gerado por scripts/gera_ultima_data.py
     grao: "uma região imediata × semana × produto/classificação × nível"
     chave: "nenhuma exata: produto × classificacao_produto × id_produto × lugar × período × nivel_comercializacao repete em poucas linhas com valor diferente na fonte"
     tempo: {natureza: serie_semanal, coluna: data_inicio, cobertura: "2026-01 a 2026-11"}
@@ -89,6 +95,7 @@ tabelas:
     rascunho: [use_para, nao_use_para]
     verificado: "49.885 linhas, data_fim até 2026-11-27 — medido 2026-12-01"
   ceasa_preco_dia:
+    ultima_data: "2026-11-04"  # dado mais recente, gerado por scripts/gera_ultima_data.py
     grao: "uma Ceasa × dia × produto (48 produtos fixos)"
     chave: "ceasa, produto, data"
     tempo: {natureza: serie_diaria, coluna: data, cobertura: "2022-06-01 a 2026-11-04"}
@@ -102,6 +109,7 @@ tabelas:
     rascunho: [use_para, nao_use_para]
     verificado: "1.044.106 linhas = 1.044.106 (ceasa, produto, data); 44 Ceasas em 20 UFs — medido 2026-12-01"
   ceasa_comercializacao_mes:
+    ultima_data: "2026-10"  # dado mais recente, gerado por scripts/gera_ultima_data.py
     grao: "uma Ceasa × mês × produto × município de origem (ou país)"
     chave: "nenhuma: 767 linhas idênticas na fonte, mantidas"
     tempo: {natureza: serie_mensal, coluna: "ano, mes", cobertura: "2021-10 a 2026-10"}
@@ -117,6 +125,7 @@ tabelas:
     rascunho: [use_para, nao_use_para]
     verificado: "1.692.103 linhas; CEAGESP-SP 2,97 a 3,07 Mt por ano em 2022-2025; 1.161 nomes de produto, 30 Ceasas — medido 2026-12-01"
   custo_producao:
+    ultima_data: "2026-03"  # dado mais recente, gerado por scripts/gera_ultima_data.py
     grao: "um município de referência × mês de referência × produto × safra × tipo de empreendimento"
     chave: "empreendimento, ano, mes, produto, safra, id_municipio"
     tempo: {natureza: serie_mensal, coluna: "ano, mes", cobertura: "2018-01 a 2026-03"}

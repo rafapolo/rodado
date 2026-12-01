@@ -255,6 +255,7 @@ ATLAS_DATASET_THEME = {
     "br_ibge_ipp": "economia",
     "br_ibge_munic": "governo",
     "br_ibge_nomes_brasil": "populacao",
+    "br_ibge_censo_agropecuario": "economia",
     "br_ibge_pam": "economia",
     "br_ibge_pense": "saude",
     "br_ibge_pevs": "economia",
