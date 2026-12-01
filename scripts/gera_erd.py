@@ -310,7 +310,7 @@ DOMAIN_RULES = [
     (r"^br_me_|^br_rf_|^br_bcb_|^br_cvm_|^br_fipe_|^br_fgv_|^br_bndes_|"
      r"^br_brasilio_|^br_anp_|^br_mme_|^br_caixa_|^br_trase_|^br_ibge_ip|"
      r"^br_ibge_inpc|^br_ibge_pam|^br_ibge_pevs|^br_ibge_ppm|^br_ibge_pib|"
-     r"^br_clp_|^br_firjan_|^br_mc_indicadores|^br_datahackers_",
+     r"^br_clp_|^br_conab_|^br_firjan_|^br_mc_indicadores|^br_datahackers_",
      "economia"),
     (r"^br_ana_|^br_inpe_|^br_mapbiomas_|^br_sfb_|^br_ibama_|^br_seeg_|^br_mma_|"
      r"^br_mdr_|^br_inmet_|^br_geobr_|^world_wwf_|^global_ibge_tabua|^br_anatel_|"

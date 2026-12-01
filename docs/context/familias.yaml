@@ -209,6 +209,7 @@ datasets:
   br_ibge_pevs:              {familia: agropecuaria, papel: desfecho}
   br_ibge_pam:               {familia: agropecuaria, papel: desfecho}
   br_ibge_ppm:               {familia: agropecuaria, papel: desfecho}
+  br_conab_mercado:          {familia: agropecuaria, papel: desfecho}
   br_sfb_sicar:              {familia: fundiario, papel: desfecho}
   br_rf_cafir:               {familia: fundiario, papel: desfecho}
 

@@ -218,6 +218,7 @@ ATLAS_DATASET_THEME = {
     "br_cnj_datajud": "seguranca",
     "br_cnj_improbidade_administrativa": "seguranca",
     "br_cnpq_bolsas": "educacao",
+    "br_conab_mercado": "economia",
     "br_comprasgov_catmatcatser": "governo",
     "br_comprasgov_sicaf": "governo",
     "br_cvm_administradores_carteira": "economia",

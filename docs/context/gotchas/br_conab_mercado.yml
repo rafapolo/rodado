@@ -1,0 +1,68 @@
+dataset: br_conab_mercado
+gotchas:
+  - id: pago_nao_e_recebido
+    resumo: "`PREÇO PAGO PELO PRODUTOR` é preço de INSUMO (adubo, agrotóxico, trator), em R$ por unidade do insumo apesar da coluna se chamar `preco_kg`. O preço que o produtor recebe pela colheita é `PREÇO RECEBIDO P/ PRODUTOR`; filtre sempre `nivel_comercializacao`."
+    tabelas: [preco_uf_mes, preco_uf_semana, preco_municipio_mes, preco_municipio_semana]
+    colunas: [nivel_comercializacao, preco_kg]
+    severidade: silencioso
+    verificado: "PAGO na UF: 7.314 linhas, mediana 78, máximo 8.785.000; RECEBIDO: 11.471, mediana 2,81 R$/kg; soja recebida, mediana 1,99 R$/kg (R$ 119 a saca) — medido 2026-12-01"
+  - id: preco_nao_e_serie_continua
+    resumo: "A fonte publica preço em janela móvel de 12 meses. A série aqui junta o arquivo de 2026-11-30 com cópias antigas dele (coluna `retrato`) e tem buracos: sem dado de 2024-08 a 2024-11 (municipal mensal) e de 2024-08 a 2025-01 (UF semanal); UF mensal só desde 2025-02. Nas chaves comuns entre retratos os valores batem em 96% a 99% (o resto é revisão; vale o mais novo)."
+    tabelas: [preco_uf_mes, preco_uf_semana, preco_municipio_mes, preco_municipio_semana]
+    colunas: [retrato, ano, mes]
+    severidade: silencioso
+    verificado: "chaves comuns: UF mensal 3.749 de 3.856, UF semanal 14.902 de 15.523, municipal mensal 2.119 de 2.146, municipal semanal 25.947 de 26.186 — medido 2026-12-01"
+  - id: municipal_perde_o_produtor_em_2026
+    resumo: "Desde janeiro de 2026 o preço RECEBIDO pelo produtor deixou de sair por município e passou para a região imediata (`preco_regiao_imediata_*`). No arquivo municipal sobram varejo e atacado nas capitais e praças. Para série, use município até 2025 e região imediata em 2026 (381 regiões, 78 produtos)."
+    tabelas: [preco_municipio_mes, preco_municipio_semana, preco_regiao_imediata_mes, preco_regiao_imediata_semana]
+    colunas: [nivel_comercializacao, id_municipio, id_regiao_imediata]
+    severidade: silencioso
+    verificado: "municipal mensal RECEBIDO: 14.891 linhas e 787 municípios em 2025, zero em 2026; região imediata: 11.068 linhas de 2026-01 a 2026-10 — medido 2026-12-01"
+  - id: preco_unidade_x_kg
+    resumo: "Na região imediata, `preco_unidade` é da embalagem (`unidade_medida`: 60 kg, t, 30 dz, 1000 un, hl) e `preco_kg` é o convertido pela Conab. A conversão de `22 kg`, `un`, `1000 un` e `hl` não é a que o nome sugere; compare só `preco_kg`, e nunca produtos contados por unidade entre si."
+    tabelas: [preco_regiao_imediata_mes, preco_regiao_imediata_semana]
+    colunas: [preco_unidade, unidade_medida]
+    severidade: silencioso
+    verificado: "razão mediana preco_unidade/preco_kg: 60 kg=60, t=1000, 15 kg=15; mas 22 kg=109,7, un=1,40, 1000 un=154 (até 1.008), hl=50 — medido 2026-12-01"
+  - id: ceasa_preco_medio_se_calcula
+    resumo: "`ceasa_comercializacao_mes` não traz preço: traz quantidade (kg) e valor por Ceasa × mês × produto × município de origem. Preço médio de atacado = sum(valor)/sum(quantidade_kg). Há linha com quantidade ou valor zero e valor/kg acima de R$ 200; filtre."
+    tabelas: [ceasa_comercializacao_mes]
+    colunas: [quantidade_kg, valor]
+    severidade: silencioso
+    verificado: "327 linhas com quantidade ou valor <= 0 e 702 com valor/kg > 200, de 1.692.103; CEAGESP-SP 2022 a 2025: 2,97, 3,06, 3,07 e 3,03 Mt e R$ 13,1, 14,0, 16,1 e 14,7 bi (a Ceagesp divulga ~3 Mt/ano) — medido 2026-12-01"
+  - id: ceasa_painel_muda
+    resumo: "O conjunto de Ceasas muda: 2021 tem só 3 meses e 25 Ceasas, 2024 tem 29, 2026 (até outubro) 19. Porto Alegre para em 2022-12, Brasília em 2024-12, oito de Minas em 2025-12, Goiânia em 2026-06. Queda de volume entre anos não é queda de oferta: fixe as Ceasas antes de comparar. É o total das Ceasas que informam, não o país."
+    tabelas: [ceasa_comercializacao_mes]
+    colunas: [ceasa, ano]
+    severidade: silencioso
+    verificado: "12,05, 12,38, 12,40 e 11,71 Mt em 2022 a 2025; último mês por ceasa medido em 2026-12-01"
+  - id: ceasa_origem_nula_e_importado
+    resumo: "`id_municipio_origem` nulo é produto importado (na fonte, 9999999 / NÃO INFORMADO), não município desconhecido. O município de origem é o declarado na entrada da Ceasa e pode ser o do atacadista, não o da lavoura."
+    tabelas: [ceasa_comercializacao_mes]
+    colunas: [id_municipio_origem, pais_origem]
+    severidade: aviso
+    verificado: "10.578 linhas sem origem = 10.578 com pais_origem <> 'Brasil' (1,3% do peso); todos os códigos de origem e de Ceasa casam com o diretório de municípios — medido 2026-12-01"
+  - id: produto_nao_casa_com_pam
+    resumo: "Os nomes são em maiúsculas, sem acento e por variedade/classificação ('TOMATE ITAL/PAULISTA', 'BATATA  LISA' com dois espaços). Poucos casam com a PAM; a ponte é por lista explícita. Cada Ceasa usa nomes próprios (1.161 distintos no mensal)."
+    tabelas: [ceasa_comercializacao_mes, ceasa_preco_dia, preco_uf_mes, custo_producao]
+    colunas: [produto]
+    severidade: silencioso
+    verificado: "casam exato com a PAM 2024 (68 nomes sem o parêntese): 39 de 1.161 no Prohort mensal, 10 de 48 no diário, 30 de 89 no recebido pelo produtor, 28 de 72 no custo — medido 2026-12-01"
+  - id: ceasa_dia_unidade
+    resumo: "`ceasa_preco_dia.preco` é R$ na `unidade_medida` (KG; DZ em ovos e alface; UN em abacaxi, couve-flor e coco verde). São 48 produtos fixos e há erro de digitação (manga a R$ 4.650/kg): use a mediana. A fonte repete, idênticas, as linhas de PEPINO, MACA e MAMAO HAWAY; as repetições foram tiradas aqui."
+    tabelas: [ceasa_preco_dia]
+    colunas: [preco, unidade_medida]
+    severidade: silencioso
+    verificado: "67.255 repetições tiradas; 71 preços acima de 10x e 262 abaixo de 1/10 da mediana do produto, em 1.044.106; 44 Ceasas, 2022-06-01 a 2026-11-04 — medido 2026-12-01"
+  - id: custo_media_de_retratos
+    resumo: "`custo_producao` junta o arquivo atual (1.542 linhas) com planilhas que a Conab já tirou dele (`retrato` 2024-07-21 e 2026-02-26, 2.638 linhas, quase tudo de antes de 2024). Para a série como a Conab a mantém hoje, filtre `retrato = DATE '2026-11-30'`; para cobertura antiga use as três. Uma linha é município de referência × mês de referência × produto × safra × tipo de empreendimento: não é média do município nem do estado."
+    tabelas: [custo_producao]
+    colunas: [retrato, custo_variavel_ha, custo_fixo_ha, renda_fatores_ha]
+    severidade: silencioso
+    verificado: "4.180 linhas, 72 produtos, 27 UFs, 2018 a 2026; 951 de 952 chaves comuns com 2024-07 e 1.274 de 1.274 com 2026-02 iguais — medido 2026-12-01"
+  - id: custo_total
+    resumo: "Custo por ha = variável + fixo (operacional) ; somando `renda_fatores_ha` dá o custo total. `unidade` da coluna *_unidade é `unidade_comercializacao` (60 kg, t, kg, 15 kg...), que muda por produto e por linha. Custo é nominal, de cada mês de referência: corrija por índice antes de comparar anos."
+    tabelas: [custo_producao]
+    colunas: [custo_variavel_ha, custo_fixo_ha, renda_fatores_ha, unidade_comercializacao]
+    severidade: aviso
+    verificado: "Sorriso-MT, soja, custo variável R$ 4.347/ha em 2026-03 e R$ 5.684 em 2022-01; milho variável mediano R$ 4.128/ha, tomate mais de R$ 160 mil/ha; 15 linhas com fixo 0 e 45 com renda 0 — medido 2026-12-01"
