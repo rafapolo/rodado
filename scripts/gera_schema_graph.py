@@ -322,6 +322,8 @@ ATLAS_DATASET_THEME = {
     "br_mjsp_procurados": "seguranca",
     "br_mjsp_sinesp": "seguranca",
     "br_mjsp_sisdepen": "seguranca",
+    "br_mapa_psr": "economia",
+    "br_mapa_zarc": "economia",
     "br_mma_extincao": "meio_ambiente",
     "br_mma_sinpatinhas": "meio_ambiente",
     "br_mme_consumo_energia_eletrica": "infraestrutura",

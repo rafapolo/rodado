@@ -154,6 +154,8 @@ br_inss_cat: "INSS — Comunicações de Acidente de Trabalho (CAT), uma linha p
 br_ipea_acesso_oportunidades: "IPEA — grade H3 das 20 maiores cidades, 2019: população por renda e raça e contagem de escolas e unidades de saúde por hexágono (sem os indicadores de tempo de acesso)"
 br_ipea_atlasviolencia: IPEA — Atlas da Violência, indicadores de homicídio e letalidade
 br_ipea_avs: IPEA — Atlas da Vulnerabilidade Social
+br_mapa_psr: "MAPA — PSR, apólices de seguro rural subvencionadas (SISSER) por município, cultura e ano, 2006–2025: área, valor segurado, prêmio, subvenção e indenização"
+br_mapa_zarc: "MAPA — ZARC, tábua de risco do zoneamento agrícola de risco climático por safra, cultura, município, solo, ciclo e decêndio de plantio, 2016/17–2026/27 e perenes"
 br_mapbiomas_estatisticas: MapBiomas — estatísticas de cobertura e transição de uso do solo
 br_mc_indicadores: Ministério da Cidadania — Bolsa Família e CadÚnico por município e mês (famílias, pessoas, valor pago), 2004 a set/2020
 br_mdr_snis: SNIS/MDR — indicadores de água e esgoto por município e prestador de serviço

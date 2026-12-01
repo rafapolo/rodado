@@ -36,3 +36,7 @@ br_mf_divida_ativa.previdenciario: data_inscricao              # verificado 2026
 br_tse_eleicoes.resultados_candidato_secao: data_eleicao       # verificado 2026-11-11: max 2026-10-25 (2º turno de 2026); data da eleição, não da apuração
 br_ok_queridodiario_texto.diarios: date                        # verificado 2026-11-11: max 2026-10-06 (data do diário, não do scrape_at)
 br_me_cnpj.estabelecimentos: data                              # verificado 2026-11-11: max 2026-10-01 (data do retrato mensal; data_inicio_atividade pode estar no futuro, não usar)
+br_mapa_zarc.tabua_risco: make_date(safra_inicio, 7, 1)        # verificado 2026-12-01: max 2026-07-01 (início da safra 2026/2027; a safra do ZARC começa em julho). O arquivo perene tem safra_inicio nulo
+br_mapa_zarc.dicionario: null                                  # tabela de códigos, sem data
+br_mapa_psr.apolice: dt_apolice                                # verificado 2026-12-01: max 2025-08-21 (arquivo de 2025 é parcial)
+br_mapa_psr.dicionario: null                                   # descrição das colunas, sem data

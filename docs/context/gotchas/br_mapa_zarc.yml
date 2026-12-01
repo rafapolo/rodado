@@ -1,0 +1,68 @@
+dataset: br_mapa_zarc
+# ZARC (Zoneamento Agrícola de Risco Climático, MAPA/SPA/CGRA): tábua de risco por safra × cultura × município ×
+# ciclo × solo × clima × manejo × portaria, com o risco em cada decêndio do ano. Fonte:
+# https://dados.agricultura.gov.br/dataset/tabua-de-risco-zoneamento-agricola-de-risco-climatico (CSV por safra,
+# 2016/2017 a 2026/2027, e um de perenes, olerícolas e sem safra). Baixado em 2026-12-01; sha256 em
+# ~/rodado/_historico/brutos/2026-12-01_mapa_zarc_psr.tsv. Códigos em br_mapa_zarc.dicionario (do dicionário
+# de dados do MAPA, versão 2026).
+gotchas:
+  - id: decendio_e_classe_de_risco
+    resumo: "dec1..dec36 são os 36 decêndios do ano civil (dec1 = 1 a 10 de janeiro). O valor é a classe de risco do plantio naquele decêndio: 20, 30 ou 40 (até 20%, 30% e 40% de chance de perda), 0 = não indicado. Plantar é zoneado onde o valor é > 0. O 50 aparece em 3.784 linhas de 2019/2020 a 2022/2023 e o dicionário não o define."
+    detalhe: >
+      O dicionário do MAPA diz só "período de plantio no ano separado por decêndios de 1 a 36". A leitura 20/30/40 =
+      risco de 20/30/40% é a das portarias do ZARC e foi deduzida dos valores (0, 20, 30, 40, 50); não está no CSV.
+      O decêndio é do ano civil, não da safra: a soja de MT em 2025/2026 é zoneada em 13 decêndios que vão de dec1 a
+      dec36 (a janela atravessa a virada do ano), então "primeiro decêndio" por min(dN) erra.
+    tabelas: [tabua_risco]
+    severidade: silencioso
+    verificado: "valores distintos de dec1..dec36: 0, 20, 30, 40, 50; 50 em 3.670 linhas de 2019/2020, 66 de 2020/2021, 19 de 2021/2022, 29 de 2022/2023 — medido 2026-12-01"
+  - id: linha_nao_e_zoneada
+    resumo: "Ter linha não quer dizer que o município é zoneado: até 2022/2023 o MAPA publicava também as combinações com todos os decêndios 0 (não indicadas). Para 'a cultura é zoneada no município', exija greatest(dec1..dec36) > 0. Desde 2023/2024 quase toda linha tem algum decêndio > 0."
+    tabelas: [tabua_risco]
+    severidade: silencioso
+    verificado: "linhas com todos os decêndios 0: 2016/2017 17.724 de 53.583; 2020/2021 129.183 de 652.558; 2023/2024 12.066 de 935.748; 2026/2027 2.836 de 1.189.856. Soja 2020/2021: 4.579 municípios com linha, 4.191 zoneados — medido 2026-12-01"
+  - id: conferencia_soja_pam
+    resumo: "Conferência de ordem de grandeza: 99,9% da área plantada de soja da PAM cai em município com soja zoneada na safra que começa no mesmo ano (2024 -> 2024/2025). Os 20 municípios de fora somam 0,07%."
+    tabelas: [tabua_risco]
+    severidade: aviso
+    verificado: "PAM 2024: 2.645 municípios, 46,21 Mha, 2.625 com soja zoneada em 2024/2025, 99,93% da área; PAM 2023: 99,96% (44,45 Mha) — medido 2026-12-01"
+  - id: safra_por_arquivo_e_perenes_sem_ano
+    resumo: "Cada arquivo da fonte é uma safra (safra_arquivo '2016/2017' ... '2026/2027'); o de perenes, olerícolas e sem safra tem safra_arquivo 'perene_olericola_sem_safra', safra_inicio e safra_fim nulos e tipo_safra PERENE, OLERÍCOLA ou SEM SAFRA. Esse arquivo é a foto vigente, com portarias de 2023 a 2026, sem série."
+    tabelas: [tabua_risco]
+    colunas: [safra_arquivo, safra_inicio, safra_fim, tipo_safra]
+    severidade: silencioso
+    verificado: "perene_olericola_sem_safra: 2.493.803 linhas (PERENE 1.326.442, SEM SAFRA 668.263, OLERÍCOLA 499.098), 581 portarias; 2016/2017 tem só 5 culturas e 3.916 municípios, 2026/2027 tem 22 culturas e 5.573 — medido 2026-12-01"
+  - id: portaria_retificada_duplica
+    resumo: "Em 2018/2019, 2019/2020, 2020/2021 e no arquivo perene a mesma combinação (cultura, município, ciclo, solo, clima, manejo, produtividade) aparece com duas portarias: a original e a que a retificou. Somar ou contar linhas conta duas vezes; fique com a portaria mais recente (a data está no texto de portaria, em formatos variados)."
+    tabelas: [tabua_risco]
+    colunas: [portaria]
+    severidade: silencioso
+    verificado: "combinações com mais de uma portaria: 2020/2021 Milho 1ª Safra consorciado com Braquiária 2.371 e Soja 159; 2019/2020 Algodão Herbáceo 1.110; 2018/2019 Milho 2ª Safra 216; perene Mamão 3. Há ainda 2.759 grupos de linhas idênticas em todas as colunas — medido 2026-12-01"
+  - id: cultura_nao_e_produto_da_pam
+    resumo: "O nome da cultura do ZARC não é o produto da PAM: 'Soja' x 'Soja (em grão)', 'Milho 1ª Safra'/'Milho 2ª Safra' x 'Milho (em grão)', 'Café Arábica Produção'/'Implantação' x 'Café (em grão) Arábica', 'Arroz Sequeiro'/'Arroz Irrigado' x 'Arroz (em casca)'. O nome muda entre safras (Arroz Sequeiro e Arroz Irrigado até 2023/2024, Arroz desde 2024/2025; Feijão 1ª Safra até 2023/2024, Feijão desde 2024/2025). Faça a ponte por lista explícita, nunca por LIKE."
+    detalhe: >
+      Há culturas sem par na PAM (Canola, Gergelim, Grão de Bico, Milheto, Macaúba, Palma Forrageira, Forrageira
+      Pecuária, Nectarina) e erros de grafia na fonte ('Banana Cevendish Produção', 'Açaí Implatação'). Mamona tem
+      dois cod_cultura na mesma safra desde 2024/2025 (o do semiárido e o geral).
+    tabelas: [tabua_risco]
+    colunas: [cultura, cod_cultura]
+    severidade: silencioso
+    verificado: "113 nomes distintos de cultura em todas as safras; Mamona com cod_cultura 12014720000011 e 12014720000041 em 2024/2025 a 2026/2027 — medido 2026-12-01"
+  - id: municipio_ibge_e_sicor
+    resumo: "id_municipio é o código IBGE de 7 dígitos (geocodigo da fonte) e casa com o diretório, menos 4300001 e 4300002 (Lagoa Mirim e Lagoa dos Patos, RS, sem nome). cod_municipio_sicor é o código do município no SICOR/Proagro, texto com 6 dígitos, mas vem com 4 ou 5 em 30 municípios (zero à esquerda perdido) e nulo em 389 linhas: use id_municipio para juntar."
+    tabelas: [tabua_risco]
+    colunas: [id_municipio, cod_municipio_sicor]
+    severidade: silencioso
+    verificado: "id_municipio fora do diretório: 2 (4300001, 4300002); cod_municipio_sicor: 6 dígitos em 5.541 municípios, 5 em 28, 4 em 2, nulo em 389 linhas — medido 2026-12-01"
+  - id: clima_e_manejo_so_nas_safras_novas
+    resumo: "cod_clima, nome_clima, cod_outros_manejos e nome_outros_manejos são nulos em 3,9 milhões de linhas (as safras antigas; o manejo ia no nome da cultura, como 'Trigo Sequeiro'). Os manejos 4 (sequeiro semi-protegido) e 5 (irrigado semi-protegido) aparecem nos dados e não estão no dicionário."
+    tabelas: [tabua_risco]
+    colunas: [cod_clima, cod_outros_manejos]
+    severidade: silencioso
+    verificado: "cod_clima nulo em 3.939.915 de 9.612.788 linhas; manejo 4: 15.480 linhas, 5: 18.888 — medido 2026-12-01"
+  - id: solo_tem_duas_escalas
+    resumo: "cod_solo mistura duas classificações: 1/2/3 (arenoso, textura média, argiloso; safras antigas) e 11..16 (AD1..AD6, classes de água disponível, Portaria SPA 2023+). Não compare risco de solo 2 com solo 12."
+    tabelas: [tabua_risco]
+    colunas: [cod_solo]
+    severidade: silencioso
+    verificado: "1: 2.061.145, 2: 2.147.594, 3: 2.178.456, 11..16: 461.798 a 586.911 cada — medido 2026-12-01"

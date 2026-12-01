@@ -69,3 +69,25 @@ gotchas:
     colunas: [condicao, sigla_uf]
     severidade: silencioso
     verificado: "foto 2025-10-15, BA: 1.236.652 imóveis AT/PE/SU, todos 'Aguardando analise'; nas outras UFs a fração analisada (por imóvel) vai de 0,0% (PE, RS) a 69% (SP) — medido 2026-10-25 (chao)"
+  - id: status_do_car
+    resumo: "O status do CAR já está em area_imovel.status: AT ativo, PE pendente, CA cancelado, SU suspenso. É do retrato 2025-10-15 e muda depressa: para checar carteira ele serve de triagem, não de prova; confira o recibo na consulta pública do SICAR no dia."
+    detalhe: >
+      Não existe tabela nova a carregar: a coluna vem da extração do SICAR que a Base dos Dados espelha. Em um ano
+      (retratos 2024-10-04 e 2025-10-15, casados por id_imovel) 3,4% dos ativos deixaram de ser ativos, e CA quase não
+      volta. O retrato anterior de um imóvel está em area_imovel_historico (D BETWEEN inicio AND fim).
+    tabelas: [area_imovel, area_imovel_historico]
+    colunas: [status]
+    severidade: aviso
+    verificado: "linhas 2025-10-15: AT 7.609.211 (559,0 Mha), PE 430.060 (115,8), CA 129.001 (107,0), SU 27.128 (40,9); AT+PE+SU = 715,7 Mha, contra 716 conhecidos. De 2024-10-04 a 2025-10-15: AT->PE 220.996, AT->CA 22.511, AT->SU 5.122 de 7.360.183 AT; CA->AT 127 de 95.603 — medido 2026-12-01"
+  - id: status_dobra_no_mesmo_id
+    resumo: "7.277 imóveis aparecem com dois status diferentes na mesma foto 2025-10-15. Para impedimento de crédito, não pegue um status qualquer: trate o imóvel como ambíguo ou use o pior (CA, SU, PE, AT)."
+    tabelas: [area_imovel]
+    colunas: [status, id_imovel]
+    severidade: silencioso
+    verificado: "count(DISTINCT status) por id_imovel: 1 em 8.178.880, 2 em 7.277 (AT/CA 6.916, CA/PE 319, CA/SU 22, AT/PE 16, AT/SU 4) — medido 2026-12-01"
+  - id: status_x_condicao_divergem
+    resumo: "status e condicao não concordam sempre: há AT com condição 'Cancelado ...' e CA com 'Aguardando analise'. status é a situação do cadastro; condicao é a fase da análise. Para 'está cancelado?', exija status <> 'CA' E condicao não começando por 'Cancelado'."
+    tabelas: [area_imovel]
+    colunas: [status, condicao]
+    severidade: silencioso
+    verificado: "AT com condição Cancelado: 633 linhas; PE: 36; SU: 1; CA com condição que não é Cancelado: 178 — medido 2026-12-01"
