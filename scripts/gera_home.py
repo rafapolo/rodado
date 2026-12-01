@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Preenche os blocos gerados da home (pages/index.html e pages/en.html).
 
-A home é uma apresentação curta: nove plataformas escolhidas (HOME_PLATAFORMAS), o teaser do
+A home é uma apresentação curta: dez plataformas escolhidas (HOME_PLATAFORMAS), o teaser do
 DataViz (estático) e as análises mais recentes em cartões de notícia — no EN,
 só as escritas em inglês. Os 43 temas saíram dela para
 pages/temas/index.html (e temas-en/index.html) — leitores relataram que a
@@ -29,7 +29,7 @@ PLATAFORMAS = PAGES / "plataformas" / "plataformas.json"
 
 N_ANALISES = 8
 # a vitrine da home mostra só estas, nesta ordem; /plataformas/ continua com todas
-HOME_PLATAFORMAS = ["eleicoes", "electra", "brasilume", "templos-religiosos", "os-rios-estao-secando",
+HOME_PLATAFORMAS = ["eleicoes", "electra", "chao", "brasilume", "templos-religiosos", "os-rios-estao-secando",
                     "datative", "viso", "fincrime", "religioes"]
 LIMITE_DEK = 230
 
