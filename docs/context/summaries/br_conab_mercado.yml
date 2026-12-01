@@ -1,0 +1,144 @@
+# Cartão das tabelas: o que é uma linha, o que se soma e para que serve. Medido no beelink em
+# 2026-12-01; os campos `rascunho` não foram medidos.
+dataset: br_conab_mercado
+tabelas:
+  preco_uf_mes:
+    ultima_data: "2026-10"  # dado mais recente, gerado por scripts/gera_ultima_data.py
+    grao: "uma UF × mês × produto/classificação × nível de comercialização"
+    chave: "nenhuma exata: produto × classificacao_produto × id_produto × lugar × período × nivel_comercializacao repete em poucas linhas com valor diferente na fonte"
+    tempo: {natureza: serie_mensal, coluna: "ano, mes", cobertura: "2025-02 a 2026-10"}
+    territorio: {nivel: uf, colunas: {sigla_uf: "UF"}}
+    medidas:
+      - {coluna: preco_kg, o_que: "preço por kg já convertido pela Conab (insumo, em PREÇO PAGO PELO PRODUTOR: R$ por unidade do insumo)", unidade: "R$ nominais", soma: nao}
+    filtros_tipicos:
+      - "nivel_comercializacao = 'PREÇO RECEBIDO P/ PRODUTOR' (os 4: ATACADO, VAREJO, PREÇO RECEBIDO P/ PRODUTOR, PREÇO PAGO PELO PRODUTOR = insumo)"
+      - "mesma cultura em várias linhas: produto × classificacao_produto × id_produto; agregue por mediana, não some"
+    use_para: "preço regional ao produtor, no atacado e no varejo, por produto"
+    nao_use_para: "comparar insumo com produto; série contínua sem olhar os buracos (gotcha preco_nao_e_serie_continua)"
+    rascunho: [use_para, nao_use_para]
+    verificado: "40.361 linhas; 662 repetem (id_produto, UF, mês, nível), 46 idênticas — medido 2026-12-01"
+  preco_uf_semana:
+    ultima_data: "2026-11-23"  # dado mais recente, gerado por scripts/gera_ultima_data.py
+    grao: "uma UF × semana × produto/classificação × nível"
+    chave: "nenhuma exata: produto × classificacao_produto × id_produto × lugar × período × nivel_comercializacao repete em poucas linhas com valor diferente na fonte"
+    tempo: {natureza: serie_semanal, coluna: data_inicio, cobertura: "2023-07 a 2024-07 e 2025-02 a 2026-11"}
+    territorio: {nivel: uf, colunas: {sigla_uf: "UF"}}
+    medidas:
+      - {coluna: preco_kg, o_que: "preço por kg já convertido pela Conab (insumo, em PREÇO PAGO PELO PRODUTOR: R$ por unidade do insumo)", unidade: "R$ nominais", soma: nao}
+    filtros_tipicos:
+      - "nivel_comercializacao = 'PREÇO RECEBIDO P/ PRODUTOR' (os 4: ATACADO, VAREJO, PREÇO RECEBIDO P/ PRODUTOR, PREÇO PAGO PELO PRODUTOR = insumo)"
+      - "mesma cultura em várias linhas: produto × classificacao_produto × id_produto; agregue por mediana, não some"
+    use_para: "preço regional ao produtor, no atacado e no varejo, por produto"
+    nao_use_para: "comparar insumo com produto; série contínua sem olhar os buracos (gotcha preco_nao_e_serie_continua)"
+    rascunho: [use_para, nao_use_para]
+    verificado: "261.548 linhas, data_fim até 2026-11-27 — medido 2026-12-01"
+  preco_municipio_mes:
+    ultima_data: "2026-10"  # dado mais recente, gerado por scripts/gera_ultima_data.py
+    grao: "um município de praça × mês × produto/classificação × nível"
+    chave: "nenhuma exata: produto × classificacao_produto × id_produto × lugar × período × nivel_comercializacao repete em poucas linhas com valor diferente na fonte"
+    tempo: {natureza: serie_mensal, coluna: "ano, mes", cobertura: "2023-07 a 2024-07 e 2024-12 a 2026-10"}
+    territorio: {nivel: municipio, colunas: {id_municipio: "código IBGE de 7 dígitos (texto)", sigla_uf: "UF"}}
+    medidas:
+      - {coluna: preco_kg, o_que: "preço por kg já convertido pela Conab (insumo, em PREÇO PAGO PELO PRODUTOR: R$ por unidade do insumo)", unidade: "R$ nominais", soma: nao}
+    filtros_tipicos:
+      - "nivel_comercializacao = 'PREÇO RECEBIDO P/ PRODUTOR' (os 4: ATACADO, VAREJO, PREÇO RECEBIDO P/ PRODUTOR, PREÇO PAGO PELO PRODUTOR = insumo)"
+      - "mesma cultura em várias linhas: produto × classificacao_produto × id_produto; agregue por mediana, não some"
+    use_para: "preço regional ao produtor, no atacado e no varejo, por produto"
+    nao_use_para: "comparar insumo com produto; série contínua sem olhar os buracos (gotcha preco_nao_e_serie_continua); preço do produtor em 2026 (gotcha municipal_perde_o_produtor_em_2026)"
+    rascunho: [use_para, nao_use_para]
+    verificado: "118.319 linhas, 117.712 chaves (id_produto, município, mês, nível); todos os códigos casam com o diretório — medido 2026-12-01"
+  preco_municipio_semana:
+    ultima_data: "2026-11-23"  # dado mais recente, gerado por scripts/gera_ultima_data.py
+    grao: "um município de praça × semana × produto/classificação × nível"
+    chave: "nenhuma exata: produto × classificacao_produto × id_produto × lugar × período × nivel_comercializacao repete em poucas linhas com valor diferente na fonte"
+    tempo: {natureza: serie_semanal, coluna: data_inicio, cobertura: "2023-07 a 2024-07 e 2025-01 a 2026-11"}
+    territorio: {nivel: municipio, colunas: {id_municipio: "código IBGE de 7 dígitos (texto)", sigla_uf: "UF"}}
+    medidas:
+      - {coluna: preco_kg, o_que: "preço por kg já convertido pela Conab (insumo, em PREÇO PAGO PELO PRODUTOR: R$ por unidade do insumo)", unidade: "R$ nominais", soma: nao}
+    filtros_tipicos:
+      - "nivel_comercializacao = 'PREÇO RECEBIDO P/ PRODUTOR' (os 4: ATACADO, VAREJO, PREÇO RECEBIDO P/ PRODUTOR, PREÇO PAGO PELO PRODUTOR = insumo)"
+      - "mesma cultura em várias linhas: produto × classificacao_produto × id_produto; agregue por mediana, não some"
+    use_para: "preço regional ao produtor, no atacado e no varejo, por produto"
+    nao_use_para: "comparar insumo com produto; série contínua sem olhar os buracos (gotcha preco_nao_e_serie_continua)"
+    rascunho: [use_para, nao_use_para]
+    verificado: "529.466 linhas, 164 idênticas; preco_kg nulo em 61.055 (60.998 de insumo) — medido 2026-12-01"
+  preco_regiao_imediata_mes:
+    ultima_data: "2026-10"  # dado mais recente, gerado por scripts/gera_ultima_data.py
+    grao: "uma região imediata × mês × produto/classificação × nível"
+    chave: "nenhuma exata: produto × classificacao_produto × id_produto × lugar × período × nivel_comercializacao repete em poucas linhas com valor diferente na fonte"
+    tempo: {natureza: serie_mensal, coluna: "ano, mes", cobertura: "2026-01 a 2026-10"}
+    territorio: {nivel: outro, colunas: {id_regiao_imediata: "código IBGE de 6 dígitos da região geográfica imediata (texto)", sigla_uf: "UF"}}
+    medidas:
+      - {coluna: preco_kg, o_que: "preço por kg já convertido pela Conab (insumo, em PREÇO PAGO PELO PRODUTOR: R$ por unidade do insumo)", unidade: "R$ nominais", soma: nao}
+      - {coluna: preco_unidade, o_que: "preço na embalagem de unidade_medida", unidade: "R$ por unidade_medida", soma: nao}
+    filtros_tipicos:
+      - "nivel_comercializacao = 'PREÇO RECEBIDO P/ PRODUTOR' (os 4: ATACADO, VAREJO, PREÇO RECEBIDO P/ PRODUTOR, PREÇO PAGO PELO PRODUTOR = insumo)"
+      - "mesma cultura em várias linhas: produto × classificacao_produto × id_produto; agregue por mediana, não some"
+    use_para: "preço regional ao produtor, no atacado e no varejo, por produto"
+    nao_use_para: "comparar preco_unidade entre embalagens (gotcha preco_unidade_x_kg)"
+    rascunho: [use_para, nao_use_para]
+    verificado: "11.068 linhas, 381 regiões, 78 produtos, 27 UFs; todos os códigos casam com o diretório — medido 2026-12-01"
+  preco_regiao_imediata_semana:
+    ultima_data: "2026-11-23"  # dado mais recente, gerado por scripts/gera_ultima_data.py
+    grao: "uma região imediata × semana × produto/classificação × nível"
+    chave: "nenhuma exata: produto × classificacao_produto × id_produto × lugar × período × nivel_comercializacao repete em poucas linhas com valor diferente na fonte"
+    tempo: {natureza: serie_semanal, coluna: data_inicio, cobertura: "2026-01 a 2026-11"}
+    territorio: {nivel: outro, colunas: {id_regiao_imediata: "código IBGE de 6 dígitos da região geográfica imediata (texto)", sigla_uf: "UF"}}
+    medidas:
+      - {coluna: preco_kg, o_que: "preço por kg já convertido pela Conab (insumo, em PREÇO PAGO PELO PRODUTOR: R$ por unidade do insumo)", unidade: "R$ nominais", soma: nao}
+      - {coluna: preco_unidade, o_que: "preço na embalagem de unidade_medida", unidade: "R$ por unidade_medida", soma: nao}
+    filtros_tipicos:
+      - "nivel_comercializacao = 'PREÇO RECEBIDO P/ PRODUTOR' (os 4: ATACADO, VAREJO, PREÇO RECEBIDO P/ PRODUTOR, PREÇO PAGO PELO PRODUTOR = insumo)"
+      - "mesma cultura em várias linhas: produto × classificacao_produto × id_produto; agregue por mediana, não some"
+    use_para: "preço regional ao produtor, no atacado e no varejo, por produto"
+    nao_use_para: "comparar preco_unidade entre embalagens (gotcha preco_unidade_x_kg)"
+    rascunho: [use_para, nao_use_para]
+    verificado: "49.885 linhas, data_fim até 2026-11-27 — medido 2026-12-01"
+  ceasa_preco_dia:
+    ultima_data: "2026-11-04"  # dado mais recente, gerado por scripts/gera_ultima_data.py
+    grao: "uma Ceasa × dia × produto (48 produtos fixos)"
+    chave: "ceasa, produto, data"
+    tempo: {natureza: serie_diaria, coluna: data, cobertura: "2022-06-01 a 2026-11-04"}
+    territorio: {nivel: municipio, colunas: {id_municipio: "código IBGE de 7 dígitos (texto)", sigla_uf: "UF"}}
+    medidas:
+      - {coluna: preco, o_que: "preço de atacado do dia", unidade: "R$ por unidade_medida (KG, DZ ou UN)", soma: nao}
+    filtros_tipicos:
+      - "unidade_medida = 'KG' para comparar produtos; mediana no lugar da média (gotcha ceasa_dia_unidade)"
+    use_para: "preço diário de atacado dos principais hortigranjeiros por Ceasa"
+    nao_use_para: "cogumelo, flores e o que não está nos 48 produtos (use ceasa_comercializacao_mes)"
+    rascunho: [use_para, nao_use_para]
+    verificado: "1.044.106 linhas = 1.044.106 (ceasa, produto, data); 44 Ceasas em 20 UFs — medido 2026-12-01"
+  ceasa_comercializacao_mes:
+    ultima_data: "2026-10"  # dado mais recente, gerado por scripts/gera_ultima_data.py
+    grao: "uma Ceasa × mês × produto × município de origem (ou país)"
+    chave: "nenhuma: 767 linhas idênticas na fonte, mantidas"
+    tempo: {natureza: serie_mensal, coluna: "ano, mes", cobertura: "2021-10 a 2026-10"}
+    territorio: {nivel: municipio, colunas: {id_municipio_ceasa: "IBGE 7 dígitos da Ceasa", id_municipio_origem: "IBGE 7 dígitos da origem; nulo = importado", sigla_uf_ceasa: "UF da Ceasa", sigla_uf_origem: "UF de origem"}}
+    medidas:
+      - {coluna: quantidade_kg, o_que: "quantidade comercializada", unidade: "kg", soma: sim}
+      - {coluna: valor, o_que: "valor comercializado", unidade: "R$ nominais", soma: sim}
+    filtros_tipicos:
+      - "preço médio de atacado = sum(valor)/sum(quantidade_kg)"
+      - "produto ILIKE 'COGUMELO%' (COGUMELO, COGUMELO SHIMEJE, COGUMELO SHITAKE, COGUMELO CHAMPINGON)"
+    use_para: "preço médio, volume e origem por produto e Ceasa"
+    nao_use_para: "total nacional ou tendência sem fixar as Ceasas (gotcha ceasa_painel_muda)"
+    rascunho: [use_para, nao_use_para]
+    verificado: "1.692.103 linhas; CEAGESP-SP 2,97 a 3,07 Mt por ano em 2022-2025; 1.161 nomes de produto, 30 Ceasas — medido 2026-12-01"
+  custo_producao:
+    ultima_data: "2026-03"  # dado mais recente, gerado por scripts/gera_ultima_data.py
+    grao: "um município de referência × mês de referência × produto × safra × tipo de empreendimento"
+    chave: "empreendimento, ano, mes, produto, safra, id_municipio"
+    tempo: {natureza: serie_mensal, coluna: "ano, mes", cobertura: "2018-01 a 2026-03"}
+    territorio: {nivel: municipio, colunas: {id_municipio: "código IBGE de 7 dígitos (texto)", sigla_uf: "UF"}}
+    medidas:
+      - {coluna: custo_variavel_ha, o_que: "custo variável", unidade: "R$ nominais por ha", soma: nao}
+      - {coluna: custo_fixo_ha, o_que: "custo fixo", unidade: "R$ nominais por ha", soma: nao}
+      - {coluna: renda_fatores_ha, o_que: "renda dos fatores (terra e capital)", unidade: "R$ nominais por ha", soma: nao}
+      - {coluna: custo_variavel_unidade, o_que: "custo variável por unidade_comercializacao (idem custo_fixo_unidade e renda_fatores_unidade)", unidade: "R$ por unidade_comercializacao", soma: nao}
+    filtros_tipicos:
+      - "retrato = DATE '2026-11-30' para só o que a Conab mantém no ar"
+      - "custo total = custo_variavel_ha + custo_fixo_ha + renda_fatores_ha"
+    use_para: "custo por hectare por cultura, município de referência e mês"
+    nao_use_para: "média municipal ou estadual; comparar anos sem deflacionar; horticultura fora das 72 culturas (sem cogumelo nem folhosas)"
+    rascunho: [use_para, nao_use_para]
+    verificado: "4.180 linhas = 4.180 chaves; 72 produtos, 27 UFs — medido 2026-12-01"

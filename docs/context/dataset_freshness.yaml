@@ -40,3 +40,13 @@ br_mapa_zarc.tabua_risco: make_date(safra_inicio, 7, 1)        # verificado 2026
 br_mapa_zarc.dicionario: null                                  # tabela de códigos, sem data
 br_mapa_psr.apolice: dt_apolice                                # verificado 2026-12-01: max 2025-08-21 (arquivo de 2025 é parcial)
 br_mapa_psr.dicionario: null                                   # descrição das colunas, sem data
+br_conab_mercado.ceasa_preco_dia: data                                           # verificado 2026-12-01: max 2026-11-04
+br_conab_mercado.ceasa_comercializacao_mes: make_date(ano, mes, 1)               # verificado 2026-12-01: max 2026-10-01
+br_conab_mercado.custo_producao: make_date(ano, mes, 1)                          # verificado 2026-12-01: max 2026-03-01 (mês de referência da planilha, não da publicação)
+br_conab_mercado.preco_uf_mes: make_date(ano, mes, 1)                            # verificado 2026-12-01: max 2026-10-01
+br_conab_mercado.preco_municipio_mes: make_date(ano, mes, 1)                     # verificado 2026-12-01: max 2026-10-01
+br_conab_mercado.preco_regiao_imediata_mes: make_date(ano, mes, 1)               # verificado 2026-12-01: max 2026-10-01
+br_conab_mercado.preco_uf_semana: data_fim                                       # verificado 2026-12-01: max 2026-11-27
+br_conab_mercado.preco_municipio_semana: data_fim                                # verificado 2026-12-01: max 2026-11-27
+br_conab_mercado.preco_regiao_imediata_semana: data_fim                          # verificado 2026-12-01: max 2026-11-27
+br_ibge_censo_agropecuario.sidra_municipio_produto: null       # Censo de um ano só (2017), sem data por linha

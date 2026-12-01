@@ -60,3 +60,22 @@ tabelas:
     nao_use_para: "dados do censo; é só catálogo."
     rascunho: [use_para, nao_use_para]
     verificado: "736 linhas = 736 id_tabela; no_espelho true 447 / false 289; municipio_no_espelho true 5; soma de linhas nas 447 = 211.521.516 — medido 2026-10-27"
+  sidra_municipio_produto:
+    ultima_data: "2017"  # dado mais recente, gerado por scripts/gera_ultima_data.py
+    grao: "uma célula município × variável × produto, num dos 9 recortes (coluna recorte) do Censo Agropecuário 2017, com as outras classificações no Total"
+    chave: "recorte, id_localidade, id_variavel, id_categoria_1..5 com nulo como 0"
+    tempo: {natureza: sem_tempo, coluna: periodo, cobertura: "2017–2017"}
+    territorio:
+      nivel: municipio
+      colunas:
+        id_localidade: "código IBGE do município, 7 dígitos (texto)"
+    medidas:
+      - {coluna: valor, o_que: "valor da variável; NULL quando simbolo = 'X' (sigilo), '...' ou '..'", unidade: "coluna unidade (Unidades, Toneladas, Mil Reais, Hectares...)", soma: nao}
+    filtros_tipicos:
+      - "recorte = 'horticultura' e categoria_2 = 'Cogumelos' e id_variavel = 2312 (nº de estabelecimentos)"
+      - "recorte IN ('horticultura','floricultura','apicultura','lavoura_permanente','lavoura_temporaria','agroindustria_rural','extracao_vegetal','silvicultura','aquicultura')"
+      - "categoria_2 <> 'Total' ao listar produtos (gotcha produto_total_e_unidade)"
+    use_para: "o que cada município produz, por produto, inclusive o que a PAM não tem (cogumelo, flores, hortaliças, mel)"
+    nao_use_para: "série no tempo; somar produtos com o Total; tratar X como zero"
+    rascunho: [use_para, nao_use_para]
+    verificado: "11.258.991 linhas = 11.258.991 chaves; 5.571 municípios em cada recorte; cogumelo: 773 estabelecimentos em 154 municípios (soma = Brasil), Nova Friburgo 11; soja 102,3 Mt — medido 2026-12-01"
