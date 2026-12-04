@@ -34,7 +34,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_anp_producao` | 8 | 51,8 MB | 2.309.989 | 2026-11-27 |
 | `br_ans_beneficiario` | 1 | 8,8 GB | 2.480.627.453 | 2026-11-23 |
 | `br_ans_operadoras` | 18 | 861,2 MB | 111.587.887 | 2026-12-04 |
-| `br_antt_dadosabertos` | 4 | 124,7 MB | 18.921.583 | 2026-12-04 |
+| `br_antt_dadosabertos` | 4 | 129,7 MB | 19.646.318 | 2026-12-04 |
 | `br_anvisa_cmed` | 1 | 5,0 MB | 53.388 | 2026-11-10 |
 | `br_anvisa_consultas` | 3 | 2,4 MB | 101.421 | 2026-11-30 |
 | `br_anvisa_medicamentos_industrializados` | 1 | 1,7 GB | 615.769.727 | 2026-11-23 |
