@@ -64,7 +64,13 @@ gotchas:
     severidade: silencioso
     verificado: "Maricá 2024: 'marica' 10 meses R$ 2,26 bi + 'marica-rj' 2 meses R$ 0,47 bi — medido 2026-11-29"
   - id: royalties_municipio_meses_incompletos
-    resumo: "De 2024-11 a 2025-04 a tabela traz ~780 municípios por mês, contra ~980 nos demais: total de 12 meses fica um pouco abaixo para os pequenos."
+    resumo: "Das competências 2024-11 a 2025-04 (caixa 2025-01 a 2025-06) a tabela traz 748 a 783 municípios por mês, contra 834 a 1.011 nos demais meses desde 2020. A planilha mensal da ANP traz as mesmas contagens: é o pagamento da fonte, não linha perdida no espelho. Quem some são os pequenos (0,1% do valor): soma de 12 meses fica um pouco abaixo só para eles."
+    detalhe: >
+      212 municípios que receberam em 2024-10 (R$ 1,7 mi de R$ 1.676 mi no mês) não aparecem em
+      2024-11; 207 voltam em 2025-05. Desde o caixa 2026-01 as linhas vêm da planilha de royalties
+      por beneficiário (o CSV dos dados abertos parou na competência 2025-10): lá só existe o mês de
+      caixa, e a competência foi derivada como caixa menos 2 meses, a defasagem de todas as linhas do CSV.
     tabelas: [royalties_municipios]
+    colunas: [competencia, caixa, municipio]
     severidade: aviso
-    verificado: "contagem de linhas por competencia — medido 2026-11-29"
+    verificado: "contagem por competência no espelho e por caixa na planilha: 777, 748, 779, 778, 783, 782 nas duas; 2025 inteiro casa nos 10.478 pares (caixa, município), 10.446 com diferença até 1 centavo e o resto até 5 centavos — medido 2026-12-04"

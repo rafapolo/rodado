@@ -8,7 +8,7 @@
 #
 # Para pular (só se tiver certeza): git push --no-verify
 
-PURGADOS='^(scripts/scrap/|docs/context/privado/|scripts/sync/|scripts/sync-with-source\.md$|scripts/checa_frescor_fontes\.py$|tests/test_bq_tipos\.py$|docs/(tecnico/)?housekeeping\.md$|docs/tecnico/(auto_atualizacao|mes_novo_cnpj|mes_novo_cno)\.md$|docs/context/fonte_propria\.yaml$|sync_bq_to_local\.py$)'
+PURGADOS='^(scripts/scrap/|docs/context/privado/|scripts/sync/|scripts/sync-with-source\.md$|scripts/checa_frescor_fontes\.py$|tests/test_bq_tipos\.py$|tests/test_checa_frescor_fontes\.py$|docs/(tecnico/)?housekeeping\.md$|docs/tecnico/(auto_atualizacao|mes_novo_cnpj|mes_novo_cno)\.md$|docs/context/fonte_propria\.yaml$|sync_bq_to_local\.py$)'
 ZERO=0000000000000000000000000000000000000000
 remoto="$1"
 falhou=0

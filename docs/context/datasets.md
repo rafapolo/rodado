@@ -28,12 +28,12 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_anm` | 22 | 380,8 MB | 8.380.445 | 2026-11-30 |
 | `br_anm_barragens` | 8 | 241,7 MB | 48.447 | 2026-11-27 |
 | `br_anp_combustiveis` | 1 | 29,5 MB | 2.225.643 | 2026-11-23 |
-| `br_anp_dados_abertos` | 47 | 50,3 MB | 13.911.877 | 2026-11-30 |
+| `br_anp_dados_abertos` | 47 | 50,3 MB | 13.922.574 | 2026-12-04 |
 | `br_anp_geo` | 209 | 319,6 MB | 420.128 | 2026-11-30 |
 | `br_anp_precos_combustiveis` | 1 | 427,9 MB | 16.887.683 | 2026-10-09 |
 | `br_anp_producao` | 8 | 51,8 MB | 2.309.989 | 2026-11-27 |
 | `br_ans_beneficiario` | 1 | 8,8 GB | 2.480.627.453 | 2026-11-23 |
-| `br_ans_operadoras` | 18 | 858,6 MB | 111.586.112 | 2026-11-25 |
+| `br_ans_operadoras` | 18 | 861,2 MB | 111.587.889 | 2026-12-04 |
 | `br_antt_dadosabertos` | 4 | 124,3 MB | 18.909.325 | 2026-10-28 |
 | `br_anvisa_cmed` | 1 | 5,0 MB | 53.388 | 2026-11-10 |
 | `br_anvisa_consultas` | 3 | 2,4 MB | 101.421 | 2026-11-30 |
@@ -44,7 +44,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_bcb_desenrola` | 1 | 105,0 KB | 14.122 | 2026-11-03 |
 | `br_bcb_estban` | 3 | 2,9 GB | 779.013.036 | 2026-11-01 |
 | `br_bcb_ifdata` | 5 | 170,3 MB | 55.700.812 | 2026-09-25 |
-| `br_bcb_penalidades` | 1 | 540,8 KB | 17.118 | 2026-11-30 |
+| `br_bcb_penalidades` | 1 | 544,7 KB | 17.220 | 2026-12-04 |
 | `br_bcb_pix_municipio` | 1 | 23,1 MB | 401.019 | 2026-10-30 |
 | `br_bcb_ptax` | 3 | 11,0 MB | 806.732 | 2026-11-30 |
 | `br_bcb_scrdata` | 1 | 2,0 GB | 43.690.931 | 2026-11-10 |
@@ -96,7 +96,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_comprasgov_sicaf` | 1 | 24,2 MB | 962.016 | 2026-11-30 |
 | `br_conab_mercado` | 9 | 19,9 MB | 3.751.036 | 2026-12-01 |
 | `br_cvm_administradores_carteira` | 3 | 449,6 KB | 16.476 | 2026-10-30 |
-| `br_cvm_cia_aberta` | 118 | 303,0 MB | 71.294.089 | 2026-11-25 |
+| `br_cvm_cia_aberta` | 118 | 611,0 MB | 72.103.764 | 2026-12-04 |
 | `br_cvm_fundos` | 39 | 4,2 GB | 440.462.913 | 2026-11-30 |
 | `br_cvm_oferta_publica_distribuicao` | 1 | 2,9 MB | 64.183 | 2026-11-30 |
 | `br_datahackers_state_data` | 1 | 367,6 KB | 4.271 | 2026-07-05 |
@@ -113,7 +113,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_gbif_aves_marinhas` | 1 | 418,7 KB | 17.772 | 2026-11-29 |
 | `br_geobr_mapas` | 25 | 262,5 MB | 984.345 | 2026-11-24 |
 | `br_ggb_relatorio_lgbtqi` | 5 | 7,0 KB | 248 | 2026-11-23 |
-| `br_ibama_autos` | 8 | 111,4 MB | 3.103.683 | 2026-11-10 |
+| `br_ibama_autos` | 8 | 116,2 MB | 3.121.997 | 2026-12-04 |
 | `br_ibama_ctf` | 2 | 33,0 MB | 1.473.755 | 2026-10-21 |
 | `br_ibama_embargos_novo` | 8 | 238,7 MB | 984.541 | 2026-11-30 |
 | `br_ibge_amc` | 1 | 349,9 KB | 434.070 | 2026-07-09 |
@@ -202,7 +202,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_mf_divida_ativa` | 2 | 5,5 GB | 146.548.734 | 2026-11-03 |
 | `br_mg_belohorizonte_smfa_iptu` | 2 | 5,2 GB | 45.489.983 | 2026-11-23 |
 | `br_mgi_compras_publicas` | 21 | 8,9 GB | 100.278.894 | 2026-10-31 |
-| `br_mgi_pncp` | 4 | 773,3 MB | 5.924.272 | 2026-11-29 |
+| `br_mgi_pncp` | 4 | 781,4 MB | 5.983.763 | 2026-12-04 |
 | `br_minc_salic` | 18 | 550,3 MB | 4.370.266 | 2026-10-25 |
 | `br_mj_consumidorgovbr` | 1 | 188,8 MB | 15.392.507 | 2026-10-21 |
 | `br_mj_sinesp` | 3 | 25,0 MB | 9.097.924 | 2026-10-07 |
@@ -219,7 +219,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_mme_luz_para_todos` | 2 | 1,3 MB | 623.580 | 2026-11-25 |
 | `br_mobilidados_indicadores` | 10 | 625,3 KB | 671.362 | 2026-07-09 |
 | `br_mp_pep` | 1 | 7,8 MB | 1.799.733 | 2026-10-09 |
-| `br_mps_beneficios` | 3 | 526,8 MB | 81.270.189 | 2026-11-20 |
+| `br_mps_beneficios` | 3 | 527,8 MB | 81.477.379 | 2026-12-04 |
 | `br_ms_atencao_basica` | 1 | 5,1 MB | 901.944 | 2026-07-09 |
 | `br_ms_cnes` | 15 | 6,1 GB | 524.234.322 | 2026-11-25 |
 | `br_ms_imunizacoes` | 1 | 9,4 MB | 149.124 | 2026-07-09 |
@@ -294,7 +294,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_ons_dados_abertos` | 93 | 2,8 GB | 669.600.799 | 2026-11-23 |
 | `br_ons_estimativa_custos` | 5 | 34,8 MB | 1.407.872 | 2026-10-07 |
 | `br_pgfn_dividaativa` | 2 | 20,7 GB | 914.557.709 | 2026-10-30 |
-| `br_pncp` | 1 | 463,1 MB | 4.525.064 | 2026-11-26 |
+| `br_pncp` | 1 | 470,7 MB | 4.589.464 | 2026-12-04 |
 | `br_poder360_pesquisas` | 1 | 1,4 MB | 162.075 | 2026-10-31 |
 | `br_presidencia_comunicabr` | 3 | 13,0 MB | 3.090.034 | 2026-11-25 |
 | `br_prf_acidentes` | 3 | 414,6 MB | 11.950.547 | 2026-11-10 |
@@ -313,7 +313,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_seeg_emissoes` | 3 | 3,0 GB | 191.801.271 | 2026-11-23 |
 | `br_sema_mt_embargos` | 2 | 36,8 MB | 27.093 | 2026-10-25 |
 | `br_semas_pa_ldi` | 1 | 11,8 MB | 5.387 | 2026-10-28 |
-| `br_senado_ceaps` | 1 | 10,3 MB | 398.027 | 2026-10-30 |
+| `br_senado_ceaps` | 1 | 10,3 MB | 399.790 | 2026-12-04 |
 | `br_senado_dados_abertos` | 18 | 28,2 MB | 612.356 | 2026-10-31 |
 | `br_senado_dados_abertos_administrativos` | 40 | 9,8 MB | 641.617 | 2026-10-09 |
 | `br_senado_dadosabertos` | 4 | 11,2 MB | 167.221 | 2026-11-11 |
@@ -337,7 +337,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_tce_rj` | 6 | 16,0 MB | 225.683 | 2026-10-21 |
 | `br_tce_sp` | 1 | 10,3 KB | 644 | 2026-10-07 |
 | `br_tce_to` | 1 | 1,8 KB | 50 | 2026-10-21 |
-| `br_tcu_dadosabertos` | 1 | 1,7 MB | 39.302 | 2026-11-23 |
+| `br_tcu_dadosabertos` | 1 | 1,9 MB | 40.094 | 2026-12-04 |
 | `br_tcu_inidoneos` | 4 | 1,6 MB | 58.777 | 2026-11-30 |
 | `br_tesouro_capag` | 2 | 251,2 KB | 5.842 | 2026-11-26 |
 | `br_tesouro_cauc` | 3 | 105,8 KB | 5.674 | 2026-11-23 |
@@ -345,7 +345,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_transferegov` | 3 | 7,1 MB | 30.346 | 2026-10-21 |
 | `br_transferegov_siconv` | 62 | 2,8 GB | 69.060.758 | 2026-10-21 |
 | `br_trase_supply_chain` | 7 | 62,9 MB | 1.824.843 | 2026-07-18 |
-| `br_tse_eleicoes` | 32 | 13,1 GB | 1.719.635.732 | 2026-12-01 |
+| `br_tse_eleicoes` | 32 | 13,1 GB | 1.719.636.560 | 2026-12-04 |
 | `br_tse_filiacao_partidaria` | 2 | 1,1 GB | 42.201.443 | 2026-10-09 |
 | `br_ufmg_censo_demografico_1872` | 58 | 8,4 MB | 1.251.630 | 2026-10-07 |
 | `eu_sanctions` | 1 | 1,7 MB | 44.286 | 2026-11-23 |

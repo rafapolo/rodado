@@ -62,6 +62,7 @@ scripts/sync-with-source.md
 scripts/checa_frescor_fontes.py
 scripts/frescor_sorteio.py
 tests/test_bq_tipos.py
+tests/test_checa_frescor_fontes.py
 docs/tecnico/housekeeping.md
 docs/tecnico/auto_atualizacao.md
 docs/tecnico/mes_novo_cnpj.md

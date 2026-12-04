@@ -48,7 +48,7 @@ gotchas:
     verificado: "129.188 linhas; 484 com IGR > 1.000; 17.501 com menos de 1.000 beneficiários; máximo 9.100.000 — medido 2026-10-25"
 
   - id: ativas_e_canceladas_apos_atualizacao
-    resumo: "Depois da recoleta de 2026-11-11, 6 operadoras que a fonte já tirou de operadoras_ativas continuam lá (linha só do espelho, mantida na fusão) e também estão em operadoras_canceladas. Ao unir as duas tabelas, prefira a linha de canceladas para o registro que aparecer nas duas."
+    resumo: "operadoras_ativas e operadoras_canceladas podem ter o mesmo registro ao mesmo tempo: hoje 3 operadoras estão nas duas (canceladas veio de 2026-12-04, ativas ainda é a de 2026-11-11, recusada no gate por encolher). Ao unir as duas tabelas, prefira a linha de canceladas para o registro que aparecer nas duas."
     detalhe: >
       Toda tabela com carimbo de atualização (DT_ATUALIZACAO, DATA_ATUALIZACAO_ARQUIVO) muda
       em todas as linhas a cada coleta; comparar linha a linha dá 100% de diferença sem que o
@@ -58,4 +58,26 @@ gotchas:
     tabelas: [operadoras_ativas, operadoras_canceladas]
     colunas: [REGISTRO_OPERADORA]
     severidade: aviso
-    verificado: "operadoras_ativas 1.105 no disco, 1.102 na fonte, 1.108 fundido; os 6 só do disco estão todos em operadoras_canceladas (3.084) — medido 2026-11-11"
+    verificado: "operadoras_ativas 1.102 e operadoras_canceladas 3.087 no espelho, 3 registros nas duas (424978, 326500, 420018), que a fonte de 2026-12-04 já tirou de ativas (1.100); em 2026-11-11 eram 6 — medido 2026-12-04"
+  - id: valor_atualizado_gru_retirado_em_2026_11
+    resumo: "ressarcimento_sus_atendimentos.VALOR_ATUALIZADO_GRU perdeu 114.352 valores (491 guias) na troca de 2026-11-25, e nenhuma guia com SITUACAO_GRU 'Pago' tem valor atualizado hoje. Para guia paga use VALOR_ORIGINAL_GRU; VALOR_ATUALIZADO_GRU nulo não é dívida zerada. O valor é da guia, repetido em cada atendimento dela: some por NUMERO_GRU distinto."
+    detalhe: >
+      O arquivo da fonte baixado em 2026-11-11 já vinha sem esses valores: a fusão daquele dia
+      não deixava valor nulo da fonte apagar o do espelho, e os manteve; em 2026-11-25 o mesmo
+      download foi republicado sem fusão e eles saíram. Mesmas 10.697.427 linhas e mesmos
+      NUM_ATENDIMENTO; nenhum outro valor da coluna mudou e nenhum apareceu. 56.831 dos que
+      sumiram são de guias pagas (todas as pagas que tinham valor: parece regra da fonte, que deixou
+      de atualizar guia quitada). Os outros 57.521 não têm explicação: 35.838 suspensas
+      judicialmente (SCPJ), 15.778 pendentes, 5.166 parceladas, 384 pendentes de pagamento (SCI) e
+      355 cuja SITUACAO_GRU também ficou nula. Os valores retirados não foram devolvidos à tabela;
+      a cópia anterior guardada fora dela é de carga anterior a 2026-11-11, mais desatualizada ainda.
+      VALOR_ATUALIZADO_GRU e VALOR_ORIGINAL_GRU são da guia (GRU), não do atendimento: somar por
+      linha multiplica o valor pelo número de atendimentos da guia. A coluna é recalculada a cada
+      arquivo da fonte e, na prática, só guias pendentes ou suspensas (SCPJ, SCI) têm valor: o arquivo
+      da fonte de 2026-12-03 (ainda fora do espelho) muda 743.508 valores, tira 284.751 e põe 78.753;
+      parte acompanha a troca de situação (113.181 Pendente para Parcelado, 15.564 Pendente para Pago),
+      mas 126.174 seguem SCPJ e também perderam o valor. Parceladas quase não têm valor (99 de 1.676.772).
+    tabelas: [ressarcimento_sus_atendimentos]
+    colunas: [VALOR_ATUALIZADO_GRU, VALOR_ORIGINAL_GRU, SITUACAO_GRU, NUMERO_GRU]
+    severidade: silencioso
+    verificado: "antes da troca de 2026-11-25: 1.185.179 linhas com valor (18.196 guias; 56.831 'Pago'); depois: 1.070.827 (17.705 guias; 0 'Pago', e as 3.966.432 pagas têm todas VALOR_ORIGINAL_GRU); 114.352 sumiram, 0 mudaram, 0 novos, casados por NUM_ATENDIMENTO; cada NUMERO_GRU tem um só VALOR_ATUALIZADO_GRU (17.705 pares guia-valor) e um só VALOR_ORIGINAL_GRU (150.277 pares para 7.873.675 linhas) — medido 2026-12-04"
