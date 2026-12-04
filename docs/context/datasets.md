@@ -23,7 +23,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_anatel_banda_larga_fixa` | 4 | 464,7 MB | 68.642.882 | 2026-11-23 |
 | `br_anatel_indice_brasileiro_conectividade` | 1 | 451,5 KB | 22.280 | 2026-07-05 |
 | `br_anatel_telefonia_movel` | 6 | 611,2 MB | 179.805.272 | 2026-11-02 |
-| `br_aneel_dadosabertos` | 8 | 330,9 MB | 41.334.869 | 2026-11-26 |
+| `br_aneel_dadosabertos` | 8 | 333,1 MB | 41.366.614 | 2026-12-04 |
 | `br_aneel_sigel` | 17 | 7,3 MB | 67.097 | 2026-11-27 |
 | `br_anm` | 22 | 380,8 MB | 8.380.445 | 2026-11-30 |
 | `br_anm_barragens` | 8 | 241,7 MB | 48.447 | 2026-11-27 |
@@ -34,7 +34,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_anp_producao` | 8 | 51,8 MB | 2.309.989 | 2026-11-27 |
 | `br_ans_beneficiario` | 1 | 8,8 GB | 2.480.627.453 | 2026-11-23 |
 | `br_ans_operadoras` | 18 | 861,2 MB | 111.587.887 | 2026-12-04 |
-| `br_antt_dadosabertos` | 4 | 124,3 MB | 18.909.325 | 2026-10-28 |
+| `br_antt_dadosabertos` | 4 | 124,7 MB | 18.921.583 | 2026-12-04 |
 | `br_anvisa_cmed` | 1 | 5,0 MB | 53.388 | 2026-11-10 |
 | `br_anvisa_consultas` | 3 | 2,4 MB | 101.421 | 2026-11-30 |
 | `br_anvisa_medicamentos_industrializados` | 1 | 1,7 GB | 615.769.727 | 2026-11-23 |
@@ -96,9 +96,9 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_comprasgov_sicaf` | 1 | 24,2 MB | 962.016 | 2026-11-30 |
 | `br_conab_mercado` | 9 | 19,9 MB | 3.751.036 | 2026-12-01 |
 | `br_cvm_administradores_carteira` | 3 | 449,6 KB | 16.476 | 2026-10-30 |
-| `br_cvm_cia_aberta` | 118 | 723,8 MB | 72.051.771 | 2026-12-04 |
+| `br_cvm_cia_aberta` | 118 | 726,0 MB | 72.044.607 | 2026-12-04 |
 | `br_cvm_fundos` | 39 | 4,2 GB | 440.462.913 | 2026-11-30 |
-| `br_cvm_oferta_publica_distribuicao` | 1 | 2,9 MB | 64.183 | 2026-11-30 |
+| `br_cvm_oferta_publica_distribuicao` | 1 | 2,9 MB | 64.261 | 2026-12-04 |
 | `br_datahackers_state_data` | 1 | 367,6 KB | 4.271 | 2026-07-05 |
 | `br_datasus_cid10` | 6 | 452,3 KB | 15.672 | 2026-07-10 |
 | `br_epe_webmap` | 53 | 134,3 MB | 308.545 | 2026-11-27 |

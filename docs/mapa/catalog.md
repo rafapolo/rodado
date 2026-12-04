@@ -2,7 +2,7 @@
 
 **Gerado por `scripts/gera_catalog_md.py`, a partir de `_rodado_metadata/catalog.parquet` — não editar à mão.** Descrições vêm de `docs/context/dataset_descriptions.yaml`; a coluna Dado até vem de `docs/context/dataset_freshness.yaml` (curado, só ~6 datasets por enquanto — vazio não significa "sem gap", significa "não conferido ainda"). Editar os YAML e regenerar (`build_metadata_catalog.py` → `gera_catalog_md.py`), nunca este arquivo.
 
-**357 datasets, 2.407 tabelas, 37.104.430.629 linhas.** 16 com data de frescor conferida (de 357).
+**357 datasets, 2.407 tabelas, 37.104.467.546 linhas.** 16 com data de frescor conferida (de 357).
 
 | Dataset | Descrição | Tabelas | Linhas | Dado até | Fonte |
 |---|---|---:|---:|---|---|
@@ -17,7 +17,7 @@
 | `br_anatel_banda_larga_fixa` | Densidade de acessos de banda larga fixa por município/UF (Anatel) | 4 | 68.642.882 | — | Base dos Dados |
 | `br_anatel_indice_brasileiro_conectividade` | Índice Brasileiro de Conectividade por município (Anatel) | 1 | 22.280 | — | Base dos Dados |
 | `br_anatel_telefonia_movel` | Anatel — telefonia móvel (SMP): acessos por município, empresa, tecnologia e modalidade, mês a mês desde 2019 (177 mi linhas), séries por DDD 2005–2018 e densidade por 100 habitantes | 6 | 179.805.272 | — | Anatel — telefonia móvel (SMP): microdados de acessos, densidades, modalidade e tecnologia |
-| `br_aneel_dadosabertos` | ANEEL — geração distribuída, usinas (SIGA), tarifas homologadas e indicadores de continuidade DEC/FEC | 8 | 41.334.869 | — | ANEEL — usinas SIGA, tarifas homologadas, DEC/FEC |
+| `br_aneel_dadosabertos` | ANEEL — geração distribuída, usinas (SIGA), tarifas homologadas e indicadores de continuidade DEC/FEC | 8 | 41.366.614 | — | ANEEL — usinas SIGA, tarifas homologadas, DEC/FEC |
 | `br_aneel_sigel` | ANEEL/SIGEL — usinas de geração com ponto, CEG, potência e fase; aerogeradores, parques eólicos, aproveitamentos hidrelétricos; linhas e subestações do ONS | 17 | 67.097 | — | ANEEL — SIGEL: usinas por fonte (ponto, CEG, potência, fase), aerogeradores e parques eólicos, aproveitamentos hidrelétricos, linhas/subestações do ONS (KML) |
 | `br_anm` | ANM/SIGMINE — processos minerários, CFEM (royalties de mineração) e licenciamento | 22 | 8.380.445 | — | ANM / SIGMINE — títulos minerários e CFEM |
 | `br_anm_barragens` | ANM — barragens de mineração (risco, dano potencial, nível de emergência), manchas de inundação e polígonos de empreendimentos minerários | 8 | 48.447 | — | ANM — barragens de mineração (SIGBM público), manchas de inundação, empreendimentos minerários, jurisdição |
@@ -28,7 +28,7 @@
 | `br_anp_producao` | ANP — produção de petróleo e gás por poço (mensal, 2005–2023) e por estado (1997–2026) | 8 | 2.309.989 | — | ANP — produção de petróleo e gás por poço (mensal) e por estado |
 | `br_ans_beneficiario` | ANS — beneficiários de planos de saúde suplementar | 1 | 2.480.627.453 | 2026-10-20 | Base dos Dados |
 | `br_ans_operadoras` | ANS — operadoras de planos de saúde (cadastro, reclamações, penalidades, ressarcimento ao SUS, demonstrações contábeis) | 18 | 111.587.887 | — | CVM cia aberta e ANS operadoras, recoleta de 2026-11-11 |
-| `br_antt_dadosabertos` | ANTT — RNTRC (transportadores e veículos de carga), CIOT e acidentes nas rodovias federais concedidas | 4 | 18.909.325 | — | ANTT — RNTRC, veículos, CIOT, acidentes em rodovias concedidas |
+| `br_antt_dadosabertos` | ANTT — RNTRC (transportadores e veículos de carga), CIOT e acidentes nas rodovias federais concedidas | 4 | 18.921.583 | — | ANTT — RNTRC, veículos, CIOT, acidentes em rodovias concedidas |
 | `br_anvisa_cmed` | CMED/ANVISA — preços regulados de medicamentos | 1 | 53.388 | — | CMED (preços de medicamentos, ANVISA) |
 | `br_anvisa_consultas` | ANVISA — registros de agrotóxicos, alimentos e produtos regulados | 3 | 101.421 | — | ANVISA (consulta completa) |
 | `br_anvisa_medicamentos_industrializados` | ANVISA — medicamentos industrializados registrados | 1 | 615.769.727 | — | ANVISA SNGPC — venda de medicamentos industrializados controlados, mês inteiro (a BD tinha amostra de 10 M linhas) |
@@ -90,9 +90,9 @@
 | `br_comprasgov_sicaf` | SICAF — cadastro de fornecedores habilitados a contratar com o governo | 1 | 962.016 | — | SICAF fornecedores |
 | `br_conab_mercado` | Conab — preços agropecuários (produtor, atacado, varejo), comercialização e preço nas Ceasas (Prohort) e custo de produção por hectare | 9 | 3.751.036 | 2026-11-27 | Conab — preços agropecuários, Prohort/Ceasas e custo de produção (portal de informações), 2018-2026 |
 | `br_cvm_administradores_carteira` | CVM — administradores de carteira de valores mobiliários | 3 | 16.476 | — | Base dos Dados |
-| `br_cvm_cia_aberta` | CVM — companhias abertas (cadastro, demonstrações financeiras, formulário de referência, administradores e remuneração) | 118 | 72.051.771 | — | CVM cia aberta e ANS operadoras, recoleta de 2026-11-11 |
+| `br_cvm_cia_aberta` | CVM — companhias abertas (cadastro, demonstrações financeiras, formulário de referência, administradores e remuneração) | 118 | 72.044.607 | — | CVM cia aberta e ANS operadoras, recoleta de 2026-11-11 |
 | `br_cvm_fundos` | CVM — cadastro de fundos de investimento | 39 | 440.462.913 | 2026-11-26 | CVM Fundos |
-| `br_cvm_oferta_publica_distribuicao` | CVM — ofertas públicas de distribuição de valores mobiliários | 1 | 64.183 | — | Base dos Dados |
+| `br_cvm_oferta_publica_distribuicao` | CVM — ofertas públicas de distribuição de valores mobiliários | 1 | 64.261 | — | Base dos Dados |
 | `br_datahackers_state_data` | Data Hackers — pesquisa State of Data sobre o mercado de dados no Brasil | 1 | 4.271 | — | Base dos Dados |
 | `br_datasus_cid10` | DATASUS — tabela de códigos CID-10 e CID-O | 6 | 15.672 | — | CID-10 (tabela de códigos, DATASUS) |
 | `br_epe_webmap` | EPE — infraestrutura energética: usinas existentes e planejadas, linhas de transmissão e subestações, gás natural, combustíveis líquidos, biocombustíveis, eólica offshore, hidrogênio e irradiação solar | 53 | 308.545 | — | EPE — Webmap EPE: usinas existentes e planejadas por fonte (com CEG), linhas de transmissão e subestações existentes e planejadas, gás natural, combustíveis líquidos, biocombustíveis, eólica offshore, hidrogênio, UHEs planejadas (reservatórios), irradiação solar |

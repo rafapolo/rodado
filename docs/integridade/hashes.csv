@@ -39,7 +39,7 @@ br_aneel_dadosabertos.indicadores_continuidade_compensacao,18902304,adh120-v1:e4
 br_aneel_dadosabertos.indicadores_continuidade_dominio,484,adh120-v1:b4742dfce830c0cd9bef53412ba6ab,2026-11-26
 br_aneel_dadosabertos.indicadores_continuidade_limite,263401,adh120-v1:2e1362b918f0dd765fec1272bc84a2,2026-11-26
 br_aneel_dadosabertos.siga_empreendimentos_geracao,25046,adh120-v1:7b787146dcff911016fa1638ba6524,2026-11-26
-br_aneel_dadosabertos.tarifas_homologadas,303922,adh120-v1:9d733ea5b2e53c2add65be33808ada,2026-11-26
+br_aneel_dadosabertos.tarifas_homologadas,335667,adh120-v1:8011312c6f679c8079a9f138f3fe97,2026-12-04
 br_aneel_sigel.ahe_aproveitamentos,3486,adh120-v1:f611c5743f569f9a567dfc95eb1068,2026-11-30
 br_aneel_sigel.eol_aerogeradores,16993,adh120-v1:fce409194b00d591f38fd64db47cf2,2026-11-30
 br_aneel_sigel.eol_linhas_transmissao,443,adh120-v1:b33ed4bf99aebc37af4c7aa3e9d4d5,2026-11-30
@@ -374,7 +374,7 @@ br_ans_operadoras.sip_mapa_assistencial,156792,adh120-v1:b98a3e5a243b475807bd96a
 br_ans_operadoras.tiss_planos,166107,adh120-v1:ea5bdce1daf031a17b53e1461d63b7,2026-11-26
 br_antt_dadosabertos.acidentes_rodovias,1027034,adh120-v1:3b767455cc595bf0201b0c796cb0f1,2026-11-25
 br_antt_dadosabertos.ciot,16595375,adh120-v1:455d883a1d4a58cd9fd72c46d52441,2026-11-25
-br_antt_dadosabertos.rntrc,1189325,adh120-v1:b22d4fd82c03c8ea563a1ed0cc9a1f,2026-11-25
+br_antt_dadosabertos.rntrc,1201583,adh120-v1:4c36f951ce452b3d1da8171d607de3,2026-12-04
 br_antt_dadosabertos.rntrc_veiculos,97591,adh120-v1:27bf39fd17d8c1baa85252f6534f3b,2026-11-25
 br_anvisa_cmed.precos,53388,adh120-v1:f905c0abe3c7dd5549d06cff7af807,2026-11-25
 br_anvisa_consultas.agrotoxicos,9676,adh120-v1:e5dce934166958b9c2cdf22c2def30,2026-11-25
@@ -952,7 +952,7 @@ br_cvm_cia_aberta.itr_parecer,96823,adh120-v1:01338ca91aafd257c726a4deeffa49,202
 br_cvm_cia_aberta.recompra_acoes,1943,adh120-v1:7c4da29803f2675736ebb03286ddfe,2026-12-04
 br_cvm_cia_aberta.recompra_acoes_intermediarios,4347,adh120-v1:bef83cac1b8a73b257039bf3244609,2026-12-04
 br_cvm_cia_aberta.recompra_acoes_quantidades,2410,adh120-v1:390461f82997edc67a29384d85f159,2026-12-04
-br_cvm_cia_aberta.vlmo_con,420379,adh120-v1:0b92e58e9390659485c3cb86632310,2026-11-26
+br_cvm_cia_aberta.vlmo_con,413215,adh120-v1:b205ab43165f5e1b5afe2b757f2997,2026-12-04
 br_cvm_cia_aberta.vlmo_documentos,43460,adh120-v1:ff0e7a73bbde762695a218ddf12837,2026-12-04
 br_cvm_fundos.balancete,316620509,adh120-v1:8408f0a9491500b644f787c9ec4e92,2026-11-25
 br_cvm_fundos.cadastro_historico_admin,85810,adh120-v1:57b8e66adc85cdf1072ff590aa0942,2026-11-25
@@ -993,7 +993,7 @@ br_cvm_fundos.perfil_mensal,2000051,adh120-v1:6b4a33d5881bc10ca83f0244956c2b,202
 br_cvm_fundos.registro_classe,36807,adh120-v1:d9278389921a4b18ea894143e68fab,2026-11-25
 br_cvm_fundos.registro_fundo,90502,adh120-v1:86b5f5657e167dce4765e31df81f8c,2026-11-25
 br_cvm_fundos.registro_subclasse,10293,adh120-v1:acb20a07005c61796e7de3308e8dcb,2026-11-25
-br_cvm_oferta_publica_distribuicao.dia,64183,adh120-v1:b134a13dc311923b8b1d97ab384990,2026-12-04
+br_cvm_oferta_publica_distribuicao.dia,64261,adh120-v1:0cfc824fd6c1bf60f08ea1b15aebf0,2026-12-04
 br_datahackers_state_data.microdados,4271,adh120-v1:5c84fd6f58ca1a245d785235481057,2026-11-25
 br_datasus_cid10.capitulos,22,adh120-v1:d4fd45ca1955e7d150e5f1595bb9a1,2026-11-25
 br_datasus_cid10.cid_o_categorias,816,adh120-v1:710a9987a9d0fc56e09b85a8230ccd,2026-11-25
