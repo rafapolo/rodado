@@ -29,11 +29,11 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_anm_barragens` | 8 | 241,7 MB | 48.447 | 2026-11-27 |
 | `br_anp_combustiveis` | 1 | 29,5 MB | 2.225.643 | 2026-11-23 |
 | `br_anp_dados_abertos` | 47 | 50,3 MB | 13.922.574 | 2026-12-04 |
-| `br_anp_geo` | 209 | 319,6 MB | 420.128 | 2026-11-30 |
+| `br_anp_geo` | 209 | 324,0 MB | 420.110 | 2026-12-04 |
 | `br_anp_precos_combustiveis` | 1 | 427,9 MB | 16.887.683 | 2026-10-09 |
 | `br_anp_producao` | 8 | 51,8 MB | 2.309.989 | 2026-11-27 |
 | `br_ans_beneficiario` | 1 | 8,8 GB | 2.480.627.453 | 2026-11-23 |
-| `br_ans_operadoras` | 18 | 861,2 MB | 111.587.889 | 2026-12-04 |
+| `br_ans_operadoras` | 18 | 861,2 MB | 111.587.887 | 2026-12-04 |
 | `br_antt_dadosabertos` | 4 | 124,3 MB | 18.909.325 | 2026-10-28 |
 | `br_anvisa_cmed` | 1 | 5,0 MB | 53.388 | 2026-11-10 |
 | `br_anvisa_consultas` | 3 | 2,4 MB | 101.421 | 2026-11-30 |
@@ -96,7 +96,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_comprasgov_sicaf` | 1 | 24,2 MB | 962.016 | 2026-11-30 |
 | `br_conab_mercado` | 9 | 19,9 MB | 3.751.036 | 2026-12-01 |
 | `br_cvm_administradores_carteira` | 3 | 449,6 KB | 16.476 | 2026-10-30 |
-| `br_cvm_cia_aberta` | 118 | 611,0 MB | 72.103.764 | 2026-12-04 |
+| `br_cvm_cia_aberta` | 118 | 723,8 MB | 72.051.771 | 2026-12-04 |
 | `br_cvm_fundos` | 39 | 4,2 GB | 440.462.913 | 2026-11-30 |
 | `br_cvm_oferta_publica_distribuicao` | 1 | 2,9 MB | 64.183 | 2026-11-30 |
 | `br_datahackers_state_data` | 1 | 367,6 KB | 4.271 | 2026-07-05 |
@@ -338,7 +338,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_tce_sp` | 1 | 10,3 KB | 644 | 2026-10-07 |
 | `br_tce_to` | 1 | 1,8 KB | 50 | 2026-10-21 |
 | `br_tcu_dadosabertos` | 1 | 1,9 MB | 40.094 | 2026-12-04 |
-| `br_tcu_inidoneos` | 4 | 1,6 MB | 58.777 | 2026-11-30 |
+| `br_tcu_inidoneos` | 4 | 1,8 MB | 58.819 | 2026-12-04 |
 | `br_tesouro_capag` | 2 | 251,2 KB | 5.842 | 2026-11-26 |
 | `br_tesouro_cauc` | 3 | 105,8 KB | 5.674 | 2026-11-23 |
 | `br_tesouro_transferencias` | 2 | 265,1 MB | 25.346.631 | 2026-10-31 |
