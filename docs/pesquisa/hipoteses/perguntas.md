@@ -567,7 +567,7 @@ atravessam vários datasets de famílias distintas ao mesmo tempo.
 2. A malária se concentra nos municípios com alerta DETER de mineração — o garimpo é o vetor territorial da malária? *(n=3: ms_sinan_malaria, inpe_deter, anm)*
 3. A taxa de chikungunya por 100 mil habitantes é maior nos municípios mais pobres mesmo dentro da mesma UF, ou a notificação segue a capacidade de diagnóstico (CNES)? *(n=4: ms_sinan_chikungunya, cgu_novo_bolsa_familia, ms_cnes\*, ibge_populacao\*)*
 4. A esquistossomose ainda é doença de água e saneamento — sua distribuição municipal acompanha os indicadores do SNIS melhor que a renda? *(n=3: ms_sinan_esquistossomose, mdr_snis\*, ibge_pib\*)*
-5. As notificações de febre maculosa (o dataset "febre amarela" do espelho é cópia dela) se concentram nos municípios de maior remanescente de Mata Atlântica (PRODES/MapBiomas) — a doença é indicador de interface floresta-cidade? *(n=3: ms_sinan_febre_amarela, inpe_prodes_acumulado, mapbiomas_estatisticas\*)*
+5. As notificações de febre maculosa se concentram nos municípios de maior remanescente de Mata Atlântica (PRODES/MapBiomas) — a doença é indicador de interface floresta-cidade? *(n=3: ms_sinan_febre_maculosa, inpe_prodes_acumulado, mapbiomas_estatisticas\*)*
 
 ## 72 · Desastres Reconhecidos e Risco Climático (SEDEC)
 

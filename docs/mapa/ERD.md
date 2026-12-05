@@ -2,13 +2,13 @@
 
 🇬🇧 [English version](ERD_EN.md)
 
-Mapa de entidades e relações das 2406 tabelas (356 datasets) do espelho. Gerado por `scripts/gera_erd.py` a partir de `schemas.json` em 2026-12-01 — não edite à mão, regenere.
+Mapa de entidades e relações das 2405 tabelas (355 datasets) do espelho. Gerado por `scripts/gera_erd.py` a partir de `schemas.json` em 2026-12-05 — não edite à mão, regenere.
 
 As expressões de join, o formato de cada chave e as pegadinhas estão em [`docs/context/join_keys.md`](docs/context/join_keys.md). Este arquivo é o mapa; aquele é o manual.
 
 ## Como ler
 
-Um único `erDiagram` com 2406 tabelas seria ilegível, então o modelo sobe um nível:
+Um único `erDiagram` com 2405 tabelas seria ilegível, então o modelo sobe um nível:
 
 - **entidade = dataset**; **atributo = uma das tabelas** dele;
 - o *tipo* do atributo lista as chaves que aquela tabela carrega (`mun`, `uf`, `cnpj`, `cnes`, `escola`, `setor`, `cep`, `cpf`, `cnae`, `cbo`, `cid`, `ncm`, `pais`, `partido`, `orgao`, `ug`, `funcprog`, `ano`, `mes`), ou `sem_chave` quando não há nenhuma;
@@ -75,7 +75,7 @@ erDiagram
 | domínio | datasets | tabelas | conectados |
 |---|---|---|---|
 | Diretórios e tabelas de referência | 11 | 90 | 10 |
-| Saúde | 75 | 139 | 74 |
+| Saúde | 74 | 138 | 73 |
 | Educação e ciência | 20 | 144 | 17 |
 | Trabalho, empresas e economia | 57 | 594 | 48 |
 | Governo, orçamento e compras | 41 | 187 | 36 |
@@ -85,7 +85,7 @@ erDiagram
 | Demografia e indicadores sociais | 32 | 286 | 30 |
 | Internacional, cultura e esporte | 10 | 26 | 3 |
 | Outros | 44 | 609 | 39 |
-| **total** | **356** | **2406** | **309** |
+| **total** | **355** | **2405** | **308** |
 
 47 datasets não têm chave documentada alguma; 665 tabelas individuais não carregam chave nenhuma (ambas as listas no fim).
 
@@ -249,7 +249,7 @@ erDiagram
 
 ## Saúde
 
-75 datasets · 139 tabelas
+74 datasets · 138 tabelas
 
 **1/3**
 
@@ -295,18 +295,18 @@ erDiagram
         mun_uf_cnpj_ano_mes informacao_consolidada "2.5B linhas"
     }
     br_ans_operadoras {
-        sem_chave caracteristicas_produtos "166.5k linhas"
-        mun_uf caracteristicas_produtos_municipios "885.1k linhas"
+        sem_chave caracteristicas_produtos "166.9k linhas"
+        mun_uf caracteristicas_produtos_municipios "885.5k linhas"
         mun_ano_mes demandas_nip "2.7M linhas"
         sem_chave demonstracoes_contabeis "52.5M linhas"
-        sem_chave historico_planos "355.1k linhas"
+        sem_chave historico_planos "356.1k linhas"
         sem_chave igr "130.2k linhas"
         sem_chave igr_reclamacoes_operadora "261.4k linhas"
         uf_cnpj operadoras_ativas "1.1k linhas"
         uf_cnpj operadoras_canceladas "3.1k linhas"
         ano painel_precificacao "32.2M linhas"
         cnpj penalidades "111.9k linhas"
-        sem_chave ressarcimento_sus_atendimentos "10.7M linhas"
+        sem_chave ressarcimento_sus_atendimentos "10.9M linhas"
         mun_ano ressarcimento_sus_beneficiarios "10.7M linhas"
         sem_chave ressarcimento_sus_cobranca_arrecadacao "1 linhas"
         sem_chave ressarcimento_sus_hc "306.9k linhas"
@@ -429,8 +429,6 @@ erDiagram
     MUNICIPIO ||..o{ br_ms_sinan_esporotricose : "ID_MUNICIP"
     MUNICIPIO ||..o{ br_ms_sinan_esquistossomose : "ID_MUNICIP"
     UF ||..o{ br_ms_sinan_esquistossomose : "SG_UF"
-    MUNICIPIO ||..o{ br_ms_sinan_febre_amarela : "ID_MUNICIP"
-    UF ||..o{ br_ms_sinan_febre_amarela : "SG_UF"
     MUNICIPIO ||..o{ br_ms_sinan_febre_maculosa : "ID_MUNICIP"
     UF ||..o{ br_ms_sinan_febre_maculosa : "SG_UF"
     MUNICIPIO ||..o{ br_ms_sinan_febre_tifoide : "MUNICIPIO +1"
@@ -560,9 +558,6 @@ erDiagram
     }
     br_ms_sinan_esquistossomose {
         mun_uf_ano microdados_esquistossomose "169.7k linhas"
-    }
-    br_ms_sinan_febre_amarela {
-        mun_uf_ano microdados_febre_amarela "82.8k linhas"
     }
     br_ms_sinan_febre_maculosa {
         mun_uf_ano microdados_febre_maculosa "82.8k linhas"
@@ -1040,7 +1035,7 @@ erDiagram
         uf_ano_mes producao_etanol "9.6k linhas"
         uf_ano_mes producao_gas_combustivel "4.5k linhas"
         uf_ano_mes royalties_estados "5.3k linhas"
-        mun_uf_ano_mes royalties_municipios "186.5k linhas"
+        mun_uf_ano_mes royalties_municipios "197.2k linhas"
         ano_mes royalties_uniao "1.4k linhas"
         mun_uf_cnpj_ano_mes tancagem_terminais "466.9k linhas"
         ano_mes vendas_biodiesel_b100 "2k linhas"
@@ -1445,123 +1440,123 @@ erDiagram
     UF ||..o{ br_cvm_cia_aberta : "UF"
     br_cvm_cia_aberta {
         uf_cnpj cadastro "2.7k linhas"
-        cnpj cgvn_documentos "3k linhas"
-        cnpj cgvn_praticas "157.4k linhas"
-        cnpj dfp_bpa_con "824.2k linhas"
+        cnpj cgvn_documentos "3.4k linhas"
+        cnpj cgvn_praticas "176.7k linhas"
+        cnpj dfp_bpa_con "820.8k linhas"
         cnpj dfp_bpa_ind "1.4M linhas"
         cnpj dfp_bpp_con "1.4M linhas"
         cnpj dfp_bpp_ind "2.3M linhas"
         cnpj dfp_composicao_capital "4.4k linhas"
-        cnpj dfp_dfc_md_con "8.6k linhas"
-        cnpj dfp_dfc_md_ind "13.2k linhas"
-        cnpj dfp_dfc_mi_con "615.9k linhas"
-        cnpj dfp_dfc_mi_ind "857k linhas"
+        cnpj dfp_dfc_md_con "8.3k linhas"
+        cnpj dfp_dfc_md_ind "12.6k linhas"
+        cnpj dfp_dfc_mi_con "613.9k linhas"
+        cnpj dfp_dfc_mi_ind "854k linhas"
         cnpj dfp_dmpl_con "3.1M linhas"
         cnpj dfp_dmpl_ind "3.7M linhas"
         cnpj dfp_documentos "14k linhas"
-        cnpj dfp_dra_con "88.4k linhas"
-        cnpj dfp_dra_ind "95.3k linhas"
-        cnpj dfp_dre_con "451.3k linhas"
-        cnpj dfp_dre_ind "698.1k linhas"
-        cnpj dfp_dva_con "546.4k linhas"
-        cnpj dfp_dva_ind "889.8k linhas"
+        cnpj dfp_dra_con "88.1k linhas"
+        cnpj dfp_dra_ind "95k linhas"
+        cnpj dfp_dre_con "449.7k linhas"
+        cnpj dfp_dre_ind "695.1k linhas"
+        cnpj dfp_dva_con "544.3k linhas"
+        cnpj dfp_dva_ind "885.5k linhas"
         cnpj dfp_parecer "52.4k linhas"
         cnpj_cpf fca_auditor "14.4k linhas"
-        cnpj fca_canal_divulgacao "25k linhas"
+        cnpj fca_canal_divulgacao "24.8k linhas"
         cnpj fca_departamento_acionistas "7.8k linhas"
-        cnpj fca_documentos "25.8k linhas"
+        cnpj fca_documentos "25.9k linhas"
         uf_cnpj_cpf fca_dri "14.3k linhas"
-        cnpj fca_endereco "23.3k linhas"
+        cnpj fca_endereco "23.4k linhas"
         cnpj fca_escriturador "8.4k linhas"
-        cnpj_mes fca_geral "11.6k linhas"
+        cnpj_mes fca_geral "11.7k linhas"
         cnpj fca_pais_estrangeiro_negociacao "1.7k linhas"
-        cnpj fca_valor_mobiliario "13.1k linhas"
-        cnpj fre_acao_entregue "5k linhas"
-        cnpj fre_administrador_declaracao_genero "13.8k linhas"
-        cnpj fre_administrador_declaracao_raca "13.8k linhas"
-        cnpj_cpf fre_administrador_membro_conselho_fiscal "144.9k linhas"
-        cnpj fre_administrador_pcd "7.8k linhas"
-        mun_uf_cnpj fre_ativo_imobilizado "125k linhas"
-        cnpj fre_ativo_intangivel "174.7k linhas"
-        cnpj_cpf fre_auditor "19.9k linhas"
+        cnpj fca_valor_mobiliario "13k linhas"
+        cnpj fre_acao_entregue "5.5k linhas"
+        cnpj fre_administrador_declaracao_genero "14.7k linhas"
+        cnpj fre_administrador_declaracao_raca "14.7k linhas"
+        cnpj_cpf fre_administrador_membro_conselho_fiscal "147.3k linhas"
+        cnpj fre_administrador_pcd "8.7k linhas"
+        mun_uf_cnpj fre_ativo_imobilizado "112.5k linhas"
+        cnpj fre_ativo_intangivel "168.2k linhas"
+        cnpj_cpf fre_auditor "20.1k linhas"
         uf_cnpj_cpf fre_auditor_responsavel "18.5k linhas"
-        cnpj fre_capital_social "45.7k linhas"
+        cnpj fre_capital_social "46.3k linhas"
         cnpj fre_capital_social_aumento "32k linhas"
         cnpj fre_capital_social_aumento_classe_acao "2.1k linhas"
-        cnpj fre_capital_social_classe_acao "6.9k linhas"
+        cnpj fre_capital_social_classe_acao "7k linhas"
         cnpj fre_capital_social_desdobramento "2.7k linhas"
         cnpj fre_capital_social_desdobramento_classe_acao "453 linhas"
         cnpj fre_capital_social_reducao "1.9k linhas"
         cnpj fre_capital_social_reducao_classe_acao "109 linhas"
-        cnpj fre_capital_social_titulo_conversivel "469 linhas"
-        cnpj fre_direito_acao "10.8k linhas"
-        cnpj fre_distribuicao_capital "11.4k linhas"
-        cnpj fre_distribuicao_capital_classe_acao "4.4k linhas"
+        cnpj fre_capital_social_titulo_conversivel "478 linhas"
+        cnpj fre_direito_acao "10.4k linhas"
+        cnpj fre_distribuicao_capital "11.6k linhas"
+        cnpj fre_distribuicao_capital_classe_acao "4.5k linhas"
         cnpj fre_distribuicao_dividendos "16.3k linhas"
         cnpj fre_distribuicao_dividendos_classe_acao "41.9k linhas"
-        cnpj fre_documentos "73.5k linhas"
-        cnpj fre_empregado_local_declaracao_genero "12.4k linhas"
-        cnpj fre_empregado_local_declaracao_raca "12.4k linhas"
-        cnpj fre_empregado_local_faixa_etaria "12.4k linhas"
-        cnpj fre_empregado_pcd "2.3k linhas"
-        cnpj fre_empregado_posicao_declaracao_genero "4.1k linhas"
-        cnpj fre_empregado_posicao_declaracao_raca "4.1k linhas"
-        cnpj fre_empregado_posicao_faixa_etaria "4.1k linhas"
-        cnpj fre_empregado_posicao_local "4.1k linhas"
+        cnpj fre_documentos "73.7k linhas"
+        cnpj fre_empregado_local_declaracao_genero "13.3k linhas"
+        cnpj fre_empregado_local_declaracao_raca "13.3k linhas"
+        cnpj fre_empregado_local_faixa_etaria "13.3k linhas"
+        cnpj fre_empregado_pcd "2.6k linhas"
+        cnpj fre_empregado_posicao_declaracao_genero "4.4k linhas"
+        cnpj fre_empregado_posicao_declaracao_raca "4.4k linhas"
+        cnpj fre_empregado_posicao_faixa_etaria "4.4k linhas"
+        cnpj fre_empregado_posicao_local "4.4k linhas"
         cnpj fre_endividamento "9.7k linhas"
-        cnpj fre_grupo_economico_reestruturacao "11.1k linhas"
+        cnpj fre_grupo_economico_reestruturacao "10.9k linhas"
         cnpj fre_historico_emissor "8.6k linhas"
         cnpj fre_informacao_financeira "167.5k linhas"
-        cnpj_cpf fre_membro_comite "58.4k linhas"
-        cnpj fre_mercado_estrangeiro "885 linhas"
+        cnpj_cpf fre_membro_comite "60.6k linhas"
+        cnpj fre_mercado_estrangeiro "1k linhas"
         cnpj fre_obrigacao "16.3k linhas"
-        cnpj fre_outro_valor_mobiliario "41.8k linhas"
-        mun_cnpj fre_participacao_sociedade "76.2k linhas"
+        cnpj fre_outro_valor_mobiliario "42.5k linhas"
+        mun_cnpj fre_participacao_sociedade "78.7k linhas"
         cnpj fre_participacao_sociedade_valorizacao_acao "203.1k linhas"
         cnpj fre_plano_recompra "3.9k linhas"
         cnpj fre_plano_recompra_classe_acao "4.5k linhas"
         cnpj fre_politica_negociacao "4.8k linhas"
         cnpj fre_politica_negociacao_cargo "9.5k linhas"
-        cnpj_cpf fre_posicao_acionaria "425.5k linhas"
-        cnpj fre_posicao_acionaria_classe_acao "54.1k linhas"
-        cnpj_cpf fre_relacao_familiar "20.8k linhas"
-        cnpj_cpf fre_relacao_subordinacao "150.2k linhas"
-        cnpj fre_remuneracao_acao "6.2k linhas"
-        cnpj fre_remuneracao_maxima_minima_media "50.8k linhas"
-        cnpj fre_remuneracao_total_orgao "86.5k linhas"
-        cnpj fre_remuneracao_variavel "14.9k linhas"
-        cnpj fre_responsavel "20k linhas"
-        cnpj fre_titular_valor_mobiliario "2.9k linhas"
-        cnpj fre_titulo_exterior "1.9k linhas"
-        cnpj fre_transacao_parte_relacionada "173.1k linhas"
+        cnpj_cpf fre_posicao_acionaria "431.7k linhas"
+        cnpj fre_posicao_acionaria_classe_acao "53.9k linhas"
+        cnpj_cpf fre_relacao_familiar "21.4k linhas"
+        cnpj_cpf fre_relacao_subordinacao "152.8k linhas"
+        cnpj fre_remuneracao_acao "6.8k linhas"
+        cnpj fre_remuneracao_maxima_minima_media "52k linhas"
+        cnpj fre_remuneracao_total_orgao "88.2k linhas"
+        cnpj fre_remuneracao_variavel "16.2k linhas"
+        cnpj fre_responsavel "20.2k linhas"
+        cnpj fre_titular_valor_mobiliario "3.7k linhas"
+        cnpj fre_titulo_exterior "2k linhas"
+        cnpj fre_transacao_parte_relacionada "175.1k linhas"
         cnpj fre_valor_mobiliario_tesouraria_movimentacao "6.6k linhas"
-        cnpj fre_valor_mobiliario_tesouraria_ultimo_exercicio "7.7k linhas"
-        cnpj fre_volume_valor_mobiliario "64.7k linhas"
-        cnpj ipe_documentos "750.1k linhas"
+        cnpj fre_valor_mobiliario_tesouraria_ultimo_exercicio "7.3k linhas"
+        cnpj fre_volume_valor_mobiliario "64.6k linhas"
+        cnpj ipe_documentos "752.1k linhas"
         cnpj itr_bpa_con "2.4M linhas"
         cnpj itr_bpa_ind "4.1M linhas"
-        cnpj itr_bpp_con "4M linhas"
-        cnpj itr_bpp_ind "6.8M linhas"
-        cnpj itr_composicao_capital "14.3k linhas"
-        cnpj itr_dfc_md_con "21.1k linhas"
-        cnpj itr_dfc_md_ind "29.3k linhas"
-        cnpj itr_dfc_mi_con "1.6M linhas"
-        cnpj itr_dfc_mi_ind "2.3M linhas"
-        cnpj itr_dmpl_con "8.1M linhas"
-        cnpj itr_dmpl_ind "10.3M linhas"
-        cnpj itr_documentos "35.9k linhas"
-        cnpj itr_dra_con "396k linhas"
-        cnpj itr_dra_ind "435.3k linhas"
+        cnpj itr_bpp_con "4.1M linhas"
+        cnpj itr_bpp_ind "6.9M linhas"
+        cnpj itr_composicao_capital "14.7k linhas"
+        cnpj itr_dfc_md_con "20.5k linhas"
+        cnpj itr_dfc_md_ind "28.8k linhas"
+        cnpj itr_dfc_mi_con "1.7M linhas"
+        cnpj itr_dfc_mi_ind "2.4M linhas"
+        cnpj itr_dmpl_con "8.3M linhas"
+        cnpj itr_dmpl_ind "10.4M linhas"
+        cnpj itr_documentos "36.4k linhas"
+        cnpj itr_dra_con "404.5k linhas"
+        cnpj itr_dra_ind "443.9k linhas"
         cnpj itr_dre_con "2.1M linhas"
         cnpj itr_dre_ind "3.4M linhas"
         cnpj itr_dva_con "1.5M linhas"
         cnpj itr_dva_ind "2.6M linhas"
-        cnpj itr_parecer "95.1k linhas"
+        cnpj itr_parecer "96.8k linhas"
         cnpj recompra_acoes "1.9k linhas"
         cnpj recompra_acoes_intermediarios "4.3k linhas"
         sem_chave recompra_acoes_quantidades "2.4k linhas"
-        cnpj vlmo_con "420.4k linhas"
-        cnpj vlmo_documentos "43.2k linhas"
+        cnpj vlmo_con "413.2k linhas"
+        cnpj vlmo_documentos "43.5k linhas"
     }
 ```
 
@@ -1626,7 +1621,7 @@ erDiagram
         sem_chave registro_subclasse "10.3k linhas"
     }
     br_cvm_oferta_publica_distribuicao {
-        mun_cnpj dia "64.2k linhas"
+        mun_cnpj dia "64.3k linhas"
     }
     br_datahackers_state_data {
         uf microdados "4.3k linhas"
@@ -2169,7 +2164,7 @@ erDiagram
         sem_chave pautas "50 linhas"
     }
     br_tcu_dadosabertos {
-        ano dados "39.3k linhas"
+        ano dados "40.1k linhas"
     }
     br_tesouro_capag {
         uf estados "274 linhas"
@@ -2342,7 +2337,7 @@ erDiagram
         mun_uf_partido_ano microdados "162.1k linhas"
     }
     br_senado_ceaps {
-        cnpj_cpf_ano_mes despesas "398k linhas"
+        cnpj_cpf_ano_mes despesas "399.8k linhas"
     }
     br_senado_dados_abertos {
         sem_chave bloco "6 linhas"
@@ -2448,7 +2443,7 @@ erDiagram
         sem_chave carga_2026 "50 linhas"
         mun_uf_cnpj_cpf_cnae_partido_ano despesas_candidato "33.4M linhas"
         mun_uf_cnpj_cpf_cnae_partido_ano despesas_contratadas_orgao_partidario "1.1M linhas"
-        uf_ano despesas_pagas_orgao_partidario "893.2k linhas"
+        uf_ano despesas_pagas_orgao_partidario "893.3k linhas"
         mun_uf_ano detalhes_votacao_municipio "371.3k linhas"
         mun_uf_ano detalhes_votacao_municipio_zona "413.2k linhas"
         mun_uf_ano detalhes_votacao_secao "27M linhas"
@@ -2464,7 +2459,7 @@ erDiagram
         mun_uf_cnpj_cpf_cnae_partido_ano receitas_candidato "15.6M linhas"
         uf_cnpj_cpf_cnae_ano receitas_candidato_doador_originario "849.2k linhas"
         mun_uf_cnpj_cpf_cnae_partido_ano receitas_comite "341.7k linhas"
-        mun_uf_cnpj_cpf_cnae_partido_ano receitas_orgao_partidario "272.4k linhas"
+        mun_uf_cnpj_cpf_cnae_partido_ano receitas_orgao_partidario "273.2k linhas"
         uf_cnpj_cpf_cnae_ano receitas_orgao_partidario_doador_originario "267.5k linhas"
         uf_ano rede_social_candidato "852k linhas"
         mun_uf_partido_ano resultados_candidato "3.1M linhas"
@@ -2522,7 +2517,7 @@ erDiagram
     PESSOA_CPF ||..o{ br_tcu_inidoneos : "CPF +1"
     UF ||..o{ br_tcu_inidoneos : "UF"
     br_bcb_penalidades {
-        cnpj_cpf penalidades "17.1k linhas"
+        cnpj_cpf penalidades "17.2k linhas"
     }
     br_cnj_datajud {
         sem_chave dicionario "1.3k linhas"
@@ -2611,7 +2606,7 @@ erDiagram
     }
     br_tcu_inidoneos {
         mun_uf_cnpj_cpf empresas "123 linhas"
-        mun_uf_cpf inabilitados_funcao_publica "875 linhas"
+        mun_uf_cpf inabilitados_funcao_publica "874 linhas"
         mun_uf_cpf resp_contas_julgadas_irreg_implicacao_eleitoral "9.4k linhas"
         mun_uf_cnpj_cpf resp_contas_julgadas_irregulares "48.4k linhas"
     }
@@ -2794,14 +2789,14 @@ erDiagram
     MUNICIPIO ||..o{ br_sfb_cnfp : "municipio"
     UF ||..o{ br_sfb_cnfp : "uf"
     br_ibama_autos {
-        sem_chave aie_enquadramento "531.8k linhas"
-        sem_chave aie_enquadramentocomp "35.8k linhas"
-        ano anexo "723.6k linhas"
-        mun_uf_cnpj_cpf_ano auto_infracao "713.2k linhas"
-        sem_chave bioma "296.1k linhas"
+        sem_chave aie_enquadramento "545.5k linhas"
+        sem_chave aie_enquadramentocomp "36.6k linhas"
+        ano anexo "724.3k linhas"
+        mun_uf_cnpj_cpf_ano auto_infracao "714.3k linhas"
+        sem_chave bioma "296.4k linhas"
         sem_chave coordenada "73k linhas"
-        ano enquadramento "691.8k linhas"
-        sem_chave especime "38.4k linhas"
+        ano enquadramento "693.3k linhas"
+        sem_chave especime "38.6k linhas"
     }
     br_ibama_ctf {
         mun_uf_cnpj aida "25.5k linhas"
@@ -3465,7 +3460,7 @@ erDiagram
         sem_chave indicadores_continuidade_dominio "484 linhas"
         cnpj_ano indicadores_continuidade_limite "263.4k linhas"
         sem_chave siga_empreendimentos_geracao "25k linhas"
-        cnpj tarifas_homologadas "303.9k linhas"
+        cnpj tarifas_homologadas "335.7k linhas"
     }
     br_aneel_sigel {
         mun_cnpj ahe_aproveitamentos "3.5k linhas"
@@ -3522,7 +3517,7 @@ erDiagram
     }
     br_antt_dadosabertos {
         sem_chave acidentes_rodovias "1M linhas"
-        mun_ncm_ano_mes ciot "16.6M linhas"
+        mun_ncm_ano_mes ciot "17.3M linhas"
         mun_uf_cep_cnpj_cpf rntrc "1.2M linhas"
         ano rntrc_veiculos "97.6k linhas"
     }
@@ -3926,7 +3921,7 @@ erDiagram
     }
     br_mgi_pncp {
         cnpj_ano ata_registro_preco "1.3M linhas"
-        ano contratacao "4.3M linhas"
+        ano contratacao "4.4M linhas"
         sem_chave dicionario "224 linhas"
         cnpj_ano instrumento_cobranca "318k linhas"
     }
@@ -3970,7 +3965,7 @@ erDiagram
         sem_chave segmentos "106 linhas"
     }
     br_mps_beneficios {
-        mun_uf_ano_mes beneficio_concedido_municipio_mes "26.5M linhas"
+        mun_uf_ano_mes beneficio_concedido_municipio_mes "26.7M linhas"
         mun_uf_ano_mes beneficio_mantido_municipio_mes "54.7M linhas"
         sem_chave dicionario_especie "67 linhas"
     }
@@ -4132,7 +4127,7 @@ erDiagram
         ano_mes custo_variavel_unitario_usinas_termicas "21.4k linhas"
     }
     br_pncp {
-        ano contratos "4.5M linhas"
+        ano contratos "4.6M linhas"
     }
     br_presidencia_comunicabr {
         ano brasil "1.2k linhas"

@@ -9,7 +9,7 @@ conferimos a fonte (esse registro não existe).
 o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset minúsculo.
 `0 B` = só view ou tabela nativa do `.duckdb`, sem parquet.
 
-356 datasets, 2406 tabelas.
+355 datasets, 2405 tabelas.
 
 | dataset | tabelas | tamanho | linhas | updated_at |
 |---|---:|---:|---:|---|
@@ -245,7 +245,6 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_ms_sinan_doenca_creutzfeldt_jakob` | 1 | 66,5 KB | 2.055 | 2026-11-24 |
 | `br_ms_sinan_esporotricose` | 1 | 229,0 KB | 32.492 | 2026-11-24 |
 | `br_ms_sinan_esquistossomose` | 1 | 4,2 MB | 169.721 | 2026-10-21 |
-| `br_ms_sinan_febre_amarela` | 1 | 3,2 MB | 82.844 | 2026-10-30 |
 | `br_ms_sinan_febre_maculosa` | 1 | 3,1 MB | 82.844 | 2026-11-24 |
 | `br_ms_sinan_febre_tifoide` | 1 | 436,4 KB | 9.502 | 2026-11-24 |
 | `br_ms_sinan_hanseniase` | 1 | 32,3 MB | 1.033.470 | 2026-11-24 |
@@ -345,7 +344,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_transferegov` | 3 | 7,1 MB | 30.346 | 2026-10-21 |
 | `br_transferegov_siconv` | 62 | 2,8 GB | 69.060.758 | 2026-10-21 |
 | `br_trase_supply_chain` | 7 | 62,9 MB | 1.824.843 | 2026-07-18 |
-| `br_tse_eleicoes` | 32 | 13,1 GB | 1.719.636.560 | 2026-12-04 |
+| `br_tse_eleicoes` | 32 | 13,1 GB | 1.719.636.560 | 2026-12-05 |
 | `br_tse_filiacao_partidaria` | 2 | 1,1 GB | 42.201.443 | 2026-10-09 |
 | `br_ufmg_censo_demografico_1872` | 58 | 8,4 MB | 1.251.630 | 2026-10-07 |
 | `eu_sanctions` | 1 | 1,7 MB | 44.286 | 2026-11-23 |

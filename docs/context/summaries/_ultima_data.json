@@ -4140,11 +4140,6 @@
 "grao": "dia",
 "ultima_data": "2026-05-25"
 },
-"br_ms_sinan_febre_amarela.microdados_febre_amarela": {
-"coluna": "DT_NOTIFIC, NU_ANO, ano_sinan",
-"grao": "dia",
-"ultima_data": "2026-07-03"
-},
 "br_ms_sinan_malaria.microdados_malaria": {
 "coluna": "DT_NOTIFIC, NU_ANO, ano_sinan",
 "grao": "dia",

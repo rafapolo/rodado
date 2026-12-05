@@ -120,7 +120,6 @@ datasets:
   br_ms_sinan_chikungunya:   {familia: vigilancia_sinan, papel: desfecho}
   br_ms_sinan_zika:          {familia: vigilancia_sinan, papel: desfecho}
   br_ms_sinan_malaria:       {familia: vigilancia_sinan, papel: desfecho}
-  br_ms_sinan_febre_amarela: {familia: vigilancia_sinan, papel: desfecho}
   br_ms_sinan_esquistossomose: {familia: vigilancia_sinan, papel: desfecho}
   br_ms_sinan_violencia:     {familia: vigilancia_sinan, papel: desfecho}
   br_ms_sim:                 {familia: mortalidade, papel: desfecho}

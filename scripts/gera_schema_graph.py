@@ -343,7 +343,6 @@ ATLAS_DATASET_THEME = {
     "br_ms_sinan": "saude",
     "br_ms_sinan_chikungunya": "saude",
     "br_ms_sinan_esquistossomose": "saude",
-    "br_ms_sinan_febre_amarela": "saude",
     "br_ms_sinan_malaria": "saude",
     "br_ms_sinan_violencia": "seguranca",
     "br_ms_sinan_zika": "saude",

@@ -1,5 +1,5 @@
 dataset: br_ms_sinan_febre_maculosa
-# migrados de br_ms_sinan_febre_amarela em 2026-12-04: aquele dataset era cópia deste
+# migrados em 2026-12-04 de br_ms_sinan_febre_amarela, que era cópia deste (o raspador lia FMACBR achando que era febre amarela) e foi apagado
 gotchas:
   - id: notificacao_nao_e_caso_confirmado
     resumo: "microdados_febre_maculosa é uma linha por NOTIFICAÇÃO de caso suspeito, não por caso. Contar linhas conta suspeitos: 82.844 linhas, das quais só 3.895 (4,7%) têm CLASSI_FIN = '1' (confirmado). Para casos, filtre CLASSI_FIN = '1'."
