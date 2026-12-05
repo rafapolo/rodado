@@ -11,7 +11,8 @@ descrições) é gerado a partir deste parquet por `scripts/gera_catalog_md.py`.
 | `dataset`, `table` | identificação; `dataset.table` é o caminho DuckDB |
 | `source_name` / `source_url` / `source_type` | procedência. `Base dos Dados` + `mirror` para o espelho; nome do órgão + formato para o que o projeto raspa |
 | `rows`, `num_files`, `size_bytes` | medidos via `parquet_metadata`, incluindo tabelas particionadas; para `duckdb_native` o `rows` vem de um `count(*)` no DuckDB |
-| `scrape_date` | data do `done/datasets_to_scrap_done.md`, ou o mtime do parquet mais recente |
+| `scrape_date` | coleta mais recente: a última promoção (`_rodado_promocoes`) quando é mais nova que a 1ª coleta (desde 2026-12-05) |
+| `primeira_coleta` | data do `done/datasets_to_scrap_done.md`, ou o mtime do parquet mais recente (o que `scrape_date` era até 2026-12-05) |
 | `status` | `mirrored`, `done`, `blocked → mcp-todo`, `view_orfa`, `sem_procedencia` (nem no Base dos Dados pela API de metadados nem com linha no `done/`: tabela nossa sem registro ou tirada da BD; só aparece com `docs/context/privado/fontes_originais_bd.json` presente)… |
 | `source` | `disk` (parquet local, contado por `parquet_metadata`), `duckdb_native` (sem parquet, mas a view lê tabela nativa dentro do `.duckdb` — contado pelo próprio DuckDB) ou `view_only` (sem parquet **e** sem linhas) |
 | `provenance_notes` | notas do `done/datasets_to_scrap_done.md`, truncadas em 500 chars |

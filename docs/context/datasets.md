@@ -9,7 +9,7 @@ conferimos a fonte (esse registro não existe).
 o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset minúsculo.
 `0 B` = só view ou tabela nativa do `.duckdb`, sem parquet.
 
-355 datasets, 2405 tabelas.
+355 datasets, 2406 tabelas.
 
 | dataset | tabelas | tamanho | linhas | updated_at |
 |---|---:|---:|---:|---|
@@ -62,9 +62,9 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_brasilapi` | 4 | 61,0 KB | 6.149 | 2026-10-21 |
 | `br_brasilio_holdings` | 1 | 10,8 MB | 515.191 | 2026-07-10 |
 | `br_caixa_sinapi` | 1 | 6,2 MB | 2.267.886 | 2026-11-23 |
-| `br_caixa_sorteios` | 1 | 37,5 KB | 18.552 | 2026-11-30 |
+| `br_caixa_sorteios` | 1 | 38,0 KB | 18.564 | 2026-12-05 |
 | `br_camara_dados_abertos` | 30 | 298,0 MB | 15.059.766 | 2026-11-30 |
-| `br_capes_bolsas` | 1 | 4,0 MB | 146.036 | 2026-10-07 |
+| `br_capes_bolsas` | 2 | 5,5 MB | 178.246 | 2026-12-05 |
 | `br_ccee_dadosabertos` | 205 | 15,9 GB | 1.071.442.941 | 2026-12-04 |
 | `br_ce_fortaleza_sefin_iptu` | 1 | 1,6 MB | 68.932 | 2026-07-05 |
 | `br_cgu_beneficios_cidadao` | 6 | 15,8 GB | 3.411.074.270 | 2026-11-30 |
@@ -150,20 +150,20 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_ibge_ppm` | 4 | 15,0 MB | 3.111.747 | 2026-10-09 |
 | `br_ibge_projecao_populacao` | 3 | 10,0 MB | 782.562 | 2026-11-20 |
 | `br_ibge_registro_civil` | 3 | 65,3 MB | 215.868.766 | 2026-11-21 |
-| `br_ibge_tabuas_mortalidade` | 1 | 289,2 KB | 6.651 | 2026-11-20 |
+| `br_ibge_tabuas_mortalidade` | 1 | 301,4 KB | 6.924 | 2026-12-05 |
 | `br_icmbio_embargos` | 1 | 15,4 MB | 14.806 | 2026-10-28 |
 | `br_ieps_saude` | 5 | 11,8 MB | 73.980 | 2026-07-09 |
 | `br_incra_acervo` | 6 | 1,5 GB | 3.830.361 | 2026-10-25 |
 | `br_inea_boletim` | 5 | 1,3 MB | 24.743 | 2026-09-04 |
 | `br_inep_ana` | 3 | 5,9 MB | 98.778 | 2026-07-09 |
-| `br_inep_avaliacao_alfabetizacao` | 7 | 59,9 MB | 3.902.954 | 2026-07-05 |
+| `br_inep_avaliacao_alfabetizacao` | 7 | 77,1 MB | 6.126.610 | 2026-12-05 |
 | `br_inep_censo_educacao_superior` | 3 | 192,7 MB | 3.891.339 | 2026-07-05 |
 | `br_inep_censo_escolar` | 3 | 828,6 MB | 43.369.601 | 2026-10-09 |
-| `br_inep_educacao_especial` | 15 | 32,0 MB | 12.213.008 | 2026-07-05 |
+| `br_inep_educacao_especial` | 15 | 32,6 MB | 12.714.398 | 2026-12-05 |
 | `br_inep_enem` | 32 | 8,9 GB | 243.708.756 | 2026-10-09 |
-| `br_inep_formacao_docente` | 4 | 217,7 KB | 164.105 | 2026-07-09 |
+| `br_inep_formacao_docente` | 4 | 369,9 KB | 266.935 | 2026-12-05 |
 | `br_inep_ideb` | 5 | 34,5 MB | 1.669.520 | 2026-10-09 |
-| `br_inep_indicador_nivel_socioeconomico` | 5 | 8,3 MB | 528.410 | 2026-07-09 |
+| `br_inep_indicador_nivel_socioeconomico` | 5 | 9,6 MB | 601.601 | 2026-12-05 |
 | `br_inep_indicadores_educacionais` | 12 | 411,2 MB | 5.135.062 | 2026-07-09 |
 | `br_inep_saeb` | 11 | 8,5 GB | 201.337.763 | 2026-10-30 |
 | `br_inep_sinopse_estatistica_educacao_basica` | 18 | 407,1 MB | 121.127.598 | 2026-10-09 |
@@ -173,7 +173,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_inpe_prodes_acumulado` | 3 | 3,0 GB | 14.457.350 | 2026-10-25 |
 | `br_inpe_queimadas` | 1 | 375,8 MB | 24.436.867 | 2026-11-30 |
 | `br_inpe_sisam` | 1 | 1,6 GB | 158.705.816 | 2026-07-06 |
-| `br_inss_cat` | 1 | 229,1 MB | 7.847.481 | 2026-11-21 |
+| `br_inss_cat` | 1 | 239,4 MB | 7.854.484 | 2026-12-05 |
 | `br_ipea_acesso_oportunidades` | 1 | 18,4 MB | 336.427 | 2026-07-09 |
 | `br_ipea_atlasviolencia` | 2 | 23,8 KB | 3.006 | 2026-08-27 |
 | `br_ipea_avs` | 1 | 37,1 MB | 319.681 | 2026-07-06 |
@@ -202,9 +202,9 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_mf_divida_ativa` | 2 | 5,5 GB | 146.548.734 | 2026-11-03 |
 | `br_mg_belohorizonte_smfa_iptu` | 2 | 5,2 GB | 45.489.983 | 2026-11-23 |
 | `br_mgi_compras_publicas` | 21 | 8,9 GB | 100.278.894 | 2026-10-31 |
-| `br_mgi_pncp` | 4 | 781,4 MB | 5.983.763 | 2026-12-04 |
+| `br_mgi_pncp` | 4 | 781,4 MB | 5.983.772 | 2026-12-05 |
 | `br_minc_salic` | 18 | 550,3 MB | 4.370.266 | 2026-10-25 |
-| `br_mj_consumidorgovbr` | 1 | 188,8 MB | 15.392.507 | 2026-10-21 |
+| `br_mj_consumidorgovbr` | 1 | 195,1 MB | 16.190.283 | 2026-12-05 |
 | `br_mj_sinesp` | 3 | 25,0 MB | 9.097.924 | 2026-10-07 |
 | `br_mj_sisdepen` | 7 | 5,5 MB | 3.059.458 | 2026-10-07 |
 | `br_mjsp_ckan` | 2 | 1,5 MB | 15.317 | 2026-10-28 |
@@ -233,15 +233,15 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_ms_sinan` | 3 | 621,5 MB | 37.179.100 | 2026-11-30 |
 | `br_ms_sinan_acidente_trabalho_grave` | 1 | 106,6 MB | 3.739.881 | 2026-11-24 |
 | `br_ms_sinan_acidente_trabalho_material_biologico` | 1 | 28,7 MB | 1.142.363 | 2026-11-24 |
-| `br_ms_sinan_animais_peconhentos` | 1 | 90,6 MB | 4.441.546 | 2026-11-24 |
+| `br_ms_sinan_animais_peconhentos` | 1 | 123,3 MB | 4.461.641 | 2026-12-05 |
 | `br_ms_sinan_atendimento_antirrabico` | 1 | 230,0 MB | 12.776.652 | 2026-11-24 |
 | `br_ms_sinan_botulismo` | 1 | 74,0 KB | 618 | 2026-11-24 |
 | `br_ms_sinan_chagas` | 1 | 3,0 MB | 87.636 | 2026-11-24 |
 | `br_ms_sinan_chikungunya` | 1 | 69,0 MB | 2.518.955 | 2026-11-30 |
 | `br_ms_sinan_colera` | 1 | 4,3 KB | 3 | 2026-11-24 |
-| `br_ms_sinan_coqueluche` | 1 | 5,8 MB | 170.216 | 2026-11-24 |
+| `br_ms_sinan_coqueluche` | 1 | 6,7 MB | 170.321 | 2026-12-05 |
 | `br_ms_sinan_dermatoses_ocupacionais` | 1 | 357,5 KB | 12.948 | 2026-11-24 |
-| `br_ms_sinan_difteria` | 1 | 74,4 KB | 1.154 | 2026-11-24 |
+| `br_ms_sinan_difteria` | 1 | 74,5 KB | 1.155 | 2026-12-05 |
 | `br_ms_sinan_doenca_creutzfeldt_jakob` | 1 | 66,5 KB | 2.055 | 2026-11-24 |
 | `br_ms_sinan_esporotricose` | 1 | 229,0 KB | 32.492 | 2026-11-24 |
 | `br_ms_sinan_esquistossomose` | 1 | 4,2 MB | 169.721 | 2026-10-21 |
@@ -268,13 +268,13 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_ms_sinan_sifilis_congenita` | 1 | 7,9 MB | 334.314 | 2026-11-24 |
 | `br_ms_sinan_sifilis_gestante` | 1 | 11,8 MB | 804.888 | 2026-11-24 |
 | `br_ms_sinan_surto_dta` | 1 | 752,4 KB | 15.033 | 2026-11-24 |
-| `br_ms_sinan_tetano_acidental` | 1 | 466,1 KB | 11.659 | 2026-11-24 |
-| `br_ms_sinan_tetano_neonatal` | 1 | 10,6 KB | 52 | 2026-11-24 |
+| `br_ms_sinan_tetano_acidental` | 1 | 505,7 KB | 11.681 | 2026-12-05 |
+| `br_ms_sinan_tetano_neonatal` | 1 | 10,6 KB | 52 | 2026-12-05 |
 | `br_ms_sinan_toxoplasmose_congenita` | 1 | 743,3 KB | 36.254 | 2026-11-24 |
 | `br_ms_sinan_toxoplasmose_gestacional` | 1 | 2,0 MB | 87.469 | 2026-11-24 |
 | `br_ms_sinan_tracoma` | 1 | 919,9 KB | 181.508 | 2026-11-24 |
 | `br_ms_sinan_transtornos_mentais_trabalho` | 1 | 1,0 MB | 38.183 | 2026-11-24 |
-| `br_ms_sinan_tuberculose` | 1 | 53,6 MB | 2.301.397 | 2026-11-24 |
+| `br_ms_sinan_tuberculose` | 1 | 64,6 MB | 2.361.584 | 2026-12-05 |
 | `br_ms_sinan_varicela` | 1 | 22,4 MB | 1.502.834 | 2026-11-24 |
 | `br_ms_sinan_violencia` | 1 | 162,2 MB | 5.384.473 | 2026-10-31 |
 | `br_ms_sinan_zika` | 1 | 8,5 MB | 608.320 | 2026-11-20 |
@@ -288,7 +288,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_ms_vacinacao_covid19` | 2 | 5,5 MB | 805.917 | 2026-07-09 |
 | `br_mte_listasuja` | 5 | 206,4 KB | 2.837 | 2026-10-30 |
 | `br_ok_queridodiario` | 1 | 20,5 MB | 329.642 | 2026-11-24 |
-| `br_ok_queridodiario_texto` | 1 | 3,3 GB | 320.422 | 2026-10-21 |
+| `br_ok_queridodiario_texto` | 1 | 3,5 GB | 335.363 | 2026-12-05 |
 | `br_ons_avaliacao_operacao` | 6 | 945,3 MB | 89.805.415 | 2026-10-07 |
 | `br_ons_dados_abertos` | 93 | 2,8 GB | 669.600.799 | 2026-11-23 |
 | `br_ons_estimativa_custos` | 5 | 34,8 MB | 1.407.872 | 2026-10-07 |

@@ -2,7 +2,7 @@
 
 **Gerado por `scripts/gera_catalog_md.py`, a partir de `_rodado_metadata/catalog.parquet` — não editar à mão.** Descrições vêm de `docs/context/dataset_descriptions.yaml`; a coluna Dado até vem de `docs/context/dataset_freshness.yaml` (curado, só ~6 datasets por enquanto — vazio não significa "sem gap", significa "não conferido ainda"). Editar os YAML e regenerar (`build_metadata_catalog.py` → `gera_catalog_md.py`), nunca este arquivo.
 
-**356 datasets, 2.406 tabelas, 37.105.309.397 linhas.** 16 com data de frescor conferida (de 356).
+**356 datasets, 2.407 tabelas, 37.109.143.098 linhas.** 16 com data de frescor conferida (de 356).
 
 | Dataset | Descrição | Tabelas | Linhas | Dado até | Fonte |
 |---|---|---:|---:|---|---|
@@ -56,9 +56,9 @@
 | `br_brasilapi` | BrasilAPI — bancos, DDDs, feriados nacionais, taxas de referência | 4 | 6.149 | — | BrasilAPI |
 | `br_brasilio_holdings` | Brasil.IO — estrutura societária de holdings empresariais | 1 | 515.191 | — | Brasil.IO holdings |
 | `br_caixa_sinapi` | SINAPI/Caixa — custos e insumos de construção civil | 1 | 2.267.886 | — | SINAPI (custos/insumos de construção civil) |
-| `br_caixa_sorteios` | Caixa Econômica — resultados da Mega-Sena | 1 | 18.552 | — | SIDRA/IBGE (IPCA, IPCA-15, INPC, IPP, população, PAM, PEVS) e Loterias Caixa (Mega-Sena) |
+| `br_caixa_sorteios` | Caixa Econômica — resultados da Mega-Sena | 1 | 18.564 | — | SIDRA/IBGE (IPCA, IPCA-15, INPC, IPP, população, PAM, PEVS) e Loterias Caixa (Mega-Sena) |
 | `br_camara_dados_abertos` | Câmara dos Deputados — deputados, votações, despesas, licitações internas | 30 | 15.059.766 | — | Base dos Dados |
-| `br_capes_bolsas` | CAPES — bolsas de mobilidade acadêmica internacional | 1 | 146.036 | — | Base dos Dados |
+| `br_capes_bolsas` | CAPES — bolsas de mobilidade acadêmica internacional | 2 | 178.246 | — | CAPES — bolsistas dos programas da DRI, 2020–2024 (tabela nova, só no staging) |
 | `br_ccee_dadosabertos` | CCEE — dados abertos do mercado de energia: PLD (horário desde 2021), geração e consumo por usina, perfil e submercado, contratos, leilões, garantia física, CVU, CCC dos sistemas isolados e encargos (205 tabelas) | 205 | 1.071.442.941 | — | CCEE — dados abertos, todos os pacotes do CKAN |
 | `br_ce_fortaleza_sefin_iptu` | Prefeitura de Fortaleza — cadastro de IPTU por face de quadra | 1 | 68.932 | — | Base dos Dados |
 | `br_cgu_beneficios_cidadao` | CGU — benefícios sociais federais (Bolsa Família, Auxílio Emergencial, BPC etc.) | 6 | 3.411.074.270 | — | Base dos Dados |
@@ -144,20 +144,20 @@
 | `br_ibge_ppm` | IBGE — Pesquisa Pecuária Municipal (rebanhos, aquicultura, produção animal) | 4 | 3.111.747 | — | Base dos Dados |
 | `br_ibge_projecao_populacao` | IBGE — Projeção da População (revisão 2024) por UF, sexo e idade simples, indicadores demográficos e tábuas de mortalidade, 2000–2070 | 3 | 782.562 | — | IBGE — Projeção da População (revisão 2024) e Tábuas Completas de Mortalidade 1998–2024 |
 | `br_ibge_registro_civil` | IBGE — Estatísticas do Registro Civil: casamentos, divórcios, separações, nascimentos e óbitos registrados em cartório, 1984–2024 | 3 | 215.868.766 | — | IBGE — Estatísticas do Registro Civil (nascimentos, óbitos, casamentos, divórcios, separações), SIDRA 1984–2024 |
-| `br_ibge_tabuas_mortalidade` | IBGE — tábuas completas de mortalidade do Brasil por sexo e idade simples (esperança de vida), 1998–2024 | 1 | 6.651 | — | IBGE — Projeção da População (revisão 2024) e Tábuas Completas de Mortalidade 1998–2024 |
+| `br_ibge_tabuas_mortalidade` | IBGE — tábuas completas de mortalidade do Brasil por sexo e idade simples (esperança de vida), 1998–2024 | 1 | 6.924 | — | IBGE — Projeção da População (revisão 2024) e Tábuas Completas de Mortalidade 1998–2024 |
 | `br_icmbio_embargos` | ICMBio — termos de embargo ambiental em unidades de conservação federais (polígonos) | 1 | 14.806 | — | ICMBio — embargos |
 | `br_ieps_saude` | IEPS — indicadores de saúde por município e região de saúde | 5 | 73.980 | — | Base dos Dados |
 | `br_incra_acervo` | INCRA — parcelas certificadas no SIGEF (por UF) e projetos de assentamento, com centroide e área | 6 | 3.830.361 | — | INCRA — polígonos de SIGEF, SNCI e assentamentos |
 | `br_inea_boletim` | INEA-RJ — boletins de serviço de licenciamento ambiental, atos e texto extraído dos PDFs | 5 | 24.743 | — | INEA — boletins de serviço, texto dos PDFs (validade/condicionantes) |
 | `br_inep_ana` | INEP — Avaliação Nacional da Alfabetização | 3 | 98.778 | — | Base dos Dados |
-| `br_inep_avaliacao_alfabetizacao` | INEP — avaliação da alfabetização e metas por município/UF | 7 | 3.902.954 | — | Base dos Dados |
+| `br_inep_avaliacao_alfabetizacao` | INEP — avaliação da alfabetização e metas por município/UF | 7 | 6.126.610 | — | Base dos Dados |
 | `br_inep_censo_educacao_superior` | INEP — Censo da Educação Superior | 3 | 3.891.339 | — | Base dos Dados |
 | `br_inep_censo_escolar` | INEP — Censo Escolar, escolas e turmas | 3 | 43.369.601 | — | Base dos Dados |
-| `br_inep_educacao_especial` | INEP — indicadores de educação especial/inclusiva | 15 | 12.213.008 | — | Base dos Dados |
+| `br_inep_educacao_especial` | INEP — indicadores de educação especial/inclusiva | 15 | 12.714.398 | — | Base dos Dados |
 | `br_inep_enem` | INEP — microdados do ENEM | 32 | 243.708.756 | — | Base dos Dados |
-| `br_inep_formacao_docente` | INEP — formação de docentes da educação básica | 4 | 164.105 | — | Base dos Dados |
+| `br_inep_formacao_docente` | INEP — formação de docentes da educação básica | 4 | 266.935 | — | INEP — adequação da formação docente (AFD), Brasil, regiões e UFs: 2021–2025 da fonte original (BD parava em 2020) |
 | `br_inep_ideb` | INEP — Índice de Desenvolvimento da Educação Básica | 5 | 1.669.520 | — | Base dos Dados |
-| `br_inep_indicador_nivel_socioeconomico` | INEP — indicador de nível socioeconômico das escolas | 5 | 528.410 | — | Base dos Dados |
+| `br_inep_indicador_nivel_socioeconomico` | INEP — indicador de nível socioeconômico das escolas | 5 | 601.601 | — | INEP — Indicador de Nível Socioeconômico (INSE) 2023, Brasil, UFs e municípios |
 | `br_inep_indicadores_educacionais` | INEP — indicadores educacionais (transição de etapa, remuneração docente) | 12 | 5.135.062 | — | Base dos Dados |
 | `br_inep_saeb` | INEP — SAEB, proficiência de alunos por etapa/disciplina | 11 | 201.337.763 | — | Base dos Dados |
 | `br_inep_sinopse_estatistica_educacao_basica` | INEP — sinopse estatística da educação básica | 18 | 121.127.598 | — | Base dos Dados |
@@ -167,7 +167,7 @@
 | `br_inpe_prodes_acumulado` | INPE PRODES — polígonos de desmatamento acumulado por bioma, geometria em centroide | 3 | 14.457.350 | — | INPE — polígonos do PRODES (6 biomas) e do DETER |
 | `br_inpe_queimadas` | INPE — focos de queimada detectados por satélite | 1 | 24.436.867 | — | Base dos Dados |
 | `br_inpe_sisam` | INPE SISAM — qualidade do ar | 1 | 158.705.816 | — | Base dos Dados |
-| `br_inss_cat` | INSS — Comunicações de Acidente de Trabalho (CAT), uma linha por comunicação, com CNAE, CBO, CID e município do empregador, 2011–2026 | 1 | 7.847.481 | — | INSS — CAT, Comunicações de Acidente de Trabalho 2011-01 a 2026-09 |
+| `br_inss_cat` | INSS — Comunicações de Acidente de Trabalho (CAT), uma linha por comunicação, com CNAE, CBO, CID e município do empregador, 2011–2026 | 1 | 7.854.484 | — | INSS — CAT, Comunicações de Acidente de Trabalho 2011-01 a 2026-09 |
 | `br_ipea_acesso_oportunidades` | IPEA — grade H3 das 20 maiores cidades, 2019: população por renda e raça e contagem de escolas e unidades de saúde por hexágono (sem os indicadores de tempo de acesso) | 1 | 336.427 | — | Base dos Dados |
 | `br_ipea_atlasviolencia` | IPEA — Atlas da Violência, indicadores de homicídio e letalidade | 2 | 3.006 | — | Atlas da Violência (IPEA) |
 | `br_ipea_avs` | IPEA — Atlas da Vulnerabilidade Social | 1 | 319.681 | — | Base dos Dados |
@@ -196,9 +196,9 @@
 | `br_mf_divida_ativa` | PGFN — estoque trimestral da dívida ativa do FGTS e previdenciária, uma linha por inscrição e devedor (via Base dos Dados) | 2 | 146.548.734 | 2026-10-02 | Base dos Dados |
 | `br_mg_belohorizonte_smfa_iptu` | Prefeitura de Belo Horizonte — cadastro de IPTU | 2 | 45.489.983 | — | Base dos Dados |
 | `br_mgi_compras_publicas` | Compras públicas federais do Compras.gov.br (MGI) — licitações, pregões, itens, ofertas, compras sem licitação, fornecedores e catálogo de materiais e serviços | 21 | 100.278.894 | — | SEGES/Compras.gov.br — atas, contratações (Lei 14.133) e contratos SIASG em lote |
-| `br_mgi_pncp` | Portal Nacional de Contratações Públicas (PNCP) via Base dos Dados — dicionário de códigos (as tabelas grandes estão sob acesso restrito no BD) | 4 | 5.983.763 | — | PNCP — API de consulta: atas de registro de preço, instrumentos de cobrança, contratações |
+| `br_mgi_pncp` | Portal Nacional de Contratações Públicas (PNCP) via Base dos Dados — dicionário de códigos (as tabelas grandes estão sob acesso restrito no BD) | 4 | 5.983.772 | — | PNCP — API de consulta: atas de registro de preço, instrumentos de cobrança, contratações |
 | `br_minc_salic` | MinC — SALIC/Lei Rouanet, projetos culturais incentivados | 18 | 4.370.266 | — | SALIC/Lei Rouanet (MinC) |
-| `br_mj_consumidorgovbr` | Consumidor.gov.br — reclamações contra empresas, 2014–2025 (2025 parcial; os arquivos de 2019 vêm sem Data Abertura, usar Data Finalização; Data Finalização mistura ISO (2020–2025) e dd/mm/aaaa (2014–2021) — parsear os dois) | 1 | 15.392.507 | — | Consumidor.gov.br |
+| `br_mj_consumidorgovbr` | Consumidor.gov.br — reclamações contra empresas, 2014–2025 (2025 parcial; os arquivos de 2019 vêm sem Data Abertura, usar Data Finalização; Data Finalização mistura ISO (2020–2025) e dd/mm/aaaa (2014–2021) — parsear os dois) | 1 | 16.190.283 | — | Consumidor.gov.br |
 | `br_mj_sinesp` | SINESP (MJSP) via Base dos Dados — ocorrências criminais e vítimas por município e mês e por UF e mês | 3 | 9.097.924 | — | Base dos Dados |
 | `br_mj_sisdepen` | SISDEPEN (MJSP) via Base dos Dados — unidades prisionais, população prisional e suas características por semestre | 7 | 3.059.458 | — | Base dos Dados |
 | `br_mjsp_ckan` | MJSP — Procon (reclamações Sindec) e Infopen (censo penitenciário legado) | 2 | 15.317 | — | MJSP CKAN (broader) |
@@ -227,15 +227,15 @@
 | `br_ms_sinan` | SINAN — notificação compulsória de dengue e influenza/SRAG | 3 | 37.179.100 | — | Base dos Dados |
 | `br_ms_sinan_acidente_trabalho_grave` | SINAN — notificação compulsória de acidente de trabalho grave (microdados do FTP do DataSUS) | 1 | 3.739.881 | — | Sem procedência registrada |
 | `br_ms_sinan_acidente_trabalho_material_biologico` | SINAN — notificação compulsória de acidente de trabalho com material biológico (microdados do FTP do DataSUS) | 1 | 1.142.363 | — | Sem procedência registrada |
-| `br_ms_sinan_animais_peconhentos` | SINAN — notificação compulsória de acidentes por animais peçonhentos (microdados do FTP do DataSUS) | 1 | 4.441.546 | — | Sem procedência registrada |
+| `br_ms_sinan_animais_peconhentos` | SINAN — notificação compulsória de acidentes por animais peçonhentos (microdados do FTP do DataSUS) | 1 | 4.461.641 | — | Sem procedência registrada |
 | `br_ms_sinan_atendimento_antirrabico` | SINAN — notificação compulsória de atendimento antirrábico humano (microdados do FTP do DataSUS) | 1 | 12.776.652 | — | Sem procedência registrada |
 | `br_ms_sinan_botulismo` | SINAN — notificação compulsória de botulismo (microdados do FTP do DataSUS) | 1 | 618 | — | Sem procedência registrada |
 | `br_ms_sinan_chagas` | SINAN — notificação compulsória de doença de Chagas aguda (microdados do FTP do DataSUS) | 1 | 87.636 | — | Sem procedência registrada |
 | `br_ms_sinan_chikungunya` | SINAN — notificação compulsória de chikungunya | 1 | 2.518.955 | — | SINAN Chikungunya |
 | `br_ms_sinan_colera` | SINAN — notificação compulsória de cólera (microdados do FTP do DataSUS) | 1 | 3 | — | Sem procedência registrada |
-| `br_ms_sinan_coqueluche` | SINAN — notificação compulsória de coqueluche (microdados do FTP do DataSUS) | 1 | 170.216 | — | Sem procedência registrada |
+| `br_ms_sinan_coqueluche` | SINAN — notificação compulsória de coqueluche (microdados do FTP do DataSUS) | 1 | 170.321 | — | Sem procedência registrada |
 | `br_ms_sinan_dermatoses_ocupacionais` | SINAN — notificação compulsória de dermatoses ocupacionais (microdados do FTP do DataSUS) | 1 | 12.948 | — | Sem procedência registrada |
-| `br_ms_sinan_difteria` | SINAN — notificação compulsória de difteria (microdados do FTP do DataSUS) | 1 | 1.154 | — | Sem procedência registrada |
+| `br_ms_sinan_difteria` | SINAN — notificação compulsória de difteria (microdados do FTP do DataSUS) | 1 | 1.155 | — | Sem procedência registrada |
 | `br_ms_sinan_doenca_creutzfeldt_jakob` | SINAN — notificação compulsória de doença de Creutzfeldt-Jakob (microdados do FTP do DataSUS) | 1 | 2.055 | — | Sem procedência registrada |
 | `br_ms_sinan_esporotricose` | SINAN — notificação compulsória de esporotricose (microdados do FTP do DataSUS) | 1 | 32.492 | — | Sem procedência registrada |
 | `br_ms_sinan_esquistossomose` | SINAN — notificação compulsória de esquistossomose | 1 | 169.721 | — | SINAN Esquistossomose |
@@ -262,13 +262,13 @@
 | `br_ms_sinan_sifilis_congenita` | SINAN — notificação compulsória de sífilis congênita (microdados do FTP do DataSUS) | 1 | 334.314 | — | Sem procedência registrada |
 | `br_ms_sinan_sifilis_gestante` | SINAN — notificação compulsória de sífilis em gestante (microdados do FTP do DataSUS) | 1 | 804.888 | — | Sem procedência registrada |
 | `br_ms_sinan_surto_dta` | SINAN — notificação compulsória de surtos de doenças transmitidas por alimentos (microdados do FTP do DataSUS) | 1 | 15.033 | — | Sem procedência registrada |
-| `br_ms_sinan_tetano_acidental` | SINAN — notificação compulsória de tétano acidental (microdados do FTP do DataSUS) | 1 | 11.659 | — | Sem procedência registrada |
+| `br_ms_sinan_tetano_acidental` | SINAN — notificação compulsória de tétano acidental (microdados do FTP do DataSUS) | 1 | 11.681 | — | Sem procedência registrada |
 | `br_ms_sinan_tetano_neonatal` | SINAN — notificação compulsória de tétano neonatal (microdados do FTP do DataSUS) | 1 | 52 | — | Sem procedência registrada |
 | `br_ms_sinan_toxoplasmose_congenita` | SINAN — notificação compulsória de toxoplasmose congênita (microdados do FTP do DataSUS) | 1 | 36.254 | — | Sem procedência registrada |
 | `br_ms_sinan_toxoplasmose_gestacional` | SINAN — notificação compulsória de toxoplasmose gestacional (microdados do FTP do DataSUS) | 1 | 87.469 | — | Sem procedência registrada |
 | `br_ms_sinan_tracoma` | SINAN — notificação compulsória de tracoma (microdados do FTP do DataSUS) | 1 | 181.508 | — | Sem procedência registrada |
 | `br_ms_sinan_transtornos_mentais_trabalho` | SINAN — notificação compulsória de transtornos mentais relacionados ao trabalho (microdados do FTP do DataSUS) | 1 | 38.183 | — | Sem procedência registrada |
-| `br_ms_sinan_tuberculose` | SINAN — notificação compulsória de tuberculose (microdados do FTP do DataSUS) | 1 | 2.301.397 | — | Sem procedência registrada |
+| `br_ms_sinan_tuberculose` | SINAN — notificação compulsória de tuberculose (microdados do FTP do DataSUS) | 1 | 2.361.584 | — | Sem procedência registrada |
 | `br_ms_sinan_varicela` | SINAN — notificação compulsória de varicela (microdados do FTP do DataSUS) | 1 | 1.502.834 | — | Sem procedência registrada |
 | `br_ms_sinan_violencia` | SINAN — notificação compulsória de violência doméstica, sexual e outras | 1 | 5.384.473 | — | SINAN Violência (violência doméstica, sexual e/ou outras) |
 | `br_ms_sinan_zika` | SINAN — notificação compulsória de zika | 1 | 608.320 | — | SINAN Zika |
@@ -282,7 +282,7 @@
 | `br_ms_vacinacao_covid19` | Ministério da Saúde — vacinação contra covid-19 | 2 | 805.917 | — | Base dos Dados |
 | `br_mte_listasuja` | MTE — Lista Suja do trabalho escravo (Cadastro de Empregadores) e CEAC, com CNPJ/CPF | 5 | 2.837 | — | MTE — Lista Suja do Trabalho Escravo (Cadastro de Empregadores) + CEAC |
 | `br_ok_queridodiario` | Querido Diário — metadados de diários oficiais municipais | 1 | 329.642 | — | Querido Diário |
-| `br_ok_queridodiario_texto` | Querido Diário — texto integral das edições de diários oficiais municipais | 1 | 320.422 | 2026-10-06 | Querido Diário — texto integral das edições |
+| `br_ok_queridodiario_texto` | Querido Diário — texto integral das edições de diários oficiais municipais | 1 | 335.363 | 2026-12-05 | Querido Diário — texto integral das edições |
 | `br_ons_avaliacao_operacao` | ONS — avaliação da operação do Sistema Interligado Nacional (geração por usina, térmicas por motivo de despacho, restrição de eólicas, energia armazenada e afluente por reservatório) | 6 | 89.805.415 | — | Base dos Dados |
 | `br_ons_dados_abertos` | ONS — todos os conjuntos tabulares de dados abertos: carga, geração, intercâmbios, CMO, capacidade, acessos à rede e eventos | 93 | 669.600.799 | — | ONS — dados abertos, 4 conjuntos que faltavam |
 | `br_ons_estimativa_custos` | ONS — estimativas de custo da operação (balanço de energia por subsistema, custo marginal semanal e semi-horário, custo variável das térmicas) | 5 | 1.407.872 | — | Base dos Dados |

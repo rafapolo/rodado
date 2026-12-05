@@ -626,6 +626,7 @@ def build_catalog():
         ("num_files", pa.int64()),
         ("size_bytes", pa.int64()),
         ("scrape_date", pa.string()),
+        ("primeira_coleta", pa.string()),
         ("last_date", pa.string()),
         ("status", pa.string()),
         ("provenance_notes", pa.string()),
@@ -739,7 +740,13 @@ def build_catalog():
         arrays["rows"].append(t["rows"])
         arrays["num_files"].append(t["num_files"])
         arrays["size_bytes"].append(t["size_bytes"])
-        arrays["scrape_date"].append(info.get("scrape_date", "") or t.get("mtime", "")[:10])
+        # scrape_date = a coleta mais recente: a última promoção (promocoes.jsonl) quando é mais nova que a
+        # data registrada na procedência, que é a 1ª coleta e não anda (decidido 2026-12-05, a pedido).
+        # A 1ª coleta fica em primeira_coleta.
+        primeira = info.get("scrape_date", "") or t.get("mtime", "")[:10]
+        promo = atualizacoes.get((ds, t["table"]), {}).get("em", "")[:10]
+        arrays["scrape_date"].append(max(primeira, promo))
+        arrays["primeira_coleta"].append(primeira)
         arrays["last_date"].append(freshness_dates.get((ds, t["table"]), ""))
         arrays["status"].append(status)
         arrays["provenance_notes"].append(notes[:500])
