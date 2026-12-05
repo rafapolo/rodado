@@ -77,7 +77,10 @@ gotchas:
       da fonte de 2026-12-03 (ainda fora do espelho) muda 743.508 valores, tira 284.751 e põe 78.753;
       parte acompanha a troca de situação (113.181 Pendente para Parcelado, 15.564 Pendente para Pago),
       mas 126.174 seguem SCPJ e também perderam o valor. Parceladas quase não têm valor (99 de 1.676.772).
+      Esse arquivo entrou em 2026-12-04 por fusão: valor nulo da fonte não apaga o do espelho quando
+      o NUMERO_GRU é o mesmo (283.552 linhas mantidas). Por isso 15.275 linhas de guias hoje 'Pago'
+      voltaram a ter VALOR_ATUALIZADO_GRU: é o último valor antes da quitação, não dívida aberta.
     tabelas: [ressarcimento_sus_atendimentos]
     colunas: [VALOR_ATUALIZADO_GRU, VALOR_ORIGINAL_GRU, SITUACAO_GRU, NUMERO_GRU]
     severidade: silencioso
-    verificado: "antes da troca de 2026-11-25: 1.185.179 linhas com valor (18.196 guias; 56.831 'Pago'); depois: 1.070.827 (17.705 guias; 0 'Pago', e as 3.966.432 pagas têm todas VALOR_ORIGINAL_GRU); 114.352 sumiram, 0 mudaram, 0 novos, casados por NUM_ATENDIMENTO; cada NUMERO_GRU tem um só VALOR_ATUALIZADO_GRU (17.705 pares guia-valor) e um só VALOR_ORIGINAL_GRU (150.277 pares para 7.873.675 linhas) — medido 2026-12-04"
+    verificado: "antes da troca de 2026-11-25: 1.185.179 linhas com valor (18.196 guias; 56.831 'Pago'); depois: 1.070.827 (17.705 guias; 0 'Pago', e as 3.966.432 pagas têm todas VALOR_ORIGINAL_GRU); 114.352 sumiram, 0 mudaram, 0 novos, casados por NUM_ATENDIMENTO; cada NUMERO_GRU tem um só VALOR_ATUALIZADO_GRU (17.705 pares guia-valor) e um só VALOR_ORIGINAL_GRU (150.277 pares para 7.873.675 linhas) ; depois da fusão de 2026-12-04: 1.148.381 linhas com valor (18.277 guias; 15.275 'Pago') — medido 2026-12-04"

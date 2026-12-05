@@ -365,7 +365,7 @@ br_ans_operadoras.operadoras_ativas,1100,adh120-v1:551335c16c45c851604df66bd7f29
 br_ans_operadoras.operadoras_canceladas,3087,adh120-v1:8664aae1656ba53e35de07f55364c8,2026-12-04
 br_ans_operadoras.painel_precificacao,32202280,adh120-v1:1f73464467fcc091e80e4bd6c9e93a,2026-11-26
 br_ans_operadoras.penalidades,111928,adh120-v1:0ced57f5898625b5aed001d07ddd4e,2026-11-26
-br_ans_operadoras.ressarcimento_sus_atendimentos,10697427,adh120-v1:4d4b77ba4a1695c90038510d978b32,2026-11-26
+br_ans_operadoras.ressarcimento_sus_atendimentos,10897387,adh120-v1:87db3c80cb553e51f712931d4811e5,2026-12-04
 br_ans_operadoras.ressarcimento_sus_beneficiarios,10697427,adh120-v1:99fc9baae49d3b6330549e864e3aa2,2026-11-26
 br_ans_operadoras.ressarcimento_sus_cobranca_arrecadacao,1,adh120-v1:6451866dc37e22fff87afda43d272a,2026-11-26
 br_ans_operadoras.ressarcimento_sus_hc,306866,adh120-v1:38c7b3a5b2cc32d953a6a6ecf7e359,2026-11-26
@@ -594,7 +594,7 @@ br_ccee_dadosabertos.contrato_montante_mod_proinfa_agente,680084,adh120-v1:beec5
 br_ccee_dadosabertos.contrato_montante_periodo,410,adh120-v1:673694cf8a36efbb209b83ace51570,2026-12-04
 br_ccee_dadosabertos.contrato_montante_submercado_entrega_ccearq,1776,adh120-v1:f7e1dbcc3cdb8188dd98193ab5f9ba,2026-12-04
 br_ccee_dadosabertos.contrato_montante_submercado_horario,119904,adh120-v1:034b3c0f5205d03b4c5835f7590b97,2026-12-04
-br_ccee_dadosabertos.credito_debito_ccrbt,6152,adh120-v1:015477e8545be05858bae75743ced8,2026-12-04
+br_ccee_dadosabertos.credito_debito_ccrbt,6152,adh120-v1:6fe5cca24683a5b1d19cb6fffa7696,2026-12-04
 br_ccee_dadosabertos.custo_variavel_unitario_conjuntural,1484,adh120-v1:a73bff756201eb204c7287133d2fe8,2026-12-04
 br_ccee_dadosabertos.custo_variavel_unitario_conjuntural_revisado,1279,adh120-v1:cbe14590c3a344fb4430f6e8beee9a,2026-12-04
 br_ccee_dadosabertos.custo_variavel_unitario_estrutural,11250,adh120-v1:12e554420b60e5ba406c2062fa2130,2026-12-04

@@ -29,7 +29,7 @@ equipe de RWD da indústria:
 | **SIA**, atenção psicossocial | 2012–2025 | 138 mi | um mês de cuidado em saúde mental na comunidade (CAPS) | registros de episódio ambulatorial |
 | **SIM**, óbitos | 1996–2022 | 31 mi | uma declaração de óbito: causa básica e associadas (CID-10), local, idade, sexo, raça/cor | índice nacional de óbitos |
 | **SINASC**, nascidos vivos | 1994–2023 | 86 mi | uma declaração de nascido vivo: idade gestacional, peso ao nascer, idade e escolaridade da mãe, anomalias congênitas | registro de nascimentos |
-| **SINAN**, agravos de notificação | 2000–2026 | 46 mi | uma ficha de notificação: dengue, chikungunya, zika, febre amarela, malária, síndrome respiratória aguda grave, violência | registros de vigilância |
+| **SINAN**, agravos de notificação | 2000–2026 | 46 mi | uma ficha de notificação: dengue, chikungunya, zika, febre maculosa, malária, síndrome respiratória aguda grave, violência | registros de vigilância |
 | **SISVAN**, estado nutricional | 2008–2023 | 406 mi | uma aferição antropométrica na atenção básica | extrato de prontuário (só sinais vitais) |
 | **SI-PNI**, vacinação | 1994–2019; microdados de 2020 | 94 mi + 102 mi | doses por vacina e município; uma dose por registro nos microdados de 2020 | registro de imunização |
 | **CNES**, estabelecimentos | 2005–2025 | 950 mi | estabelecimento, leito e profissional, mês a mês | cadastro de prestadores |
@@ -291,7 +291,7 @@ arquivos originais do Ministério, Alagoas tem 632 mil registros em 2025 e 42 pa
 
 - **Fontes.** Ministério da Saúde / DATASUS: SIH (AIH reduzida e serviços profissionais),
   SIA (produção ambulatorial e atenção psicossocial), SIM, SINASC, SINAN (dengue,
-  chikungunya, zika, febre amarela, malária fora da Amazônia, síndrome respiratória aguda
+  chikungunya, zika, febre maculosa, malária fora da Amazônia, síndrome respiratória aguda
   grave, violência), SISVAN, SI-PNI, CNES. Agência Nacional de Saúde Suplementar (ANS).
   Anvisa (SNGPC). IBGE (população, cadastro de municípios). Tabela oficial da CID-10. O
   SI-PNI foi lido de um espelho público de terceiros dos arquivos oficiais.

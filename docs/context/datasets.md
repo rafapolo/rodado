@@ -33,7 +33,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_anp_precos_combustiveis` | 1 | 427,9 MB | 16.887.683 | 2026-10-09 |
 | `br_anp_producao` | 8 | 51,8 MB | 2.309.989 | 2026-11-27 |
 | `br_ans_beneficiario` | 1 | 8,8 GB | 2.480.627.453 | 2026-11-23 |
-| `br_ans_operadoras` | 18 | 861,2 MB | 111.587.887 | 2026-12-04 |
+| `br_ans_operadoras` | 18 | 804,2 MB | 111.787.847 | 2026-12-04 |
 | `br_antt_dadosabertos` | 4 | 129,7 MB | 19.646.318 | 2026-12-04 |
 | `br_anvisa_cmed` | 1 | 5,0 MB | 53.388 | 2026-11-10 |
 | `br_anvisa_consultas` | 3 | 2,4 MB | 101.421 | 2026-11-30 |
@@ -65,7 +65,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_caixa_sorteios` | 1 | 37,5 KB | 18.552 | 2026-11-30 |
 | `br_camara_dados_abertos` | 30 | 298,0 MB | 15.059.766 | 2026-11-30 |
 | `br_capes_bolsas` | 1 | 4,0 MB | 146.036 | 2026-10-07 |
-| `br_ccee_dadosabertos` | 205 | 15,9 GB | 1.071.442.941 | 2026-11-27 |
+| `br_ccee_dadosabertos` | 205 | 15,9 GB | 1.071.442.941 | 2026-12-04 |
 | `br_ce_fortaleza_sefin_iptu` | 1 | 1,6 MB | 68.932 | 2026-07-05 |
 | `br_cgu_beneficios_cidadao` | 6 | 15,8 GB | 3.411.074.270 | 2026-11-30 |
 | `br_cgu_cartao_pagamento` | 4 | 45,5 MB | 3.342.432 | 2026-11-30 |

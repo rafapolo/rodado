@@ -2,7 +2,7 @@
 
 **Gerado por `scripts/gera_catalog_md.py`, a partir de `_rodado_metadata/catalog.parquet` — não editar à mão.** Descrições vêm de `docs/context/dataset_descriptions.yaml`; a coluna Dado até vem de `docs/context/dataset_freshness.yaml` (curado, só ~6 datasets por enquanto — vazio não significa "sem gap", significa "não conferido ainda"). Editar os YAML e regenerar (`build_metadata_catalog.py` → `gera_catalog_md.py`), nunca este arquivo.
 
-**357 datasets, 2.407 tabelas, 37.105.192.281 linhas.** 16 com data de frescor conferida (de 357).
+**357 datasets, 2.407 tabelas, 37.105.392.241 linhas.** 16 com data de frescor conferida (de 357).
 
 | Dataset | Descrição | Tabelas | Linhas | Dado até | Fonte |
 |---|---|---:|---:|---|---|
@@ -27,7 +27,7 @@
 | `br_anp_precos_combustiveis` | ANP — preços de combustíveis pesquisados (via Base dos Dados) | 1 | 16.887.683 | — | Base dos Dados |
 | `br_anp_producao` | ANP — produção de petróleo e gás por poço (mensal, 2005–2023) e por estado (1997–2026) | 8 | 2.309.989 | — | ANP — produção de petróleo e gás por poço (mensal) e por estado |
 | `br_ans_beneficiario` | ANS — beneficiários de planos de saúde suplementar | 1 | 2.480.627.453 | 2026-10-20 | Base dos Dados |
-| `br_ans_operadoras` | ANS — operadoras de planos de saúde (cadastro, reclamações, penalidades, ressarcimento ao SUS, demonstrações contábeis) | 18 | 111.587.887 | — | CVM cia aberta e ANS operadoras, recoleta de 2026-11-11 |
+| `br_ans_operadoras` | ANS — operadoras de planos de saúde (cadastro, reclamações, penalidades, ressarcimento ao SUS, demonstrações contábeis) | 18 | 111.787.847 | — | CVM cia aberta e ANS operadoras, recoleta de 2026-11-11 |
 | `br_antt_dadosabertos` | ANTT — RNTRC (transportadores e veículos de carga), CIOT e acidentes nas rodovias federais concedidas | 4 | 19.646.318 | — | ANTT — RNTRC, veículos, CIOT, acidentes em rodovias concedidas |
 | `br_anvisa_cmed` | CMED/ANVISA — preços regulados de medicamentos | 1 | 53.388 | — | CMED (preços de medicamentos, ANVISA) |
 | `br_anvisa_consultas` | ANVISA — registros de agrotóxicos, alimentos e produtos regulados | 3 | 101.421 | — | ANVISA (consulta completa) |
@@ -239,7 +239,7 @@
 | `br_ms_sinan_doenca_creutzfeldt_jakob` | SINAN — notificação compulsória de doença de Creutzfeldt-Jakob (microdados do FTP do DataSUS) | 1 | 2.055 | — | Sem procedência registrada |
 | `br_ms_sinan_esporotricose` | SINAN — notificação compulsória de esporotricose (microdados do FTP do DataSUS) | 1 | 32.492 | — | Sem procedência registrada |
 | `br_ms_sinan_esquistossomose` | SINAN — notificação compulsória de esquistossomose | 1 | 169.721 | — | SINAN Esquistossomose |
-| `br_ms_sinan_febre_amarela` | SINAN — notificação compulsória de febre amarela | 1 | 82.844 | — | SINAN Febre Amarela |
+| `br_ms_sinan_febre_amarela` | SINAN — NÃO é febre amarela: cópia de br_ms_sinan_febre_maculosa (o raspador lia FMACBR; conferido 2026-12-04) | 1 | 82.844 | — | SINAN Febre Amarela |
 | `br_ms_sinan_febre_maculosa` | SINAN — notificação compulsória de febre maculosa (microdados do FTP do DataSUS) | 1 | 82.844 | — | Sem procedência registrada |
 | `br_ms_sinan_febre_tifoide` | SINAN — notificação compulsória de febre tifoide (microdados do FTP do DataSUS) | 1 | 9.502 | — | Sem procedência registrada |
 | `br_ms_sinan_hanseniase` | SINAN — notificação compulsória de hanseníase (microdados do FTP do DataSUS) | 1 | 1.033.470 | — | Sem procedência registrada |

@@ -217,7 +217,7 @@ br_ms_sinan_difteria: SINAN — notificação compulsória de difteria (microdad
 br_ms_sinan_doenca_creutzfeldt_jakob: SINAN — notificação compulsória de doença de Creutzfeldt-Jakob (microdados do FTP do DataSUS)
 br_ms_sinan_esporotricose: SINAN — notificação compulsória de esporotricose (microdados do FTP do DataSUS)
 br_ms_sinan_esquistossomose: SINAN — notificação compulsória de esquistossomose
-br_ms_sinan_febre_amarela: SINAN — notificação compulsória de febre amarela
+br_ms_sinan_febre_amarela: "SINAN — NÃO é febre amarela: cópia de br_ms_sinan_febre_maculosa (o raspador lia FMACBR; conferido 2026-12-04)"
 br_ms_sinan_febre_maculosa: SINAN — notificação compulsória de febre maculosa (microdados do FTP do DataSUS)
 br_ms_sinan_febre_tifoide: SINAN — notificação compulsória de febre tifoide (microdados do FTP do DataSUS)
 br_ms_sinan_hanseniase: SINAN — notificação compulsória de hanseníase (microdados do FTP do DataSUS)

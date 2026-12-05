@@ -4,7 +4,7 @@ dataset: br_ms_sinan_febre_amarela
 tabelas:
   microdados_febre_amarela:
     ultima_data: "2026-07-03"  # dado mais recente, gerado por scripts/gera_ultima_data.py
-    grao: "uma notificação individual de febre amarela (ficha SINAN), sem identificador do caso"
+    grao: "NÃO é febre amarela: cópia de br_ms_sinan_febre_maculosa (ID_AGRAVO A779 em todas as 82.844 linhas, conferido 2026-12-04); uma notificação individual de febre maculosa (ficha SINAN), sem identificador do caso"
     chave: "nenhuma: sem identificador; 82.844 linhas, 82.837 distintas (7 repetidas)"
     tempo: {natureza: serie_diaria, coluna: "DT_NOTIFIC (ano em NU_ANO e ano_sinan, iguais em todas as linhas)", cobertura: "2007–2026 (2026 até 2026-07-03)"}
     territorio: {"nivel": "municipio", "colunas": {"ID_MN_RESI": "município de residência, IBGE de 6 dígitos sem dígito verificador (vazio em 16 linhas)", "ID_MUNICIP": "município de notificação", "SG_UF": "UF de residência (código IBGE de 2 dígitos: '35' = SP, 55.834 linhas)", "SG_UF_NOT": "UF da notificação", "COUFINF / COMUNINF": "UF e município prováveis da infecção: preenchidos em 9% das linhas e em 87% dos confirmados; em 526 dos 3.406 confirmados com município de infecção, ele difere do de residência"}}

@@ -10,7 +10,7 @@ UNION ALL SELECT 'SINAN · dengue', ano::INT, count(*) FROM br_ms_sinan.microdad
 UNION ALL SELECT 'SINAN · SARI/influenza', ano::INT, count(*) FROM br_ms_sinan.microdados_influenza_srag GROUP BY ALL
 UNION ALL SELECT 'SINAN · chikungunya', try_cast(NU_ANO AS INT), count(*) FROM br_ms_sinan_chikungunya.microdados_chikungunya GROUP BY ALL
 UNION ALL SELECT 'SINAN · zika', try_cast(ano_sinan AS INT), count(*) FROM br_ms_sinan_zika.microdados_zika GROUP BY ALL
-UNION ALL SELECT 'SINAN · yellow fever', try_cast(ano_sinan AS INT), count(*) FROM br_ms_sinan_febre_amarela.microdados_febre_amarela GROUP BY ALL
+UNION ALL SELECT 'SINAN · spotted fever (copy of br_ms_sinan_febre_maculosa)', try_cast(ano_sinan AS INT), count(*) FROM br_ms_sinan_febre_amarela.microdados_febre_amarela GROUP BY ALL
 UNION ALL SELECT 'SINAN · malaria (extra-Amazon)', try_cast(ano_sinan AS INT), count(*) FROM br_ms_sinan_malaria.microdados_malaria GROUP BY ALL
 UNION ALL SELECT 'SINAN · violence', try_cast(ano_sinan AS INT), count(*) FROM br_ms_sinan_violencia.microdados_violencia GROUP BY ALL
 UNION ALL SELECT 'SISVAN · nutrition records', ano::INT, count(*) FROM br_ms_sisvan.microdados GROUP BY ALL
