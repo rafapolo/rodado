@@ -18,3 +18,13 @@ gotchas:
     colunas: [ano_arquivo, n_processos, texto_ato, n_chars]
     severidade: silencioso
     verificado: "soma de n_processos por ano_arquivo: 2019 1.184; 2020 717; 2021 705; 2022 1.328; 2023 2.367; 2024 417; 2025 303; 2026 85; boletins por ano 133, 150, 171, 199, 154, 126, 102, 44 — medido 2026-11-04"
+  - id: rowid_nao_e_ordem_global
+    resumo: "Em atos_pdf o rowid é o único elo do ato com o boletim. No lote de 2026-09 ele seguia a data decrescente; os 41 atos de 2026-12 (boletins 159 a 185) continuam do maior rowid (1080 a 1106), também em data decrescente dentro do lote. Ordenar a tabela inteira por rowid não dá ordem cronológica: use a data do boletim."
+    detalhe: >
+      Os boletins 81, 82 e 83 de 2024 existem no site e faltam no espelho (lacuna da coleta de 2026-09), e em
+      alguns cartões (73, 74, 112, 115) a fonte preencheu empresa ou processo depois da coleta. Raspador reescrito
+      em 2026-12-06 (scripts/scrap/inea_boletins.py, só local), conferido idêntico ao espelho em 20 a 26/08/2026.
+    tabelas: [atos_pdf, boletins]
+    colunas: [rowid]
+    severidade: aviso
+    verificado: "boletins 1.081 -> 1.108 (data máxima 2026-12-03); atos_pdf 7.052 -> 7.093, rowid novos 1080–1106 — medido 2026-12-06"

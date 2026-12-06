@@ -378,9 +378,18 @@ ORDER BY table_schema, table_name;
     no_parquet = [k for k in no_parquet if k not in derivadas]
     if no_parquet:
         counts = _count_via_duckdb(no_parquet)
+        _guarda_contagens(counts)
+        anteriores = _contagens_anteriores([k for k in no_parquet if k not in counts])
         for key in no_parquet:
             n = counts.get(key)
-            if n is None:
+            if n is None and anteriores.get(key):
+                # view remota que não respondeu agora (R2 do healthbr-data): vale a contagem do
+                # catálogo anterior, em vez de a tabela sumir do catálogo
+                tables[key]["source"] = "duckdb_native"
+                tables[key]["rows"] = anteriores[key]
+                tables[key]["probe"] = "anterior"
+                print(f"  ! {key[0]}.{key[1]}: contagem do catálogo anterior ({anteriores[key]:,})", file=sys.stderr)
+            elif n is None:
                 tables[key]["probe"] = "failed"
             elif n > 0:
                 tables[key]["source"] = "duckdb_native"
@@ -389,6 +398,36 @@ ORDER BY table_schema, table_name;
                 tables[key]["probe"] = "empty"
 
     return list(tables.values())
+
+
+CONTAGENS_VIEWS = "~/rodado/_rodado_metadata/contagens_views.json"
+
+
+def _contagens_anteriores(keys):
+    """Última contagem boa de cada view sem parquet ({"ds.tab": linhas}, gravada a cada contagem que dá certo)."""
+    if not keys:
+        return {}
+    proc = subprocess.run(["ssh", BEELINK_HOST, f"cat {CONTAGENS_VIEWS} 2>/dev/null || echo {{}}"],
+                          capture_output=True, text=True, timeout=30)
+    try:
+        d = json.loads(proc.stdout or "{}")
+    except json.JSONDecodeError:
+        return {}
+    return {k: d[f"{k[0]}.{k[1]}"] for k in keys if d.get(f"{k[0]}.{k[1]}")}
+
+
+def _guarda_contagens(counts):
+    if not counts:
+        return
+    proc = subprocess.run(["ssh", BEELINK_HOST, f"cat {CONTAGENS_VIEWS} 2>/dev/null || echo {{}}"],
+                          capture_output=True, text=True, timeout=30)
+    try:
+        d = json.loads(proc.stdout or "{}")
+    except json.JSONDecodeError:
+        d = {}
+    d.update({f"{k[0]}.{k[1]}": n for k, n in counts.items() if n > 0})
+    subprocess.run(["ssh", BEELINK_HOST, f"cat > {CONTAGENS_VIEWS}"], input=json.dumps(d, indent=1, sort_keys=True),
+                   text=True, timeout=30)
 
 
 def _views_derivadas(keys, com_parquet):
@@ -419,39 +458,27 @@ def _count_via_duckdb(keys):
     Returns {(dataset, table): rows}; a key is absent when its count failed, so
     the caller can tell "no data" from "could not ask" instead of writing a
     confident zero over both.
+
+    Uma sessão por view, cada uma com tempo próprio: até 2026-12-06 era um UNION ALL só, e a view
+    remota br_ms_sipni_microdados.vacinacao_2020 (R2 público), quando travava, levava junto a
+    contagem de politicos e _local_rais_cnpj, que sumiam do catálogo.
     """
-    if not keys:
-        return {}
-    union = "\nUNION ALL ".join(
-        f"SELECT '{ds}' AS d, '{tbl}' AS t, count(*) AS n FROM \"{ds}\".\"{tbl}\""
-        for ds, tbl in keys
-    )
-    tmp = tempfile.NamedTemporaryFile(mode="wb", suffix=".sql", delete=False)
-    tmp.write(b"SET enable_progress_bar=false;\n")
-    tmp.write((union + ";\n").encode("utf-8"))
-    tmp.close()
-    remote = f"/tmp/rodado_cat3_{os.getpid()}.sql"
     out = {}
-    try:
-        subprocess.run(["scp", tmp.name, f"{BEELINK_HOST}:{remote}"],
-                       capture_output=True, timeout=15, check=True)
-        proc = subprocess.run(
-            ["ssh", BEELINK_HOST,
-             f"~/bin/duckdb -readonly ~/rodado/basedosdados.duckdb -csv < {remote}; rm -f {remote}"],
-            capture_output=True, timeout=600,
-        )
-    except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as exc:
-        print(f"  ! row-count probe failed: {exc}", file=sys.stderr)
-        return out
-    finally:
-        os.unlink(tmp.name)
-    if proc.returncode != 0:
-        print(f"  ! row-count probe failed: {proc.stderr.decode()[:200]}", file=sys.stderr)
-        return out
-    for line in proc.stdout.decode().split("\n"):
-        parts = line.strip().split(",")
-        if len(parts) == 3 and parts[2].isdigit():
-            out[(parts[0], parts[1])] = int(parts[2])
+    for ds, tbl in keys:
+        sql = f"SET enable_progress_bar=false;\nSELECT count(*) AS n FROM \"{ds}\".\"{tbl}\";\n"
+        try:
+            proc = subprocess.run(
+                ["ssh", BEELINK_HOST, "timeout 240 ~/bin/duckdb -readonly ~/rodado/basedosdados.duckdb -csv -noheader"],
+                input=sql.encode("utf-8"), capture_output=True, timeout=300,
+            )
+        except subprocess.TimeoutExpired:
+            print(f"  ! row-count {ds}.{tbl}: tempo esgotado", file=sys.stderr)
+            continue
+        linhas = [l.strip() for l in proc.stdout.decode().splitlines() if l.strip().isdigit()]
+        if proc.returncode == 0 and linhas:
+            out[(ds, tbl)] = int(linhas[-1])
+        else:
+            print(f"  ! row-count {ds}.{tbl} falhou: {proc.stderr.decode()[:160]}", file=sys.stderr)
     return out
 
 

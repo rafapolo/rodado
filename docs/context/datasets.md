@@ -13,7 +13,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 
 | dataset | tabelas | tamanho | linhas | updated_at |
 |---|---:|---:|---:|---|
-| `br_abrinq_oca` | 1 | 379,8 KB | 55.700 | 2026-07-05 |
+| `br_abrinq_oca` | 1 | 878,4 KB | 89.121 | 2026-12-05 |
 | `br_ana_atlas_esgotos` | 1 | 633,2 KB | 5.570 | 2026-07-05 |
 | `br_ana_bho` | 1 | 7,5 MB | 462.539 | 2026-08-10 |
 | `br_ana_outorgas` | 2 | 3,8 MB | 192.772 | 2026-10-07 |
@@ -154,7 +154,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_icmbio_embargos` | 1 | 15,4 MB | 14.806 | 2026-10-28 |
 | `br_ieps_saude` | 5 | 11,8 MB | 73.980 | 2026-07-09 |
 | `br_incra_acervo` | 6 | 1,5 GB | 3.830.361 | 2026-10-25 |
-| `br_inea_boletim` | 5 | 1,3 MB | 24.743 | 2026-09-04 |
+| `br_inea_boletim` | 5 | 1,3 MB | 24.931 | 2026-12-06 |
 | `br_inep_ana` | 3 | 5,9 MB | 98.778 | 2026-07-09 |
 | `br_inep_avaliacao_alfabetizacao` | 7 | 77,1 MB | 6.126.610 | 2026-12-05 |
 | `br_inep_censo_educacao_superior` | 3 | 192,7 MB | 3.891.339 | 2026-07-05 |
@@ -203,7 +203,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_mg_belohorizonte_smfa_iptu` | 2 | 5,2 GB | 45.489.983 | 2026-11-23 |
 | `br_mgi_compras_publicas` | 21 | 8,9 GB | 100.278.894 | 2026-10-31 |
 | `br_mgi_pncp` | 4 | 781,4 MB | 5.983.772 | 2026-12-05 |
-| `br_minc_salic` | 18 | 550,3 MB | 4.370.266 | 2026-10-25 |
+| `br_minc_salic` | 18 | 674,1 MB | 4.383.156 | 2026-12-06 |
 | `br_mj_consumidorgovbr` | 1 | 195,1 MB | 16.190.283 | 2026-12-05 |
 | `br_mj_sinesp` | 3 | 25,0 MB | 9.097.924 | 2026-10-07 |
 | `br_mj_sisdepen` | 7 | 5,5 MB | 3.059.458 | 2026-10-07 |
@@ -215,7 +215,7 @@ o arquivo em disco é ~1% maior (rodapé e índices), e muito mais em dataset mi
 | `br_mma_cnuc` | 1 | 712,4 KB | 44.508 | 2026-10-25 |
 | `br_mma_extincao` | 2 | 48,2 KB | 7.676 | 2026-07-09 |
 | `br_mma_sinpatinhas` | 1 | 5,5 MB | 930.442 | 2026-10-07 |
-| `br_mme_consumo_energia_eletrica` | 1 | 377,8 KB | 38.880 | 2026-07-06 |
+| `br_mme_consumo_energia_eletrica` | 1 | 275,7 KB | 44.226 | 2026-12-05 |
 | `br_mme_luz_para_todos` | 2 | 1,3 MB | 623.580 | 2026-11-25 |
 | `br_mobilidados_indicadores` | 10 | 625,3 KB | 671.362 | 2026-07-09 |
 | `br_mp_pep` | 1 | 7,8 MB | 1.799.733 | 2026-10-09 |
