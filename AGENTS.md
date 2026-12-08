@@ -9,12 +9,13 @@ Espelho de tabelas públicas brasileiras (Base dos Dados + fontes raspadas) em P
 ## Consultar
 
 ```bash
-ssh beelink '~/bin/duckdb -readonly -json ~/rodado/basedosdados.duckdb' <<'SQL'
+ssh beelink '~/bin/duckdb -readonly -csv ~/rodado/basedosdados.duckdb' <<'SQL'
 SET enable_progress_bar=false;
 SELECT ...;
 SQL
 ```
 
+- Saída em `-csv`: ocupa ~40% do `-json` e ~18% da tabela com bordas (medido em 2026-12-08); `-json` só quando a saída vai para `jq`.
 - Sempre `-readonly`: sem ele o DuckDB trava o arquivo para todas as outras sessões. Nunca mate quem segura o lock (é trabalho de outra sessão).
 - Filtre partição (`ano`, `mes`, `sigla_uf`) em tabela grande. Dialeto DuckDB, não BigQuery.
 - Antes de consultar um dataset, leia `docs/context/gotchas/<dataset>.yml`. Antes de escrever join, taxa ou per capita à mão, use `resolve_join()`/`get_metric()` (`docs/context/README.md`).
