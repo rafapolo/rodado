@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 /**
  * Renderiza o .md de cada análise em HTML, com o MESMO marked que o navegador
- * carrega (12.0.2, fixado em package.json e no <script> das páginas), para o
+ * carrega (18.4.1, fixado em package.json e no <script> das páginas), para o
  * gera_analises.py gravar o corpo pronto dentro de #doc: o leitor vê o texto
  * sem esperar o JS, e crawler/prévia de link (que não rodam JS) também.
  *

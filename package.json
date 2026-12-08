@@ -1,6 +1,6 @@
 {
   "devDependencies": {
-    "marked": "12.0.2",
-    "playwright": "^1.59.1"
+    "marked": "18.4.1",
+    "playwright": "^1.65.2"
   }
 }
