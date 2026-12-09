@@ -1,0 +1,26 @@
+# Monitoring: latest freshness check per table that is behind its source, worst first.
+PREFIX rdo: <https://rodado.xyz/ns#>
+PREFIX rdc: <https://rodado.xyz/ns/class/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?table ?checked (MAX(?sd) AS ?source_date) (SAMPLE(?md) AS ?mirror_date) (MAX(?dd) AS ?delay_days) WHERE {
+  {
+    SELECT ?t (MAX(?when) AS ?checked) WHERE {
+      ?c0 a rdo:FreshnessCheck ; prov:used ?t ; prov:endedAtTime ?when .
+    } GROUP BY ?t
+  }
+  ?c prov:used ?t ; prov:endedAtTime ?checked ; rdo:state "behind" .
+  ?t dcterms:identifier ?table .
+  OPTIONAL { ?c rdo:sourceDate ?sd . FILTER REGEX(?sd, "^[0-9]{4}-") }
+  OPTIONAL { ?c rdo:mirrorDate ?md }
+  OPTIONAL { ?c rdo:delayDays ?dd }
+}
+GROUP BY ?table ?checked
+ORDER BY DESC(?delay_days)
+LIMIT 10

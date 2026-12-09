@@ -1,0 +1,26 @@
+# QLever for the rodado linked-data export: https://github.com/ad-freiburg/qlever-control
+#   uv run scripts/rdf/build_rdf.py --historico <copy of ~/rodado/_historico>
+#   copy Qleverfile and the three .ttl to a work folder (the index is ~100 MB), then there:
+#   uvx qlever index && uvx qlever start
+#   uvx qlever query --query-file queries/01_classes_by_rows.rq   # or curl -d query=... :7019
+[data]
+NAME         = rodado
+DESCRIPTION  = rodado mirror of Brazilian public data: ontology (OWL/SKOS), catalog (DCAT 3), provenance (PROV-O)
+
+[index]
+INPUT_FILES      = ontology.ttl catalog.ttl provenance.ttl
+MULTI_INPUT_JSON = [{"cmd": "cat ontology.ttl"}, {"cmd": "cat catalog.ttl"}, {"cmd": "cat provenance.ttl"}]
+SETTINGS_JSON   = { "num-triples-per-batch": 1000000, "languages-internal": [], "prefixes-external": [""] }
+
+[server]
+PORT               = 7019
+ACCESS_TOKEN       = rodado_local_only
+MEMORY_FOR_QUERIES = 2G
+
+[runtime]
+SYSTEM = docker
+IMAGE  = docker.io/adfreiburg/qlever:latest
+
+[ui]
+UI_PORT   = 7020
+UI_CONFIG = default

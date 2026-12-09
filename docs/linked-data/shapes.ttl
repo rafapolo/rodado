@@ -1,0 +1,137 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix rdo:     <https://rodado.xyz/ns#> .
+@prefix rds:     <https://rodado.xyz/ns/shapes#> .
+@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+rds: sh:declare [ sh:prefix "rdo" ; sh:namespace "https://rodado.xyz/ns#"^^xsd:anyURI ] ,
+                [ sh:prefix "prov" ; sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ] ,
+                [ sh:prefix "dcat" ; sh:namespace "http://www.w3.org/ns/dcat#"^^xsd:anyURI ] .
+
+# ── catalog ────────────────────────────────────────────────────────────────
+
+rds:TableShape a sh:NodeShape ;
+    sh:targetClass rdo:Table ;
+    rdfs:comment "Every mirror table is findable: one identifier, part of one dataset, one Parquet distribution, a row count."@en ;
+    sh:property [ sh:path dcterms:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+                  sh:pattern "^[a-z0-9_]+\\.[A-Za-z0-9_]+$" ] ,
+                [ sh:path dcterms:isPartOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class dcat:Dataset ] ,
+                [ sh:path dcat:distribution ; sh:minCount 1 ; sh:node rds:DistributionShape ] ,
+                [ sh:path rdo:rowCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:long ; sh:minInclusive 0 ] ,
+                [ sh:path rdo:column ; sh:minCount 1 ; sh:class rdo:Column ] ,
+                [ sh:path rdo:logicalHash ; sh:maxCount 1 ; sh:pattern "^adh120-v1:[0-9a-f]{30}$" ;
+                  sh:severity sh:Warning ; sh:minCount 1 ;
+                  sh:message "Table has no logical hash: its content cannot be checked against a copy."@en ] .
+
+rds:DistributionShape a sh:NodeShape ;
+    sh:property [ sh:path dcat:mediaType ; sh:hasValue <https://www.iana.org/assignments/media-types/application/vnd.apache.parquet> ] ,
+                [ sh:path dcat:byteSize ; sh:minCount 1 ; sh:datatype xsd:nonNegativeInteger ] .
+
+# Privacy and source protection: the only access point published is the
+# mirror's own query service; no source URL, scraper endpoint or file path.
+rds:NoExternalAccessShape a sh:NodeShape ;
+    sh:targetClass dcat:Distribution ;
+    sh:property [ sh:path dcat:accessURL ; sh:nodeKind sh:IRI ;
+                  sh:pattern "^https://(db\\.)?rodado\\.xyz/" ;
+                  sh:message "Distribution exposes an access URL outside rodado.xyz."@en ] ,
+                [ sh:path dcat:downloadURL ; sh:maxCount 0 ] .
+
+rds:ColumnShape a sh:NodeShape ;
+    sh:targetClass rdo:Column ;
+    sh:property [ sh:path rdo:columnName ; sh:minCount 1 ; sh:maxCount 1 ] ,
+                [ sh:path rdo:position ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ,
+                [ sh:path rdo:physicalType ; sh:minCount 1 ; sh:maxCount 1 ] ,
+                [ sh:path rdo:refersTo ; sh:maxCount 1 ;
+                  sh:message "A column names at most one kind of thing."@en ] .
+
+# A column that carries a join key of type identifier must store it as text:
+# an integer CNPJ or IBGE code loses its leading zeros and stops joining.
+rds:KeyAsTextShape a sh:NodeShape ;
+    sh:targetSubjectsOf rdo:joinKey ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Key column {?name} ({?type}) is numeric, but its key is stored as text elsewhere: zero-padded values will not join."@en ;
+        sh:select """
+            SELECT $this ?name ?type WHERE {
+              $this rdo:joinKey ?k ; rdo:columnName ?name ; rdo:physicalType ?type .
+              FILTER (?type IN ("BIGINT", "INTEGER", "DOUBLE"))
+              FILTER (?name IN ("cnpj", "cpf", "cnpj_basico", "id_municipio"))
+            }""" ] .
+
+# ── ontology ───────────────────────────────────────────────────────────────
+
+rds:ClassShape a sh:NodeShape ;
+    sh:targetSubjectsOf rdo:inDomain ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 2 ; sh:uniqueLang true ; sh:languageIn ("pt" "en") ;
+                  sh:message "Classes carry exactly one Portuguese and one English label."@en ] .
+
+rds:KeyConceptShape a sh:NodeShape ;
+    sh:targetClass rdo:KeyConcept ;
+    rdfs:comment "Mirrors the build rule of the ontology: each key concept is classified into at most one class."@en ;
+    sh:property [ sh:path rdo:identifies ; sh:maxCount 1 ] ,
+                [ sh:path skos:prefLabel ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+rds:JoinPathShape a sh:NodeShape ;
+    sh:targetClass rdo:JoinPath ;
+    sh:property [ sh:path rdo:fromClass ; sh:minCount 1 ; sh:maxCount 1 ; sh:class owl:Class ] ,
+                [ sh:path rdo:toClass ; sh:minCount 1 ; sh:maxCount 1 ; sh:class owl:Class ] ,
+                [ sh:path rdo:via ; sh:minCount 1 ] ,
+                [ sh:path rdo:conceptualOnly ; sh:minCount 1 ; sh:datatype xsd:boolean ] .
+
+# ── provenance ─────────────────────────────────────────────────────────────
+
+rds:PromotionShape a sh:NodeShape ;
+    sh:targetClass rdo:Promotion ;
+    sh:property [ sh:path prov:endedAtTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ,
+                [ sh:path rdo:origin ; sh:minCount 1 ; sh:maxCount 1 ] ,
+                [ sh:path rdo:rowsRemoved ; sh:datatype xsd:long ; sh:minInclusive 0 ] .
+
+# The pipelines that may promote data, as documented in the change log tool.
+# Anything else is a one-off path that skipped the documented flow: flag it.
+rds:PromotionOriginShape a sh:NodeShape ;
+    sh:targetClass rdo:Promotion ;
+    sh:property [ sh:path rdo:origin ; sh:in ("gate" "reload" "consolidate" "backfill") ; sh:severity sh:Warning ;
+                  sh:message "Promotion came from an undocumented pipeline."@en ] .
+
+# Row accounting. rowsRemoved counts old row versions that left (gone or
+# changed); netRowChange is after - before. So the rows that entered are
+# net + removed, and that can never be negative; nor can more rows leave
+# than were there.
+rds:RowAccountingShape a sh:NodeShape ;
+    sh:targetClass rdo:Promotion ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Rows do not add up: before {?before}, after {?after}, net {?net}, removed {?removed}."@en ;
+        sh:select """
+            SELECT $this ?before ?after ?net ?removed WHERE {
+              $this rdo:rowsBefore ?before ; rdo:rowsAfter ?after ; rdo:netRowChange ?net .
+              OPTIONAL { $this rdo:rowsRemoved ?r }
+              BIND (COALESCE(?r, 0) AS ?removed)
+              FILTER (?after - ?before != ?net || ?net + ?removed < 0 || ?removed > ?before)
+            }""" ] .
+
+# Every table that was promoted must be in the catalog. A miss means the
+# atlas graph was built before the table existed and needs a rebuild.
+rds:KnownTableShape a sh:NodeShape ;
+    sh:targetSubjectsOf rdo:lastPromotion ;
+    sh:property [ sh:path dcterms:identifier ; sh:minCount 1 ;
+                  sh:message "Table has promotions but is not in the catalog: rebuild the atlas graph."@en ] .
+
+# Revisions form a chain in time: no revision is older than the one it revises.
+rds:RevisionOrderShape a sh:NodeShape ;
+    sh:targetClass rdo:TableRevision ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Revision is older than the revision it replaces."@en ;
+        sh:select """
+            SELECT $this WHERE {
+              $this prov:wasRevisionOf ?prev ; prov:generatedAtTime ?t .
+              ?prev prov:generatedAtTime ?tp .
+              FILTER (?t < ?tp)
+            }""" ] .

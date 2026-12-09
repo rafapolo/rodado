@@ -1,0 +1,24 @@
+# Provenance: walk one table's revision chain back in time with a property path (prov:wasRevisionOf*).
+PREFIX rdo: <https://rodado.xyz/ns#>
+PREFIX rdc: <https://rodado.xyz/ns/class/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?revision ?at ?origin ?scope ?parts ?net ?removed WHERE {
+  ?t dcterms:identifier "br_tse_eleicoes.receitas_orgao_partidario" .
+  ?latest prov:specializationOf ?t .
+  FILTER NOT EXISTS { ?newer prov:wasRevisionOf ?latest }
+  ?latest prov:wasRevisionOf* ?revision .
+  ?revision prov:generatedAtTime ?at ; prov:wasGeneratedBy ?p .
+  ?p rdo:origin ?origin .
+  ?p rdo:scope ?scope .
+  OPTIONAL { ?p rdo:partsSwapped ?parts }
+  OPTIONAL { ?p rdo:netRowChange ?net }
+  OPTIONAL { ?p rdo:rowsRemoved ?removed }
+}
+ORDER BY DESC(?at)

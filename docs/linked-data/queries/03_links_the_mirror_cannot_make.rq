@@ -1,0 +1,21 @@
+# Relations that exist in the world but cannot be joined in the mirror (de-identified microdata, masked tax IDs). Privacy by construction, written down.
+PREFIX rdo: <https://rodado.xyz/ns#>
+PREFIX rdc: <https://rodado.xyz/ns/class/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?from ?property ?to ?why WHERE {
+  ?path a rdo:JoinPath ; rdo:conceptualOnly true ;
+        rdo:fromClass ?f ; rdo:toClass ?t ; rdo:property ?p ; rdo:via ?why .
+  FILTER (LANG(?why) = "en")
+  ?f rdfs:label ?from . FILTER (LANG(?from) = "en")
+  ?t rdfs:label ?to .   FILTER (LANG(?to) = "en")
+  OPTIONAL { ?p rdfs:label ?pl . FILTER (LANG(?pl) = "en") }
+  BIND (COALESCE(?pl, "is a") AS ?property)
+}
+ORDER BY ?from

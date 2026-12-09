@@ -1,0 +1,21 @@
+# Provenance: the tables with the longest revision history, and what the last promotion did.
+PREFIX rdo: <https://rodado.xyz/ns#>
+PREFIX rdc: <https://rodado.xyz/ns/class/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?table (COUNT(?rev) AS ?revisions) ?last ?origin ?net ?removed WHERE {
+  ?rev a rdo:TableRevision ; prov:specializationOf ?t .
+  ?t dcterms:identifier ?table ; rdo:lastPromotion ?p .
+  ?p prov:endedAtTime ?last ; rdo:origin ?origin .
+  OPTIONAL { ?p rdo:netRowChange ?net }
+  OPTIONAL { ?p rdo:rowsRemoved ?removed }
+}
+GROUP BY ?table ?last ?origin ?net ?removed
+ORDER BY DESC(?revisions)
+LIMIT 10

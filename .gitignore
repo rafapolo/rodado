@@ -68,3 +68,7 @@ docs/tecnico/auto_atualizacao.md
 docs/tecnico/mes_novo_cnpj.md
 docs/tecnico/mes_novo_cno.md
 docs/context/fonte_propria.yaml
+
+# camada RDF: catálogo e histórico ficam fora do repo (anti-replicação); regerar com scripts/rdf/build_rdf.py
+docs/linked-data/catalog.ttl
+docs/linked-data/provenance.ttl
